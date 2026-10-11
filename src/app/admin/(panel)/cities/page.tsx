@@ -1,8 +1,8 @@
 import { db } from "@/lib/db";
-import { ActionForm, Submit } from "@/components/admin/Form";
+import { ActionForm, Submit } from "@/components/admin/ActionForm";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
-import { PageHeader } from "@/components/admin/ui";
-import { deleteCity, saveCity, saveRegion } from "../../actions/catalog";
+import { PageHeader } from "@/components/admin/AdminUI";
+import { deleteCity, saveCity, saveRegion } from "../../actions/city-actions";
 
 export const metadata = { title: "المدن والتوصيل" };
 

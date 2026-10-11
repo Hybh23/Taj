@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { OrderStatus, Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { formatLYD } from "@/lib/money";
-import { ORDER_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/labels";
-import { displayPhone } from "@/lib/phone";
-import { Badge, Empty, PageHeader, fmtDate, statusTone } from "@/components/admin/ui";
+import { ORDER_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/order-labels";
+import { displayPhone } from "@/lib/libyan-phone";
+import { Badge, Empty, PageHeader, fmtDate, statusTone } from "@/components/admin/AdminUI";
 
 export const metadata = { title: "الطلبات" };
 

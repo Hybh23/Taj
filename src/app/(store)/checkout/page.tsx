@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
 import { toNumber } from "@/lib/money";
-import { PAYMENT_OPTIONS } from "@/lib/payments";
+import { PAYMENT_OPTIONS } from "@/lib/payment-methods";
 import { CheckoutForm } from "@/components/cart/CheckoutForm";
 
 export const metadata = { title: "إتمام الطلب" };

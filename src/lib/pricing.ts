@@ -1,3 +1,5 @@
+// حساب سعر البيع: لو فيه تخفيض شغّال ناخذ سعر التخفيض، ولا السعر العادي.
+
 import type { Prisma } from "@prisma/client";
 import { toNumber } from "./money";
 

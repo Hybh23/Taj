@@ -1,12 +1,14 @@
 "use client";
 
+// صفحة السلة: الأصناف، تعديل الكمية، والمجموع.
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { refreshCart } from "@/app/(store)/actions";
+import { refreshCart } from "@/app/(store)/checkout-actions";
 import { formatLYD } from "@/lib/money";
 import { useCart } from "./CartProvider";
 import { ProductImage } from "../store/ProductCard";
-import { MinusIcon, PlusIcon, TrashIcon, BagIcon } from "../icons";
+import { MinusIcon, PlusIcon, TrashIcon, BagIcon } from "../Icons";
 
 export function CartView() {
   const { lines, ready, subtotal, setQty, remove, replace } = useCart();
@@ -14,7 +16,8 @@ export function CartView() {
   const [stock, setStock] = useState<Record<string, number>>({});
   const synced = useRef(false);
 
-  // أول ما تفتح السلة: نجيبوا الأسعار والكميات الحالية من السيرفر
+  // أول ما تتفتح السلة نجيب الأسعار والكميات الحالية من السيرفر،
+  // لأن السعر ممكن يكون تبدل أو المنتج خلص من وقت ما الزبون زاده
   useEffect(() => {
     if (!ready || synced.current || lines.length === 0) return;
     synced.current = true;
@@ -59,11 +62,11 @@ export function CartView() {
             const max = Math.min(20, stock[l.variantId] ?? 20);
             return (
               <li key={l.variantId} className="flex gap-3 py-4">
-                <Link href={`/p/${l.slug}`} className="size-20 shrink-0 overflow-hidden rounded-xl border border-line">
+                <Link href={`/product/${l.slug}`} className="size-20 shrink-0 overflow-hidden rounded-xl border border-line">
                   <ProductImage src={l.image} alt={l.productName} />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Link href={`/p/${l.slug}`} className="line-clamp-2 text-sm font-bold">{l.productName}</Link>
+                  <Link href={`/product/${l.slug}`} className="line-clamp-2 text-sm font-bold">{l.productName}</Link>
                   {l.variantName && <span className="text-xs text-muted">{l.variantName}</span>}
                   {out && <span className="text-xs font-bold text-danger">ما عادش متوفر — احذفه باش تكمل</span>}
                   <div className="mt-auto flex items-center justify-between pt-2">

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { listProducts, topCategories } from "@/lib/catalog";
+import { listProducts, topCategories } from "@/lib/product-queries";
 import { HeroCarousel } from "@/components/store/HeroCarousel";
 import { CategoryTile } from "@/components/store/CategoryTile";
 import { ProductGrid } from "@/components/store/ProductCard";
-import { SearchIcon } from "@/components/icons";
+import { SearchIcon } from "@/components/Icons";
 
 export default async function Home() {
   const [banners, categories, featured, latest] = await Promise.all([

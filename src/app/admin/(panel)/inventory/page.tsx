@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { expiringBatches, inventoryValue, lowStock } from "@/lib/reports";
+import { expiringBatches, inventoryValue, lowStock } from "@/lib/report-queries";
 import { formatLYD } from "@/lib/money";
-import { Badge, PageHeader, Stat, fmtDate } from "@/components/admin/ui";
+import { Badge, PageHeader, Stat, fmtDate } from "@/components/admin/AdminUI";
 
 export const metadata = { title: "المخزون والصلاحية" };
 

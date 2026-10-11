@@ -1,8 +1,8 @@
 import { db } from "@/lib/db";
-import { ActionForm, Submit } from "@/components/admin/Form";
+import { ActionForm, Submit } from "@/components/admin/ActionForm";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
-import { Badge, PageHeader } from "@/components/admin/ui";
-import { deleteCategory, saveCategory } from "../../actions/catalog";
+import { Badge, PageHeader } from "@/components/admin/AdminUI";
+import { deleteCategory, saveCategory } from "../../actions/category-actions";
 
 export const metadata = { title: "الأقسام" };
 

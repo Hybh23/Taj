@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { formatLYD } from "@/lib/money";
-import { searchWhere } from "@/lib/catalog";
-import { sellableBatchWhere, sumQty } from "@/lib/stock";
-import { categoryOptions } from "@/lib/admin-data";
-import { Badge, Empty, PageHeader } from "@/components/admin/ui";
+import { searchWhere } from "@/lib/product-queries";
+import { sellableBatchWhere, sumQty } from "@/lib/stock-batches";
+import { categoryOptions } from "@/lib/admin-dropdown-options";
+import { Badge, Empty, PageHeader } from "@/components/admin/AdminUI";
 import { ProductImage } from "@/components/store/ProductCard";
 
 export const metadata = { title: "المنتجات" };
@@ -22,7 +22,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
     ...(status && { status }),
   };
   if (q && cat) {
-    // searchWhere و فلتر القسم الاثنين يستعملوا OR، فنجمعوهم بـ AND
+    // البحث وفلتر القسم الاثنين فيهم OR، فلازم نجمعهم بـ AND ولا واحد يمسح الثاني
     delete where.OR;
     where.AND = [searchWhere(q), { OR: [{ categoryId: cat }, { category: { parentId: cat } }] }];
   }

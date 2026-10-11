@@ -1,7 +1,7 @@
-import { brandOptions, categoryOptions } from "@/lib/admin-data";
+import { brandOptions, categoryOptions } from "@/lib/admin-dropdown-options";
 import { ProductForm } from "@/components/admin/ProductForm";
-import { PageHeader } from "@/components/admin/ui";
-import { saveProduct } from "../../../actions/products";
+import { PageHeader } from "@/components/admin/AdminUI";
+import { saveProduct } from "../../../actions/product-actions";
 
 export const metadata = { title: "منتج جديد" };
 

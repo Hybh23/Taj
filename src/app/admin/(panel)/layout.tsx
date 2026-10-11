@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { Logo } from "@/components/Logo";
-import { AdminNav } from "@/components/admin/Nav";
-import { logout } from "../actions/auth";
+import { AdminNav } from "@/components/admin/AdminNav";
+import { logout } from "../actions/login-actions";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: { default: "الإدارة", template: "%s | إدارة تاج" }, robots: { index: false } };

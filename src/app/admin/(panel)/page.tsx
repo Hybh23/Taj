@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { formatLYD } from "@/lib/money";
-import { daysAgo, expiringBatches, lowStock, salesSummary } from "@/lib/reports";
-import { ORDER_STATUS_LABEL } from "@/lib/labels";
-import { Badge, Stat, fmtDate } from "@/components/admin/ui";
+import { daysAgo, expiringBatches, lowStock, salesSummary } from "@/lib/report-queries";
+import { ORDER_STATUS_LABEL } from "@/lib/order-labels";
+import { Badge, Stat, fmtDate } from "@/components/admin/AdminUI";
 
 export const metadata = { title: "الرئيسية" };
 

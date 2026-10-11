@@ -1,8 +1,10 @@
 "use client";
 
+// أيقونة السلة فوق، وعليها عدد الأصناف.
+
 import Link from "next/link";
 import { useCart } from "../cart/CartProvider";
-import { BagIcon } from "../icons";
+import { BagIcon } from "../Icons";
 
 export function CartButton() {
   const { count, ready, lastAdded } = useCart();

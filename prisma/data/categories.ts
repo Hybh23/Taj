@@ -1,4 +1,5 @@
-// شجرة الأقسام المبدئية. الـ slug هو اللي يطلع في الرابط، فما نبدلوهش بعد ما الموقع يشتغل.
+// الأقسام الأولية. الـ slug هو اللي يطلع في الرابط (/category/perfumes)،
+// فما نبدلهوش بعد ما الموقع يطلع، ولا الروابط القديمة تخرب.
 export type CategorySeed = { name: string; slug: string; children?: { name: string; slug: string }[] };
 
 export const categories: CategorySeed[] = [

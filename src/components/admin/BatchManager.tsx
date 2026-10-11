@@ -1,7 +1,9 @@
 "use client";
 
-import { addBatch, deleteBatch, updateBatch } from "@/app/admin/actions/products";
-import { ActionForm, Submit } from "./Form";
+// قسم «الدفعات» في صفحة المنتج: الكميات وتواريخ الصلاحية وسعر الشراء لكل شحنة.
+
+import { addBatch, deleteBatch, updateBatch } from "@/app/admin/actions/product-actions";
+import { ActionForm, Submit } from "./ActionForm";
 import { ConfirmButton } from "./ConfirmButton";
 
 type Batch = { id: string; quantity: number; initialQty: number; expiresAt: string; costPrice: string; receivedAt: string; note: string };

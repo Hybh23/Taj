@@ -1,10 +1,13 @@
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
-import { SESSION_COOKIE, verifySession } from "@/lib/session";
+import { SESSION_COOKIE, verifySession } from "@/lib/admin-session";
 
 export const dynamic = "force-dynamic";
 
-/** نسخة احتياطية JSON لكل البيانات (ما عدا كلمات السر والصور) */
+/**
+ * زر «تحميل نسخة احتياطية» في الإعدادات يجي هني.
+ * يطلّع ملف JSON فيه كل البيانات. ما فيهش كلمات السر، والصور ما تدخلش (هي في R2).
+ */
 export async function GET() {
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
   const user = session && (await db.adminUser.findUnique({ where: { id: session.sub } }));
