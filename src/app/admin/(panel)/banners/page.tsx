@@ -1,9 +1,9 @@
 import { db } from "@/lib/db";
-import { ActionForm, Submit } from "@/components/admin/Form";
+import { ActionForm, Submit } from "@/components/admin/ActionForm";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
-import { Badge, PageHeader } from "@/components/admin/ui";
+import { Badge, PageHeader } from "@/components/admin/AdminUI";
 import { LogoHero } from "@/components/Logo";
-import { deleteBanner, saveBanner } from "../../actions/catalog";
+import { deleteBanner, saveBanner } from "../../actions/banner-actions";
 
 export const metadata = { title: "الإعلانات" };
 
@@ -51,7 +51,7 @@ function BannerFields({ b }: { b?: B }) {
       <label className="sm:col-span-2"><span className="label text-xs">الصورة</span><input name="image" type="file" accept="image/*" className="input" /></label>
       <label><span className="label text-xs">العنوان</span><input name="title" defaultValue={b?.title} className="input" placeholder="تخفيضات الصيف" /></label>
       <label><span className="label text-xs">نص صغير</span><input name="subtitle" defaultValue={b?.subtitle} className="input" placeholder="لين 30% على العطور" /></label>
-      <label><span className="label text-xs">الرابط لما يضغط عليه</span><input name="link" defaultValue={b?.link ?? ""} dir="ltr" className="input" placeholder="/c/perfumes" /></label>
+      <label><span className="label text-xs">الرابط لما يضغط عليه</span><input name="link" defaultValue={b?.link ?? ""} dir="ltr" className="input" placeholder="/category/perfumes" /></label>
       <label><span className="label text-xs">لون الخلفية</span><input name="bgColor" type="color" defaultValue={b?.bgColor ?? "#F6E7A6"} className="input h-11 p-1" /></label>
       <label><span className="label text-xs">الترتيب</span><input name="sortOrder" type="number" defaultValue={b?.sortOrder ?? 0} className="input" /></label>
       <label className="flex items-center gap-2 self-end pb-2.5 font-bold"><input type="checkbox" name="isActive" defaultChecked={b?.isActive ?? true} className="size-4 accent-[var(--brand)]" />ظاهر</label>

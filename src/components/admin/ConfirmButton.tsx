@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 
-/** زر ينادي server action بعد تأكيد */
+/** زر يسألني «متأكد؟» قبل ما ينفذ (نستعمله للحذف) */
 export function ConfirmButton({
   action,
   message,

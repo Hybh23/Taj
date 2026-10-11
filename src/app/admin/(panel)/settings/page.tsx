@@ -1,10 +1,10 @@
 import { db } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
-import { getSettings } from "@/lib/settings";
-import { ActionForm, Submit } from "@/components/admin/Form";
+import { requireAdmin } from "@/lib/admin-auth";
+import { getSettings } from "@/lib/store-settings";
+import { ActionForm, Submit } from "@/components/admin/ActionForm";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
-import { Badge, PageHeader } from "@/components/admin/ui";
-import { addAdmin, changePassword, removeAdmin, saveSettings } from "../../actions/settings";
+import { Badge, PageHeader } from "@/components/admin/AdminUI";
+import { addAdmin, changePassword, removeAdmin, saveSettings } from "../../actions/settings-actions";
 
 export const metadata = { title: "الإعدادات" };
 

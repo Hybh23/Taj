@@ -1,8 +1,10 @@
 "use client";
 
+// فورم إضافة وتعديل المنتج في لوحة التحكم.
+
 import { useState } from "react";
-import { ActionForm, Submit, type ActionResult } from "./Form";
-import { PlusIcon, TrashIcon } from "../icons";
+import { ActionForm, Submit, type ActionResult } from "./ActionForm";
+import { PlusIcon, TrashIcon } from "../Icons";
 
 export type VariantRow = {
   id?: string;

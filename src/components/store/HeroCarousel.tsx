@@ -8,7 +8,10 @@ export type BannerDTO = { id: string; title: string; subtitle: string; image: st
 
 const INTERVAL = 5000;
 
-/** شرائح تتحرك يمين ويسار. الأولى دايماً الشعار، والباقي إعلانات من لوحة التحكم. */
+/**
+ * الشرائح اللي فوق في الصفحة الرئيسية. تتحرك يمين ويسار بروحها أو باليد.
+ * الأولى دايماً الشعار، والباقي إعلانات نضيفها من «الإعلانات» في لوحة التحكم.
+ */
 export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -31,7 +34,8 @@ export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
   const go = (i: number) => {
     const el = track.current;
     if (!el) return;
-    // الصفحة RTL: البداية عند 0 والتمرير لليسار بالسالب. ما نستعملوش scrollIntoView لأنه يحرك الصفحة كلها.
+    // الصفحة عربية (RTL)، فالتمرير لليسار يكون بالسالب.
+    // ما نستعملش scrollIntoView لأنه يحرك الصفحة كلها لفوق.
     const dir = getComputedStyle(el).direction === "rtl" ? -1 : 1;
     el.scrollTo({ left: dir * i * el.clientWidth, behavior: "smooth" });
   };

@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { formatLYD } from "@/lib/money";
-import { ORDER_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/labels";
-import { getSettings } from "@/lib/settings";
-import { waLink } from "@/lib/phone";
-import { CheckIcon, WhatsAppIcon } from "@/components/icons";
+import { ORDER_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/order-labels";
+import { getSettings } from "@/lib/store-settings";
+import { waLink } from "@/lib/libyan-phone";
+import { CheckIcon, WhatsAppIcon } from "@/components/Icons";
 
 export const metadata = { title: "تم استلام طلبك", robots: { index: false } };
 

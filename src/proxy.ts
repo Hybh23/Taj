@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, verifySession } from "@/lib/session";
+import { SESSION_COOKIE, verifySession } from "@/lib/admin-session";
 
-// حماية أولية لصفحات الأدمن. الحماية الحقيقية في requireAdmin() داخل كل صفحة وكل action.
+// أي حد يفتح /admin وهو مش داخل، يتحول لصفحة الدخول.
+// هذا مش القفل الوحيد: كل صفحة وكل action في الأدمن تنادي requireAdmin() كمان.
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === "/admin/login") return NextResponse.next();

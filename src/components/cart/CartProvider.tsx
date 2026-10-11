@@ -1,11 +1,13 @@
 "use client";
 
+// السلة: محفوظة في متصفح الزبون (localStorage)، وأي صفحة تقدر توصلها بـ useCart().
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 export type CartLine = {
   variantId: string;
   quantity: number;
-  // نسخة للعرض بس. السعر الحقيقي يتحسب في السيرفر وقت الطلب.
+  // هذي نسخة للعرض بس. السعر اللي ينحسب فعلاً ناخذه من قاعدة البيانات وقت الطلب.
   productName: string;
   variantName: string;
   slug: string;
@@ -55,7 +57,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, [lines]);
 
-  // مزامنة بين التبويبات
+  // لو الزبون فاتح الموقع في أكثر من تبويب، السلة تتحدث فيهم كلهم
   useEffect(() => {
     const onStorage = (e: StorageEvent) => e.key === KEY && setLines(read());
     window.addEventListener("storage", onStorage);

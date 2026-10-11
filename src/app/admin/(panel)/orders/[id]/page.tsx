@@ -2,12 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { formatLYD, toNumber } from "@/lib/money";
-import { ORDER_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/labels";
-import { displayPhone, waLink } from "@/lib/phone";
-import { ActionForm, Submit } from "@/components/admin/Form";
-import { Badge, fmtDate, statusTone } from "@/components/admin/ui";
-import { WhatsAppIcon } from "@/components/icons";
-import { updateOrder } from "../../../actions/orders";
+import { ORDER_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/order-labels";
+import { displayPhone, waLink } from "@/lib/libyan-phone";
+import { ActionForm, Submit } from "@/components/admin/ActionForm";
+import { Badge, fmtDate, statusTone } from "@/components/admin/AdminUI";
+import { WhatsAppIcon } from "@/components/Icons";
+import { updateOrder } from "../../../actions/order-actions";
 
 export const metadata = { title: "طلب" };
 

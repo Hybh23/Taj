@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
-import { brandOptions, categoryOptions, toDateInput } from "@/lib/admin-data";
-import { fefoOrder } from "@/lib/stock";
+import { brandOptions, categoryOptions, toDateInput } from "@/lib/admin-dropdown-options";
+import { fefoOrder } from "@/lib/stock-batches";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { BatchManager } from "@/components/admin/BatchManager";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
-import { PageHeader } from "@/components/admin/ui";
-import { deleteProduct, deleteProductImage, makeImageCover, saveProduct } from "../../../actions/products";
+import { PageHeader } from "@/components/admin/AdminUI";
+import { deleteProduct, deleteProductImage, makeImageCover, saveProduct } from "../../../actions/product-actions";
 
 export const metadata = { title: "تعديل منتج" };
 
@@ -31,7 +31,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
     <div className="max-w-4xl space-y-6">
       <PageHeader title={p.name} />
       {sp.saved && <p className="rounded-xl bg-brand-soft p-3 text-sm font-bold text-brand-strong">تم حفظ التعديلات.</p>}
-      {sp.created && <p className="rounded-xl bg-brand-soft p-3 text-sm font-bold text-brand-strong">تمت إضافة المنتج. <Link href={`/p/${p.slug}`} target="_blank" className="underline">شوفه في المتجر</Link></p>}
+      {sp.created && <p className="rounded-xl bg-brand-soft p-3 text-sm font-bold text-brand-strong">تمت إضافة المنتج. <Link href={`/product/${p.slug}`} target="_blank" className="underline">شوفه في المتجر</Link></p>}
 
       {p.images.length > 0 && (
         <section className="card p-4">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "../cart/CartProvider";
-import { BagIcon, GridIcon, HomeIcon, SearchIcon } from "../icons";
+import { BagIcon, GridIcon, HomeIcon, SearchIcon } from "../Icons";
 
 const items = [
   { href: "/", label: "الرئيسية", Icon: HomeIcon },
@@ -12,7 +12,7 @@ const items = [
   { href: "/cart", label: "السلة", Icon: BagIcon },
 ];
 
-/** شريط سفلي للموبايل زي التطبيقات */
+/** الشريط اللي تحت في الموبايل (زي التطبيقات). في الكمبيوتر ما يظهرش */
 export function BottomNav() {
   const path = usePathname();
   const { count, ready } = useCart();

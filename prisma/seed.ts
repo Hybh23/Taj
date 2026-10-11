@@ -1,3 +1,6 @@
+// تعبئة قاعدة البيانات أول مرة: الأقسام، المدن وأسعار التوصيل، وأول حساب أدمن.
+// نشغلها بـ npm run db:seed. لو تشغلت مرة ثانية ما تكرر شي.
+
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { categories } from "./data/categories";

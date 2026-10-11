@@ -1,4 +1,5 @@
-// شعار مؤقت: تاج + كلمة "تاج". لما يجي الشعار الرسمي نبدّلوا الملف هذا بس.
+// شعار تاج المؤقت (تاج + كلمة «تاج»).
+// لما يجيني الشعار الرسمي، نبدل الملف هذا بس وكل الموقع يتبدل معاه.
 
 export function Crown({ className = "", color = "currentColor", gem }: { className?: string; color?: string; gem?: string }) {
   return (
@@ -22,7 +23,7 @@ export function Logo({ className = "", compact = false }: { className?: string; 
   );
 }
 
-/** الشريحة الأولى في الصفحة الرئيسية: خلفية صفراء وتاج أخضر بس */
+/** أول شريحة في الصفحة الرئيسية: خلفية صفراء وتاج أخضر، من غير منتجات */
 export function LogoHero() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center bg-logo-bg text-logo-green">

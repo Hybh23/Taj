@@ -1,6 +1,6 @@
-import { listProducts, searchWhere } from "@/lib/catalog";
+import { listProducts, searchWhere } from "@/lib/product-queries";
 import { ProductGrid } from "@/components/store/ProductCard";
-import { SearchIcon } from "@/components/icons";
+import { SearchIcon } from "@/components/Icons";
 
 export const metadata = { title: "بحث" };
 

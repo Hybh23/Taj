@@ -1,6 +1,6 @@
 import { Logo } from "@/components/Logo";
-import { ActionForm, Submit } from "@/components/admin/Form";
-import { login } from "../actions/auth";
+import { ActionForm, Submit } from "@/components/admin/ActionForm";
+import { login } from "../actions/login-actions";
 
 export const metadata = { title: "دخول الإدارة", robots: { index: false } };
 

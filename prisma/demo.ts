@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 
-// منتجات تجريبية للتطوير بس، باش الصفحات ما تكونش فاضية. ما تتشغلش في الإنتاج.
+// منتجات وهمية نستعملها على جهازي وقت التطوير باش الصفحات ما تكونش فاضية.
+// (npm run db:demo) ما نشغلهاش أبداً على الموقع الحقيقي.
 const demo = [
   { name: "عطر ليلي فلورال", brand: "Maison Noor", cat: "women-perfumes", variants: [["50 مل", 180], ["100 مل", 290]] },
   { name: "عطر عود ملكي", brand: "Oud House", cat: "men-perfumes", variants: [["100 مل", 320]] },

@@ -1,11 +1,13 @@
 "use client";
 
+// صفحة إتمام الطلب: بيانات الزبون، المدينة، طريقة الدفع، وملخص الطلب.
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
-import { placeOrder, type CheckoutState } from "@/app/(store)/actions";
+import { placeOrder, type CheckoutState } from "@/app/(store)/checkout-actions";
 import { formatLYD } from "@/lib/money";
-import type { PAYMENT_OPTIONS } from "@/lib/payments";
+import type { PAYMENT_OPTIONS } from "@/lib/payment-methods";
 import { useCart } from "./CartProvider";
 
 type City = { id: string; name: string; fee: number; time: string };
@@ -23,7 +25,7 @@ export function CheckoutForm({
   const [cityId, setCityId] = useState("");
   const city = regions.flatMap((r) => r.cities).find((c) => c.id === cityId);
 
-  // مرة وحدة بس لكل طلب: clear() يغيّر السلة ويعاود يشغّل الـ effect
+  // ننفذ هذا مرة وحدة بس لكل طلب. clear() يغيّر السلة، ولو ما حطيتش الشرط يعاود يشتغل بلا نهاية
   const handled = useRef<string | null>(null);
   useEffect(() => {
     if (!state.token || handled.current === state.token) return;
@@ -49,7 +51,7 @@ export function CheckoutForm({
     <form
       className="grid gap-6 lg:grid-cols-[1fr_360px]"
       onSubmit={(e) => {
-        // ما نستعملوش action={...} لأن React يفضّي الفورم بعد الإرسال، والزبون يخسر اللي كتبه لو فيه خطأ
+        // ما نستعملش action={...}: React يفضّي الفورم بعد الإرسال، والزبون يخسر كل اللي كتبه لو غلط في الرقم
         e.preventDefault();
         if (pending) return;
         const data = new FormData(e.currentTarget);

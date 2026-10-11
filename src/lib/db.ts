@@ -1,3 +1,5 @@
+// الاتصال بقاعدة البيانات. أي ملف يبي يقرا أو يكتب يستورد db من هني.
+
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };

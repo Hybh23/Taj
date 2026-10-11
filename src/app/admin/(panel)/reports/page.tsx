@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { formatLYD } from "@/lib/money";
-import { dailySales, daysAgo, salesSummary, topProducts } from "@/lib/reports";
-import { PageHeader, Stat } from "@/components/admin/ui";
+import { dailySales, daysAgo, salesSummary, topProducts } from "@/lib/report-queries";
+import { PageHeader, Stat } from "@/components/admin/AdminUI";
 
 export const metadata = { title: "التقارير" };
 
