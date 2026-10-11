@@ -1,0 +1,248 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── الكتالوج ────────────────────────────────────────────
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  image     String?
+  parentId  String?
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children  Category[] @relation("CategoryTree")
+  sortOrder Int        @default(0)
+  isActive  Boolean    @default(true)
+  products  Product[]
+  createdAt DateTime   @default(now())
+
+  @@index([parentId])
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  logo      String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+enum ProductStatus {
+  ACTIVE
+  HIDDEN
+}
+
+model Product {
+  id                String           @id @default(cuid())
+  name              String
+  slug              String           @unique
+  description       String           @default("")
+  categoryId        String
+  category          Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brandId           String?
+  brand             Brand?           @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  status            ProductStatus    @default(ACTIVE)
+  isFeatured        Boolean          @default(false)
+  tags              String[]         @default([])
+  lowStockThreshold Int              @default(3)
+  images            ProductImage[]
+  variants          ProductVariant[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([categoryId])
+  @@index([brandId])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+}
+
+// كل منتج عنده خيار واحد على الأقل (الحجم أو الدرجة). المنتج البسيط عنده خيار واحد اسمه فاضي.
+model ProductVariant {
+  id          String       @id @default(cuid())
+  productId   String
+  product     Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name        String       @default("")
+  sku         String?      @unique
+  barcode     String?
+  price       Decimal      @db.Decimal(10, 2)
+  salePrice   Decimal?     @db.Decimal(10, 2)
+  saleEndsAt  DateTime?
+  sortOrder   Int          @default(0)
+  batches     StockBatch[]
+  orderItems  OrderItem[]
+
+  @@index([productId])
+}
+
+// المخزون يتسجل بالدفعة: كل شحنة ليها كمية وتاريخ صلاحية وسعر شراء.
+model StockBatch {
+  id          String            @id @default(cuid())
+  variantId   String
+  variant     ProductVariant    @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity    Int
+  initialQty  Int
+  expiresAt   DateTime?
+  costPrice   Decimal?          @db.Decimal(10, 2)
+  receivedAt  DateTime          @default(now())
+  note        String?
+  allocations OrderAllocation[]
+
+  @@index([variantId])
+  @@index([expiresAt])
+}
+
+// ─── التوصيل ─────────────────────────────────────────────
+
+model Region {
+  id        String @id @default(cuid())
+  name      String @unique
+  sortOrder Int    @default(0)
+  cities    City[]
+}
+
+model City {
+  id           String  @id @default(cuid())
+  name         String
+  regionId     String
+  region       Region  @relation(fields: [regionId], references: [id], onDelete: Restrict)
+  deliveryFee  Decimal @db.Decimal(10, 2)
+  deliveryTime String  @default("")
+  sortOrder    Int     @default(0)
+  isActive     Boolean @default(true)
+  orders       Order[]
+
+  @@unique([regionId, name])
+}
+
+// ─── الطلبات ─────────────────────────────────────────────
+
+enum OrderStatus {
+  NEW
+  CONFIRMED
+  PREPARING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  SADAD
+  EDFALI
+  LOCAL_CARD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  number        Int           @unique @default(autoincrement())
+  // رابط تتبع الطلب للزبون، عشوائي باش محد يقدر يخمّن طلبات غيره
+  publicToken   String        @unique @default(cuid())
+  customerName  String
+  phone         String
+  cityId        String?
+  city          City?         @relation(fields: [cityId], references: [id], onDelete: SetNull)
+  cityName      String
+  address       String
+  notes         String        @default("")
+  subtotal      Decimal       @db.Decimal(10, 2)
+  deliveryFee   Decimal       @db.Decimal(10, 2)
+  discount      Decimal       @default(0) @db.Decimal(10, 2)
+  total         Decimal       @db.Decimal(10, 2)
+  paymentMethod PaymentMethod @default(CASH_ON_DELIVERY)
+  paymentStatus PaymentStatus @default(PENDING)
+  status        OrderStatus   @default(NEW)
+  adminNote     String        @default("")
+  items         OrderItem[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([phone])
+}
+
+model OrderItem {
+  id          String            @id @default(cuid())
+  orderId     String
+  order       Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId   String?
+  variant     ProductVariant?   @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  productName String
+  variantName String            @default("")
+  unitPrice   Decimal           @db.Decimal(10, 2)
+  // متوسط سعر الشراء وقت البيع، للتقارير
+  unitCost    Decimal?          @db.Decimal(10, 2)
+  quantity    Int
+  allocations OrderAllocation[]
+
+  @@index([orderId])
+}
+
+// من أي دفعة انخصم كل صنف، باش نرجعوه لنفس الدفعة لو الطلب تلغى
+model OrderAllocation {
+  id          String     @id @default(cuid())
+  orderItemId String
+  orderItem   OrderItem  @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  batchId     String
+  batch       StockBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  quantity    Int
+
+  @@index([orderItemId])
+  @@index([batchId])
+}
+
+// ─── المحتوى والإعدادات ──────────────────────────────────
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String   @default("")
+  subtitle  String   @default("")
+  image     String?
+  link      String?
+  bgColor   String   @default("#F6E7A6")
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+enum AdminRole {
+  OWNER
+  STAFF
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(STAFF)
+  createdAt    DateTime  @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}

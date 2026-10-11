@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+ * ألوان تاج — كل الألوان هنا. لو بدّلتوا الهوية، بدّلوا القيم هذي بس.
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f6;
+  --ink: #17201a;
+  --muted: #6b746e;
+  --line: #e6e9e7;
+
+  --brand: #3f9a5c;        /* أخضر الشعار — الأزرار والروابط */
+  --brand-ink: #ffffff;
+  --brand-soft: #eaf5ed;
+  --brand-strong: #2f7a47;
+
+  --logo-bg: #f6e7a6;      /* أصفر خلفية الشعار */
+  --logo-green: #5fb377;
+
+  --danger: #d6342c;       /* الأخطاء والتنبيهات */
+  --danger-soft: #fdecea;
+  --warn: #b7791f;
+  --warn-soft: #fdf3e1;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-strong: var(--brand-strong);
+  --color-logo-bg: var(--logo-bg);
+  --color-logo-green: var(--logo-green);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-tajawal), system-ui, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-brand-ink hover:bg-brand-strong;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-bg text-ink hover:bg-surface;
+}
+@utility btn-danger {
+  @apply btn bg-danger-soft text-danger hover:bg-danger hover:text-white;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-bold text-ink;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-bg;
+}
