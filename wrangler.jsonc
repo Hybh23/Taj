@@ -1,0 +1,13 @@
+// إعدادات Cloudflare: الموقع صفحات جاهزة في مجلد out (يطلعها npm run build)،
+// وCloudflare يعرضها كما هي. ما فيش سيرفر ولا Worker script.
+{
+  "name": "taj",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./out",
+    // صفحة مش موجودة ← نعرض out/404.html
+    "not_found_handling": "404-page",
+    // /product/?slug=... يفتح out/product/index.html
+    "html_handling": "auto-trailing-slash"
+  }
+}

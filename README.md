@@ -6,7 +6,7 @@
 | الخدمة | شن تعمل |
 |---|---|
 | GitHub | يحفظ الكود |
-| Cloudflare Pages | يعرض الموقع (صفحات جاهزة، ما فيش سيرفر) |
+| Cloudflare | يعرض الموقع (صفحات جاهزة، ما فيش سيرفر) |
 | Supabase | قاعدة البيانات، الدخول للوحة التحكم، والصور |
 
 الصفحات تكلم Supabase مباشرة من المتصفح. الجداول كلها مقفولة، وكل حاجة تصير
@@ -24,25 +24,25 @@
    insert into admins (user_id, name, role) select id, 'المدير', 'owner' from auth.users where email = 'الإيميل هني';
    ```
 
-## Cloudflare Pages
+## Cloudflare
 
-**Workers & Pages** ← Create ← Pages ← Connect to Git ← نختار `Hybh23/Taj`:
+**Workers & Pages** ← Create ← Import a repository ← نختار `Hybh23/Taj`:
 
 | الخانة | القيمة |
 |---|---|
-| Framework preset | None |
 | Build command | `npm run build` |
-| Build output directory | `out` |
+| Deploy command | `npx wrangler deploy` |
 
-ونزيد في **Environment variables**:
+وفي **Advanced settings** ← **Build variables** نزيد:
 
 | الاسم | القيمة |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | رابط المشروع من Supabase ← Project Settings ← API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | المفتاح العام (anon / publishable) من نفس الصفحة |
 
-المفتاح هذا عام عادي ويطلع في المتصفح. ما نحطوش أبداً الـ service_role أو الـ secret key.
-كل ما ندمجوا في `main`، Cloudflare يبني وينشر لوحده.
+- Cloudflare يقرا `wrangler.jsonc` ويعرض مجلد `out` كما هو. ما فيش سيرفر، والصفحات الثابتة مجانية.
+- المفتاح هذا عام عادي ويطلع في المتصفح. ما نحطوش أبداً الـ service_role أو الـ secret key.
+- كل ما ندمجوا في `main`، Cloudflare يبني وينشر لوحده.
 
 ## على جهازي
 
