@@ -2,6 +2,7 @@
 
 // أسفل الصفحة في المتجر: التواصل والروابط.
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import type { StoreSettings } from "@/lib/types";
 import { useRpc } from "@/lib/use-rpc";
@@ -15,31 +16,31 @@ export function StoreFooter() {
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm sm:grid-cols-3">
         <div>
           <Logo />
-          <p className="mt-3 text-muted">عطور، مكياج، عناية وإكسسوارات. توصيل لكل مدن ليبيا.</p>
+          <p className="mt-3 text-muted">{texts.footer.about}</p>
         </div>
         <div className="space-y-2">
-          <p className="font-bold">تواصل معانا</p>
+          <p className="font-bold">{texts.footer.contact}</p>
           {settings.whatsapp && (
             <a href={waLink(settings.whatsapp)} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">
-              واتساب: <span dir="ltr">{settings.whatsapp}</span>
+              {texts.footer.whatsapp} <span dir="ltr">{settings.whatsapp}</span>
             </a>
           )}
           {settings.phone && (
             <a href={`tel:${settings.phone}`} className="block text-muted hover:text-brand">
-              هاتف: <span dir="ltr">{settings.phone}</span>
+              {texts.footer.phone} <span dir="ltr">{settings.phone}</span>
             </a>
           )}
           {settings.address && <p className="text-muted">{settings.address}</p>}
         </div>
         <div className="space-y-2">
-          <p className="font-bold">روابط</p>
-          <Link href="/categories/" className="block text-muted hover:text-brand">كل الأقسام</Link>
-          <Link href="/delivery/" className="block text-muted hover:text-brand">أسعار التوصيل</Link>
-          {settings.instagram && <a href={settings.instagram} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">إنستغرام</a>}
-          {settings.facebook && <a href={settings.facebook} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">فيسبوك</a>}
+          <p className="font-bold">{texts.footer.links}</p>
+          <Link href="/categories/" className="block text-muted hover:text-brand">{texts.footer.allCategories}</Link>
+          <Link href="/delivery/" className="block text-muted hover:text-brand">{texts.footer.deliveryPrices}</Link>
+          {settings.instagram && <a href={settings.instagram} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.instagram}</a>}
+          {settings.facebook && <a href={settings.facebook} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.facebook}</a>}
         </div>
       </div>
-      <p className="text-center text-xs text-muted">© {new Date().getFullYear()} تاج</p>
+      <p className="text-center text-xs text-muted">© {new Date().getFullYear()} {texts.site.name}</p>
     </footer>
   );
 }

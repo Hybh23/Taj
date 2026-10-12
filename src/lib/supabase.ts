@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { fill, texts } from "@/texts";
 
 // الاتصال بـ Supabase من المتصفح.
 // المفتاح هذا عام (publishable): يطلع لأي زائر في المتصفح، فعادي يكون في الكود.
@@ -22,8 +23,11 @@ export async function rpc<T>(fn: string, args?: Record<string, unknown>): Promis
   return data as T;
 }
 
+/** قاعدة البيانات ترجع مفتاح (زي phone_invalid أو not_enough_stock:اسم المنتج)، وهني نحوله للكلام اللي في texts.errors */
 function cleanError(msg: string): string {
-  if (/fetch|network/i.test(msg)) return "ما فيش اتصال، تأكد من الإنترنت وعاود";
-  if (/permission denied/i.test(msg)) return "ما عندكش صلاحية";
-  return msg;
+  if (/fetch|network/i.test(msg)) return texts.common.noConnection;
+  if (/permission denied/i.test(msg)) return texts.common.noPermission;
+  const [key, ...rest] = msg.split(":");
+  const text = (texts.errors as Record<string, string>)[key];
+  return text ? fill(text, { name: rest.join(":") }) : msg;
 }

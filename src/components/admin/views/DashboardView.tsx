@@ -2,6 +2,7 @@
 
 // الرئيسية في لوحة التحكم: أرقام اليوم والشهر، تنبيهات المخزون، وآخر الطلبات
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { useRpc } from "@/lib/use-rpc";
 import { formatLYD } from "@/lib/money";
@@ -29,25 +30,25 @@ export function DashboardView() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-black">الرئيسية</h1>
+      <h1 className="text-2xl font-black">{texts.admin.dashboard.title}</h1>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="طلبات جديدة تستنى" value={d.newOrders} tone={d.newOrders ? "warn" : "default"} href="/admin/orders/?status=new" />
-        <Stat label="مبيعات اليوم" value={formatLYD(d.today)} />
-        <Stat label="مبيعات آخر 30 يوم" value={formatLYD(d.month)} href="/admin/reports/" />
-        <Stat label="الربح آخر 30 يوم" value={formatLYD(d.monthProfit)} href="/admin/reports/" />
-        <Stat label="صلاحيتها تخلص خلال 60 يوم" value={d.expiringSoon} tone={d.expiringSoon ? "warn" : "default"} href="/admin/inventory/" />
-        <Stat label="دفعات منتهية الصلاحية" value={d.expired} tone={d.expired ? "danger" : "default"} href="/admin/inventory/" />
-        <Stat label="مخزون ناقص" value={d.lowStock} tone={d.lowStock ? "warn" : "default"} href="/admin/inventory/" />
-        <Stat label="طلبات آخر 30 يوم" value={d.monthOrders} />
+        <Stat label={texts.admin.dashboard.newOrders} value={d.newOrders} tone={d.newOrders ? "warn" : "default"} href="/admin/orders/?status=new" />
+        <Stat label={texts.admin.dashboard.today} value={formatLYD(d.today)} />
+        <Stat label={texts.admin.dashboard.month} value={formatLYD(d.month)} href="/admin/reports/" />
+        <Stat label={texts.admin.dashboard.monthProfit} value={formatLYD(d.monthProfit)} href="/admin/reports/" />
+        <Stat label={texts.admin.dashboard.expiringSoon} value={d.expiringSoon} tone={d.expiringSoon ? "warn" : "default"} href="/admin/inventory/" />
+        <Stat label={texts.admin.dashboard.expired} value={d.expired} tone={d.expired ? "danger" : "default"} href="/admin/inventory/" />
+        <Stat label={texts.admin.dashboard.lowStock} value={d.lowStock} tone={d.lowStock ? "warn" : "default"} href="/admin/inventory/" />
+        <Stat label={texts.admin.dashboard.monthOrders} value={d.monthOrders} />
       </div>
 
       <section className="card overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
-          <h2 className="font-black">آخر الطلبات</h2>
-          <Link href="/admin/orders/" className="text-sm font-bold text-brand">الكل</Link>
+          <h2 className="font-black">{texts.admin.dashboard.recentOrders}</h2>
+          <Link href="/admin/orders/" className="text-sm font-bold text-brand">{texts.admin.dashboard.all}</Link>
         </div>
         {d.recent.length === 0 ? (
-          <p className="p-6 text-center text-muted">ما فيش طلبات لسه</p>
+          <p className="p-6 text-center text-muted">{texts.admin.dashboard.noOrders}</p>
         ) : (
           <ul className="divide-y divide-line">
             {d.recent.map((o) => (

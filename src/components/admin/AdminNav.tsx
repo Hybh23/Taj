@@ -2,20 +2,21 @@
 
 // قائمة صفحات لوحة التحكم.
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/admin/", label: "الرئيسية" },
-  { href: "/admin/orders/", label: "الطلبات" },
-  { href: "/admin/products/", label: "المنتجات" },
-  { href: "/admin/inventory/", label: "المخزون والصلاحية" },
-  { href: "/admin/categories/", label: "الأقسام" },
-  { href: "/admin/brands/", label: "الماركات" },
-  { href: "/admin/banners/", label: "الإعلانات" },
-  { href: "/admin/cities/", label: "المدن والتوصيل" },
-  { href: "/admin/reports/", label: "التقارير" },
-  { href: "/admin/settings/", label: "الإعدادات" },
+  { href: "/admin/", label: texts.admin.nav.dashboard },
+  { href: "/admin/orders/", label: texts.admin.nav.orders },
+  { href: "/admin/products/", label: texts.admin.nav.products },
+  { href: "/admin/inventory/", label: texts.admin.nav.inventory },
+  { href: "/admin/categories/", label: texts.admin.nav.categories },
+  { href: "/admin/brands/", label: texts.admin.nav.brands },
+  { href: "/admin/banners/", label: texts.admin.nav.banners },
+  { href: "/admin/cities/", label: texts.admin.nav.cities },
+  { href: "/admin/reports/", label: texts.admin.nav.reports },
+  { href: "/admin/settings/", label: texts.admin.nav.settings },
 ];
 
 export function AdminNav() {

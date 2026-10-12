@@ -1,6 +1,7 @@
 // شعار تاج المؤقت (تاج + كلمة «تاج»).
 // لما يجيني الشعار الرسمي، نبدل الملف هذا بس وكل الموقع يتبدل معاه.
 
+import { texts } from "@/texts";
 export function Crown({ className = "", color = "currentColor", gem }: { className?: string; color?: string; gem?: string }) {
   return (
     <svg viewBox="0 0 120 76" className={className} aria-hidden fill={color}>
@@ -16,9 +17,9 @@ export function Crown({ className = "", color = "currentColor", gem }: { classNa
 
 export function Logo({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 text-logo-green ${className}`} aria-label="تاج">
+    <span className={`inline-flex items-center gap-1.5 text-logo-green ${className}`} aria-label={texts.site.name}>
       <Crown className={compact ? "h-5 w-auto" : "h-7 w-auto"} />
-      <span className={`font-black leading-none ${compact ? "text-xl" : "text-3xl"}`}>تاج</span>
+      <span className={`font-black leading-none ${compact ? "text-xl" : "text-3xl"}`}>{texts.site.name}</span>
     </span>
   );
 }
@@ -28,8 +29,8 @@ export function LogoHero() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center bg-logo-bg text-logo-green">
       <Crown className="h-14 w-auto sm:h-20" gem="var(--logo-bg)" />
-      <span className="mt-1 text-6xl font-black leading-none sm:text-7xl">تاج</span>
-      <span className="mt-3 text-sm font-bold text-logo-green/80 sm:text-base">للعطور ومستحضرات التجميل</span>
+      <span className="mt-1 text-6xl font-black leading-none sm:text-7xl">{texts.site.name}</span>
+      <span className="mt-3 text-sm font-bold text-logo-green/80 sm:text-base">{texts.site.tagline}</span>
     </div>
   );
 }

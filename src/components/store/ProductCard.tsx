@@ -1,5 +1,6 @@
 // بطاقة المنتج في القوائم، وصورة المنتج، وشبكة البطاقات.
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import type { ProductCardDTO } from "@/lib/types";
 import { productHref } from "@/lib/links";
@@ -24,11 +25,11 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
         <ProductImage src={p.image} alt={p.name} className="transition duration-300 group-hover:scale-[1.03]" />
         <div className="absolute top-2 right-2 flex flex-col items-start gap-1">
           {discount > 0 && <span className="rounded-full bg-danger px-2 py-0.5 text-[11px] font-bold text-white">-{discount}%</span>}
-          {p.isNew && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">جديد</span>}
+          {p.isNew && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{texts.productCard.new}</span>}
         </div>
         {!p.inStock && (
           <div className="absolute inset-0 grid place-items-center bg-white/60">
-            <span className="rounded-full bg-ink/80 px-3 py-1 text-xs font-bold text-white">نفذت الكمية</span>
+            <span className="rounded-full bg-ink/80 px-3 py-1 text-xs font-bold text-white">{texts.productCard.outOfStock}</span>
           </div>
         )}
       </Link>
@@ -53,7 +54,7 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
   );
 }
 
-export function ProductGrid({ products, empty = "ما فيش منتجات هنا لسه" }: { products: ProductCardDTO[]; empty?: string }) {
+export function ProductGrid({ products, empty = texts.productCard.emptyList }: { products: ProductCardDTO[]; empty?: string }) {
   if (!products.length) return <p className="py-16 text-center text-muted">{empty}</p>;
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">

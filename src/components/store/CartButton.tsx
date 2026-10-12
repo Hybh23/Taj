@@ -2,6 +2,7 @@
 
 // أيقونة السلة فوق، وعليها عدد الأصناف.
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { useCart } from "../cart/CartProvider";
 import { BagIcon } from "../Icons";
@@ -9,7 +10,7 @@ import { BagIcon } from "../Icons";
 export function CartButton() {
   const { count, ready, lastAdded } = useCart();
   return (
-    <Link href="/cart/" className="relative grid size-10 place-items-center rounded-full hover:bg-surface" aria-label="السلة">
+    <Link href="/cart/" className="relative grid size-10 place-items-center rounded-full hover:bg-surface" aria-label={texts.header.cart}>
       <BagIcon className="size-6" />
       {ready && count > 0 && (
         <span

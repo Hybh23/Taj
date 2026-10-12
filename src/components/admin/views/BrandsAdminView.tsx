@@ -2,6 +2,7 @@
 
 // الماركات: إضافة، تعديل الاسم والشعار، وحذف (المنتجات تقعد بدون ماركة)
 
+import { fill, texts } from "@/texts";
 import { rpc } from "@/lib/supabase";
 import { useRpc } from "@/lib/use-rpc";
 import { deleteImages, filesFrom, uploadImage } from "@/lib/image-upload";
@@ -27,27 +28,27 @@ export function BrandsAdminView() {
 
   return (
     <div className="max-w-3xl space-y-5">
-      <PageHeader title="الماركات" />
+      <PageHeader title={texts.admin.brands.title} />
       <ActionForm action={saveBrand(null, null)} onSuccess={reload} resetOnSuccess className="card flex flex-wrap items-end gap-3 p-4">
-        <label className="flex-1"><span className="label text-xs">ماركة جديدة</span><input name="name" className="input" required /></label>
-        <label className="flex-1"><span className="label text-xs">شعار (اختياري)</span><input name="logo" type="file" accept="image/*" className="input" /></label>
-        <Submit>إضافة</Submit>
+        <label className="flex-1"><span className="label text-xs">{texts.admin.brands.new}</span><input name="name" className="input" required /></label>
+        <label className="flex-1"><span className="label text-xs">{texts.admin.brands.logoOptional}</span><input name="logo" type="file" accept="image/*" className="input" /></label>
+        <Submit>{texts.common.add}</Submit>
       </ActionForm>
       <div className="card divide-y divide-line">
-        {data.length === 0 && <p className="p-6 text-center text-muted">ما فيش ماركات لسه. تقدر تضيفها كمان من فورم المنتج.</p>}
+        {data.length === 0 && <p className="p-6 text-center text-muted">{texts.admin.brands.empty}</p>}
         {data.map((b) => (
           <details key={b.id}>
             <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
               {b.logo ? <img src={b.logo} alt="" className="size-9 rounded-lg object-contain" /> : <span className="grid size-9 place-items-center rounded-lg bg-surface font-black text-muted">{b.name[0]}</span>}
               <span className="font-bold">{b.name}</span>
-              <span className="text-xs text-muted">{b.productCount} منتج</span>
-              <span className="ms-auto text-xs font-bold text-brand">تعديل</span>
+              <span className="text-xs text-muted">{fill(texts.admin.brands.productCount, { count: b.productCount })}</span>
+              <span className="ms-auto text-xs font-bold text-brand">{texts.common.edit}</span>
             </summary>
             <div className="px-4 pb-4">
               <ActionForm action={saveBrand(b.id, b.logo)} onSuccess={reload} className="flex flex-wrap items-end gap-3">
-                <label className="flex-1"><span className="label text-xs">الاسم</span><input name="name" defaultValue={b.name} className="input" required /></label>
-                <label className="flex-1"><span className="label text-xs">شعار جديد</span><input name="logo" type="file" accept="image/*" className="input" /></label>
-                <Submit>حفظ</Submit>
+                <label className="flex-1"><span className="label text-xs">{texts.admin.brands.name}</span><input name="name" defaultValue={b.name} className="input" required /></label>
+                <label className="flex-1"><span className="label text-xs">{texts.admin.brands.newLogo}</span><input name="logo" type="file" accept="image/*" className="input" /></label>
+                <Submit>{texts.common.save}</Submit>
               </ActionForm>
               <ConfirmButton
                 action={async () => {
@@ -55,10 +56,10 @@ export function BrandsAdminView() {
                   await deleteImages([logo]);
                   reload();
                 }}
-                message={`حذف «${b.name}»؟ المنتجات تبقى بدون ماركة.`}
+                message={fill(texts.admin.brands.deleteConfirm, { name: b.name })}
                 className="mt-2 text-sm font-bold text-danger"
               >
-                حذف
+                {texts.common.delete}
               </ConfirmButton>
             </div>
           </details>

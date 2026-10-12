@@ -1,15 +1,16 @@
 "use client";
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "../cart/CartProvider";
 import { BagIcon, GridIcon, HomeIcon, SearchIcon } from "../Icons";
 
 const items = [
-  { href: "/", label: "الرئيسية", Icon: HomeIcon },
-  { href: "/categories/", label: "الأقسام", Icon: GridIcon },
-  { href: "/search/", label: "بحث", Icon: SearchIcon },
-  { href: "/cart/", label: "السلة", Icon: BagIcon },
+  { href: "/", label: texts.bottomNav.home, Icon: HomeIcon },
+  { href: "/categories/", label: texts.bottomNav.categories, Icon: GridIcon },
+  { href: "/search/", label: texts.bottomNav.search, Icon: SearchIcon },
+  { href: "/cart/", label: texts.bottomNav.cart, Icon: BagIcon },
 ];
 
 /** الشريط اللي تحت في الموبايل (زي التطبيقات). في الكمبيوتر ما يظهرش */

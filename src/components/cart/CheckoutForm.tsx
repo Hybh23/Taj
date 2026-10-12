@@ -3,6 +3,7 @@
 // صفحة إتمام الطلب: بيانات الزبون، المدينة، طريقة الدفع، وملخص الطلب.
 // الطلب يتسجل بدالة place_order في Supabase، وهي اللي تحسب الأسعار وتخصم المخزون.
 
+import { fill, texts } from "@/texts";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -33,8 +34,8 @@ export function CheckoutForm() {
   if (lines.length === 0 && !done) {
     return (
       <div className="py-20 text-center">
-        <p className="mb-4 font-bold">السلة فاضية</p>
-        <Link href="/" className="btn-primary">ارجع للمتجر</Link>
+        <p className="mb-4 font-bold">{texts.checkout.empty}</p>
+        <Link href="/" className="btn-primary">{texts.checkout.backToStore}</Link>
       </div>
     );
   }
@@ -50,10 +51,10 @@ export function CheckoutForm() {
     const address = String(f.get("address") ?? "").trim();
     // نفس الفحص موجود في place_order. هني بس باش الزبون يشوف الخطأ جنب الخانة
     const errs: Record<string, string> = {};
-    if (name.length < 2) errs.customerName = "اكتب اسمك";
-    if (!phone) errs.phone = "رقم الموبايل غير صحيح (مثال: 0912345678)";
-    if (!cityId) errs.cityId = "اختار المدينة";
-    if (address.length < 4) errs.address = "اكتب العنوان بالتفصيل";
+    if (name.length < 2) errs.customerName = texts.checkout.errName;
+    if (!phone) errs.phone = texts.checkout.errPhone;
+    if (!cityId) errs.cityId = texts.checkout.errCity;
+    if (address.length < 4) errs.address = texts.checkout.errAddress;
     setFieldErrors(errs);
     setError("");
     if (Object.keys(errs).length) return;
@@ -83,23 +84,23 @@ export function CheckoutForm() {
   return (
     <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1fr_360px]">
       <div className="space-y-5">
-        <h1 className="text-2xl font-black">إتمام الطلب</h1>
+        <h1 className="text-2xl font-black">{texts.checkout.title}</h1>
 
         <fieldset className="card space-y-4 p-4">
-          <legend className="px-1 font-black">بياناتك</legend>
-          <Field label="الاسم" error={fe.customerName}>
+          <legend className="px-1 font-black">{texts.checkout.yourInfo}</legend>
+          <Field label={texts.checkout.name} error={fe.customerName}>
             <input name="customerName" className="input" autoComplete="name" required maxLength={80} />
           </Field>
-          <Field label="رقم الموبايل" error={fe.phone}>
-            <input name="phone" className="input text-left" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="091 234 5678" required />
+          <Field label={texts.checkout.phone} error={fe.phone}>
+            <input name="phone" className="input text-left" dir="ltr" inputMode="tel" autoComplete="tel" placeholder={texts.checkout.phonePlaceholder} required />
           </Field>
         </fieldset>
 
         <fieldset className="card space-y-4 p-4">
-          <legend className="px-1 font-black">التوصيل</legend>
-          <Field label="المدينة" error={fe.cityId}>
+          <legend className="px-1 font-black">{texts.checkout.delivery}</legend>
+          <Field label={texts.checkout.city} error={fe.cityId}>
             <select name="cityId" className="input" value={cityId} onChange={(e) => setCityId(e.target.value)} required>
-              <option value="">اختار المدينة</option>
+              <option value="">{texts.checkout.chooseCity}</option>
               {regions.data!.map((r) => (
                 <optgroup key={r.name} label={r.name}>
                   {r.cities.map((c) => (
@@ -111,17 +112,17 @@ export function CheckoutForm() {
               ))}
             </select>
           </Field>
-          {city?.time && <p className="-mt-2 text-xs text-muted">مدة التوصيل المتوقعة: {city.time}</p>}
-          <Field label="العنوان بالتفصيل" error={fe.address}>
-            <input name="address" className="input" placeholder="المنطقة، الشارع، أقرب معلم" required maxLength={300} />
+          {city?.time && <p className="-mt-2 text-xs text-muted">{fill(texts.checkout.expectedDelivery, { time: city.time })}</p>}
+          <Field label={texts.checkout.address} error={fe.address}>
+            <input name="address" className="input" placeholder={texts.checkout.addressPlaceholder} required maxLength={300} />
           </Field>
-          <Field label="ملاحظات (اختياري)">
+          <Field label={texts.checkout.notes}>
             <textarea name="notes" className="input min-h-20" maxLength={500} />
           </Field>
         </fieldset>
 
         <fieldset className="card space-y-2 p-4">
-          <legend className="px-1 font-black">طريقة الدفع</legend>
+          <legend className="px-1 font-black">{texts.checkout.paymentMethod}</legend>
           {PAYMENT_OPTIONS.map((p) => (
             <label
               key={p.method}
@@ -136,7 +137,7 @@ export function CheckoutForm() {
       </div>
 
       <aside className="card h-fit space-y-3 p-4 lg:sticky lg:top-20">
-        <h2 className="font-black">ملخص الطلب</h2>
+        <h2 className="font-black">{texts.checkout.summary}</h2>
         <ul className="space-y-2 text-sm">
           {lines.map((l) => (
             <li key={l.variantId} className="flex justify-between gap-2">
@@ -149,18 +150,18 @@ export function CheckoutForm() {
           ))}
         </ul>
         <div className="space-y-1.5 border-t border-line pt-3 text-sm">
-          <Row k="المجموع" v={formatLYD(subtotal)} />
-          <Row k="التوصيل" v={city ? formatLYD(city.fee) : "اختار المدينة"} />
+          <Row k={texts.checkout.subtotal} v={formatLYD(subtotal)} />
+          <Row k={texts.checkout.deliveryFee} v={city ? formatLYD(city.fee) : texts.checkout.chooseCity} />
           <div className="flex justify-between pt-1 text-base font-black">
-            <span>الإجمالي</span>
+            <span>{texts.checkout.total}</span>
             <span>{formatLYD(subtotal + (city?.fee ?? 0))}</span>
           </div>
         </div>
         {error && <p className="rounded-lg bg-danger-soft p-2.5 text-sm font-bold text-danger">{error}</p>}
         <button disabled={pending} className="btn-primary w-full py-3 text-base">
-          {pending ? "جاري الإرسال…" : "أكّد الطلب"}
+          {pending ? texts.checkout.submitting : texts.checkout.submit}
         </button>
-        <p className="text-center text-xs text-muted">بنكلموك على رقمك باش نأكدوا الطلب قبل الشحن.</p>
+        <p className="text-center text-xs text-muted">{texts.checkout.confirmNote}</p>
       </aside>
     </form>
   );

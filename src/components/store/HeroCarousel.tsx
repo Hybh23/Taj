@@ -1,5 +1,6 @@
 "use client";
 
+import { fill, texts } from "@/texts";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LogoHero } from "../Logo";
@@ -89,7 +90,7 @@ export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
             <button
               key={i}
               onClick={() => go(i)}
-              aria-label={`الشريحة ${i + 1}`}
+              aria-label={fill(texts.carousel.slide, { n: i + 1 })}
               className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-white" : "w-1.5 bg-white/60"} shadow`}
             />
           ))}

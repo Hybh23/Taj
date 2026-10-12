@@ -2,6 +2,7 @@
 
 // صفحة تأكيد الطلب (/order/?token=...): الزبون يوصلها بعد ما يأكد، والرابط عشوائي ما يتخمنش
 
+import { fill, texts } from "@/texts";
 import { useSearchParams } from "next/navigation";
 import { useRpc } from "@/lib/use-rpc";
 import { formatLYD } from "@/lib/money";
@@ -27,10 +28,10 @@ export function OrderView() {
   const { data: order, error, loading, reload } = useRpc<Order>(valid ? "get_order" : null, { p_token: token });
   const settings = useRpc<StoreSettings>("get_settings").data ?? {};
 
-  if (!valid) return <NotFound text="الطلب هذا مش موجود" />;
+  if (!valid) return <NotFound text={texts.orderPage.notFound} />;
   if (error) return <ErrorBox message={error} onRetry={reload} />;
   if (loading) return <Loading />;
-  if (!order) return <NotFound text="الطلب هذا مش موجود" />;
+  if (!order) return <NotFound text={texts.orderPage.notFound} />;
 
   return (
     <div className="mx-auto max-w-lg space-y-5 py-6">
@@ -38,15 +39,15 @@ export function OrderView() {
         <div className="mx-auto mb-3 grid size-16 place-items-center rounded-full bg-brand text-white">
           <CheckIcon className="size-8" />
         </div>
-        <h1 className="text-2xl font-black">وصلنا طلبك</h1>
+        <h1 className="text-2xl font-black">{texts.orderPage.received}</h1>
         <p className="mt-1 text-muted">
-          رقم الطلب <span className="font-black text-ink">#{order.number}</span> — بنكلموك قريب للتأكيد.
+          {texts.orderPage.orderNumber} <span className="font-black text-ink">#{order.number}</span> {texts.orderPage.willCall}
         </p>
       </div>
 
       <div className="card divide-y divide-line">
         <div className="flex justify-between p-4 text-sm">
-          <span className="text-muted">الحالة</span>
+          <span className="text-muted">{texts.orderPage.status}</span>
           <span className="rounded-full bg-brand-soft px-3 py-0.5 font-bold text-brand-strong">{ORDER_STATUS_LABEL[order.status]}</span>
         </div>
         <ul className="space-y-2 p-4 text-sm">
@@ -61,20 +62,20 @@ export function OrderView() {
           ))}
         </ul>
         <div className="space-y-1.5 p-4 text-sm">
-          <div className="flex justify-between"><span className="text-muted">التوصيل إلى {order.cityName}</span><span>{formatLYD(order.deliveryFee)}</span></div>
-          <div className="flex justify-between"><span className="text-muted">طريقة الدفع</span><span>{PAYMENT_LABEL[order.paymentMethod]}</span></div>
-          <div className="flex justify-between pt-1 text-base font-black"><span>الإجمالي</span><span>{formatLYD(order.total)}</span></div>
+          <div className="flex justify-between"><span className="text-muted">{fill(texts.orderPage.deliveryTo, { city: order.cityName })}</span><span>{formatLYD(order.deliveryFee)}</span></div>
+          <div className="flex justify-between"><span className="text-muted">{texts.orderPage.paymentMethod}</span><span>{PAYMENT_LABEL[order.paymentMethod]}</span></div>
+          <div className="flex justify-between pt-1 text-base font-black"><span>{texts.orderPage.total}</span><span>{formatLYD(order.total)}</span></div>
         </div>
       </div>
 
       {settings.whatsapp && (
         <a
-          href={waLink(settings.whatsapp, `السلام عليكم، بخصوص طلبي رقم #${order.number}`)}
+          href={waLink(settings.whatsapp, fill(texts.orderPage.whatsappMessage, { number: order.number }))}
           target="_blank"
           rel="noreferrer"
           className="btn w-full bg-[#25D366] py-3 text-white hover:brightness-95"
         >
-          <WhatsAppIcon /> تواصل معانا على واتساب
+          <WhatsAppIcon /> {texts.orderPage.contactWhatsapp}
         </a>
       )}
     </div>

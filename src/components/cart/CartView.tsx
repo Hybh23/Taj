@@ -2,6 +2,7 @@
 
 // صفحة السلة: الأصناف، تعديل الكمية، والمجموع.
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { rpc } from "@/lib/supabase";
@@ -55,8 +56,8 @@ export function CartView() {
         <div className="grid size-20 place-items-center rounded-full bg-surface text-muted">
           <BagIcon className="size-10" />
         </div>
-        <p className="text-lg font-bold">السلة فاضية</p>
-        <Link href="/" className="btn-primary">ابدا التسوق</Link>
+        <p className="text-lg font-bold">{texts.cart.empty}</p>
+        <Link href="/" className="btn-primary">{texts.cart.startShopping}</Link>
       </div>
     );
   }
@@ -67,7 +68,7 @@ export function CartView() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div>
-        <h1 className="mb-4 text-2xl font-black">السلة</h1>
+        <h1 className="mb-4 text-2xl font-black">{texts.cart.title}</h1>
         <ul className="divide-y divide-line">
           {lines.map((l) => {
             const out = unavailable.has(l.variantId);
@@ -80,27 +81,27 @@ export function CartView() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <Link href={productHref(l.slug)} className="line-clamp-2 text-sm font-bold">{l.productName}</Link>
                   {l.variantName && <span className="text-xs text-muted">{l.variantName}</span>}
-                  {out && <span className="text-xs font-bold text-danger">ما عادش متوفر — احذفه باش تكمل</span>}
+                  {out && <span className="text-xs font-bold text-danger">{texts.cart.unavailable}</span>}
                   <div className="mt-auto flex items-center justify-between pt-2">
                     <div className="flex items-center rounded-lg border border-line">
-                      <button className="grid size-8 place-items-center disabled:opacity-30" disabled={out || l.quantity >= max} onClick={() => setQty(l.variantId, l.quantity + 1)} aria-label="زيد"><PlusIcon /></button>
+                      <button className="grid size-8 place-items-center disabled:opacity-30" disabled={out || l.quantity >= max} onClick={() => setQty(l.variantId, l.quantity + 1)} aria-label={texts.common.increase}><PlusIcon /></button>
                       <span className="w-7 text-center text-sm font-bold">{l.quantity}</span>
-                      <button className="grid size-8 place-items-center" onClick={() => setQty(l.variantId, l.quantity - 1)} aria-label="نقص"><MinusIcon /></button>
+                      <button className="grid size-8 place-items-center" onClick={() => setQty(l.variantId, l.quantity - 1)} aria-label={texts.common.decrease}><MinusIcon /></button>
                     </div>
                     <span className="font-black">{formatLYD(l.price * l.quantity)}</span>
                   </div>
                 </div>
-                <button onClick={() => remove(l.variantId)} className="self-start p-1 text-muted hover:text-danger" aria-label="حذف"><TrashIcon /></button>
+                <button onClick={() => remove(l.variantId)} className="self-start p-1 text-muted hover:text-danger" aria-label={texts.cart.remove}><TrashIcon /></button>
               </li>
             );
           })}
         </ul>
       </div>
       <aside className="card h-fit space-y-3 p-4 lg:sticky lg:top-20">
-        <div className="flex justify-between text-sm"><span className="text-muted">المجموع</span><span className="font-bold">{formatLYD(blocked ? validSubtotal : subtotal)}</span></div>
-        <p className="text-xs text-muted">سعر التوصيل يتحسب حسب مدينتك في الخطوة الجاية.</p>
+        <div className="flex justify-between text-sm"><span className="text-muted">{texts.cart.subtotal}</span><span className="font-bold">{formatLYD(blocked ? validSubtotal : subtotal)}</span></div>
+        <p className="text-xs text-muted">{texts.cart.deliveryNote}</p>
         <Link href={blocked ? "#" : "/checkout/"} aria-disabled={blocked} className={`btn-primary w-full py-3 text-base ${blocked ? "pointer-events-none opacity-50" : ""}`}>
-          إتمام الطلب
+          {texts.cart.checkout}
         </Link>
       </aside>
     </div>

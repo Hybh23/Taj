@@ -2,6 +2,7 @@
 
 // جدول أسعار التوصيل لكل المدن
 
+import { texts } from "@/texts";
 import { useRpc } from "@/lib/use-rpc";
 import { formatLYD } from "@/lib/money";
 import { ErrorBox, Loading } from "../../DataState";
@@ -14,7 +15,7 @@ export function DeliveryView() {
   if (!data) return <Loading />;
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-black">أسعار التوصيل</h1>
+      <h1 className="text-2xl font-black">{texts.deliveryPage.title}</h1>
       <div className="grid gap-4 md:grid-cols-2">
         {data.map((r) => (
           <section key={r.name} className="card overflow-hidden">

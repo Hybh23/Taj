@@ -2,6 +2,7 @@
 
 // صفحة «كل الأقسام»: كل قسم رئيسي وتحته أقسامه الفرعية
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { useRpc } from "@/lib/use-rpc";
 import { categoryHref } from "@/lib/links";
@@ -15,7 +16,7 @@ export function CategoriesView() {
   if (!data) return <Loading />;
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-black">كل الأقسام</h1>
+      <h1 className="text-2xl font-black">{texts.categoriesPage.title}</h1>
       {data.map((c) => (
         <section key={c.id} className="card p-4">
           <Link href={categoryHref(c.slug)} className="text-lg font-black hover:text-brand">

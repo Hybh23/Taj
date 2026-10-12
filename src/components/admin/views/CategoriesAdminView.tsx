@@ -2,6 +2,7 @@
 
 // الأقسام: رئيسية وتحتها فرعية. إضافة، تعديل، إخفاء، وحذف (لو فاضي)
 
+import { fill, texts } from "@/texts";
 import { rpc } from "@/lib/supabase";
 import { useRpc } from "@/lib/use-rpc";
 import { deleteImages, filesFrom, uploadImage } from "@/lib/image-upload";
@@ -23,9 +24,9 @@ export function CategoriesAdminView() {
 
   return (
     <div className="max-w-4xl space-y-5">
-      <PageHeader title="الأقسام" />
+      <PageHeader title={texts.admin.categories.title} />
       <details className="card p-4">
-        <summary className="cursor-pointer font-black text-brand">+ قسم جديد</summary>
+        <summary className="cursor-pointer font-black text-brand">{texts.admin.categories.new}</summary>
         <CategoryFields roots={roots} onSaved={reload} />
       </details>
       <div className="space-y-3">
@@ -49,9 +50,9 @@ function Row({ c, roots, onSaved }: { c: Cat; roots: Cat[]; onSaved: () => void 
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
         {c.image ? <img src={c.image} alt="" className="size-9 rounded-lg object-cover" /> : <span className="size-9 rounded-lg bg-surface" />}
         <span className={`font-bold ${c.parent_id ? "" : "text-lg"}`}>{c.name}</span>
-        <span className="text-xs text-muted">{c.productCount} منتج</span>
-        {!c.is_active && <Badge tone="danger">مخفي</Badge>}
-        <span className="ms-auto text-xs font-bold text-brand group-open:hidden">تعديل</span>
+        <span className="text-xs text-muted">{fill(texts.admin.categories.productCount, { count: c.productCount })}</span>
+        {!c.is_active && <Badge tone="danger">{texts.common.hidden}</Badge>}
+        <span className="ms-auto text-xs font-bold text-brand group-open:hidden">{texts.common.edit}</span>
       </summary>
       <div className="border-t border-dashed border-line px-4 pb-4">
         <CategoryFields c={c} roots={roots} onSaved={onSaved} />
@@ -62,13 +63,13 @@ function Row({ c, roots, onSaved }: { c: Cat; roots: Cat[]; onSaved: () => void 
               await deleteImages([img]);
               onSaved();
             }}
-            message={`حذف قسم «${c.name}»؟`}
+            message={fill(texts.admin.categories.deleteConfirm, { name: c.name })}
             className="mt-2 text-sm font-bold text-danger"
           >
-            حذف القسم
+            {texts.admin.categories.deleteButton}
           </ConfirmButton>
         ) : (
-          <p className="mt-2 text-xs text-muted">ما ينفعش يتحذف لأن فيه منتجات أو أقسام فرعية. تقدر تخفيه.</p>
+          <p className="mt-2 text-xs text-muted">{texts.admin.categories.cannotDelete}</p>
         )}
       </div>
     </details>
@@ -92,24 +93,24 @@ function CategoryFields({ c, roots, onSaved }: { c?: Cat; roots: Cat[]; onSaved:
         },
       });
       if (image && c?.image) await deleteImages([c.image]);
-      return "تم حفظ القسم";
+      return texts.admin.categories.saved;
     });
 
   return (
     <ActionForm action={save} onSuccess={onSaved} resetOnSuccess={!c} className="mt-3 grid gap-3 sm:grid-cols-2">
-      <label><span className="label text-xs">الاسم</span><input name="name" defaultValue={c?.name} className="input" required /></label>
+      <label><span className="label text-xs">{texts.admin.categories.name}</span><input name="name" defaultValue={c?.name} className="input" required /></label>
       <label>
-        <span className="label text-xs">تحت قسم</span>
+        <span className="label text-xs">{texts.admin.categories.parent}</span>
         <select name="parentId" defaultValue={c?.parent_id ?? ""} className="input">
-          <option value="">— قسم رئيسي —</option>
+          <option value="">{texts.admin.categories.noParent}</option>
           {roots.filter((r) => r.id !== c?.id).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
         </select>
       </label>
-      <label><span className="label text-xs">رابط (slug)</span><input name="slug" defaultValue={c?.slug} dir="ltr" className="input" placeholder="تلقائي" /></label>
-      <label><span className="label text-xs">الترتيب</span><input name="sortOrder" type="number" defaultValue={c?.sort_order ?? 0} className="input" /></label>
-      <label><span className="label text-xs">صورة</span><input name="image" type="file" accept="image/*" className="input" /></label>
-      <label className="flex items-center gap-2 self-end pb-2.5 font-bold"><input type="checkbox" name="isActive" defaultChecked={c?.is_active ?? true} className="size-4 accent-[var(--brand)]" />ظاهر</label>
-      <div className="sm:col-span-2"><Submit>{c ? "حفظ" : "إضافة"}</Submit></div>
+      <label><span className="label text-xs">{texts.admin.categories.slug}</span><input name="slug" defaultValue={c?.slug} dir="ltr" className="input" placeholder={texts.admin.categories.slugPlaceholder} /></label>
+      <label><span className="label text-xs">{texts.admin.categories.sortOrder}</span><input name="sortOrder" type="number" defaultValue={c?.sort_order ?? 0} className="input" /></label>
+      <label><span className="label text-xs">{texts.admin.categories.image}</span><input name="image" type="file" accept="image/*" className="input" /></label>
+      <label className="flex items-center gap-2 self-end pb-2.5 font-bold"><input type="checkbox" name="isActive" defaultChecked={c?.is_active ?? true} className="size-4 accent-[var(--brand)]" />{texts.common.visible}</label>
+      <div className="sm:col-span-2"><Submit>{c ? texts.common.save : texts.common.add}</Submit></div>
     </ActionForm>
   );
 }

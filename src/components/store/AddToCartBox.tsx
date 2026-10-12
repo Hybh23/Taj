@@ -2,6 +2,7 @@
 
 // في صفحة المنتج: السعر، اختيار الحجم أو الدرجة، الكمية، وزر «أضف للسلة».
 
+import { fill, texts } from "@/texts";
 import Link from "next/link";
 import { useState } from "react";
 import { formatLYD } from "@/lib/money";
@@ -37,7 +38,7 @@ export function AddToCartBox({
 
       {showPicker && (
         <div>
-          <p className="label">الخيار</p>
+          <p className="label">{texts.productPage.option}</p>
           <div className="flex flex-wrap gap-2">
             {variants.map((x) => (
               <button
@@ -51,7 +52,7 @@ export function AddToCartBox({
                   x.id === v.id ? "border-brand bg-brand-soft text-brand-strong" : "border-line hover:border-brand"
                 }`}
               >
-                {x.name || "عادي"}
+                {x.name || texts.common.defaultVariant}
               </button>
             ))}
           </div>
@@ -60,14 +61,14 @@ export function AddToCartBox({
 
       {v.stock > 0 ? (
         <>
-          {v.stock <= 3 && <p className="text-sm font-bold text-warn">باقي {v.stock} بس</p>}
+          {v.stock <= 3 && <p className="text-sm font-bold text-warn">{fill(texts.productPage.onlyLeft, { count: v.stock })}</p>}
           <div className="flex gap-3">
             <div className="flex items-center rounded-xl border border-line">
-              <button className="grid size-11 place-items-center" onClick={() => setQty((q) => Math.min(max, q + 1))} aria-label="زيد">
+              <button className="grid size-11 place-items-center" onClick={() => setQty((q) => Math.min(max, q + 1))} aria-label={texts.common.increase}>
                 <PlusIcon />
               </button>
               <span className="w-8 text-center font-bold">{qty}</span>
-              <button className="grid size-11 place-items-center" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="نقص">
+              <button className="grid size-11 place-items-center" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={texts.common.decrease}>
                 <MinusIcon />
               </button>
             </div>
@@ -78,17 +79,17 @@ export function AddToCartBox({
                 setAdded(true);
               }}
             >
-              {added ? <><CheckIcon /> تمت الإضافة</> : "أضف للسلة"}
+              {added ? <><CheckIcon /> {texts.productPage.added}</> : texts.productPage.addToCart}
             </button>
           </div>
           {added && (
             <Link href="/cart/" className="btn-ghost w-full">
-              كمّل للسلة
+              {texts.productPage.goToCart}
             </Link>
           )}
         </>
       ) : (
-        <p className="rounded-xl bg-surface p-3 text-center font-bold text-muted">نفذت الكمية</p>
+        <p className="rounded-xl bg-surface p-3 text-center font-bold text-muted">{texts.productPage.outOfStock}</p>
       )}
     </div>
   );
