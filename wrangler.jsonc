@@ -9,5 +9,9 @@
     "not_found_handling": "404-page",
     // /product/?slug=... يفتح out/product/index.html
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Cloudflare يبني نسخة تجربة (Preview) لكل PR بالأمر `wrangler preview`،
+  // والأمر هذا ما يشتغلش إلا لو فيه بلوك previews (حتى لو فاضي).
+  // الإعدادات اللي فوق تمشي على نسخة التجربة زي ما هي.
+  "previews": {}
 }
