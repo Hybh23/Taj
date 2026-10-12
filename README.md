@@ -33,21 +33,15 @@
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
-وفي **Advanced settings** ← **Build variables** نزيد:
-
-| الاسم | القيمة |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | رابط المشروع من Supabase ← Project Settings ← API |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | المفتاح العام (anon / publishable) من نفس الصفحة |
+ما نحتاجوش نحطوا أي متغيرات: رابط Supabase والمفتاح العام مكتوبين في `src/lib/supabase.ts`.
 
 - Cloudflare يقرا `wrangler.jsonc` ويعرض مجلد `out` كما هو. ما فيش سيرفر، والصفحات الثابتة مجانية.
-- المفتاح هذا عام عادي ويطلع في المتصفح. ما نحطوش أبداً الـ service_role أو الـ secret key.
+- المفتاح اللي في الكود عام (publishable) ويطلع في المتصفح عادي. ما نحطوش أبداً الـ service_role أو الـ secret key.
 - كل ما ندمجوا في `main`، Cloudflare يبني وينشر لوحده.
 
 ## على جهازي
 
 ```bash
-cp .env.example .env.local   # نعبي رابط Supabase والمفتاح العام
 npm install
 npm run dev                  # http://localhost:3000 والإدارة في /admin
 ```
