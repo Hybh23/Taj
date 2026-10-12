@@ -1,0 +1,9 @@
+# إعدادات Netlify. كل مرة نرفع تعديل على main، Netlify يعمل الخطوات هذي بالترتيب:
+#   1. يحدّث شكل قاعدة البيانات لو فيه تعديل جديد (migrate deploy)
+#   2. يعبّي الأقسام والمدن وحساب الأدمن لو مش موجودين (db:seed، ما يكرر شي)
+#   3. يبني الموقع
+[build]
+  command = "npx prisma migrate deploy && npm run db:seed && npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

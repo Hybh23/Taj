@@ -2,14 +2,13 @@ import "server-only";
 import { mkdir, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
-import { AwsClient } from "aws4fetch";
 
 // هني نحفظ صور المنتجات والأقسام والإعلانات.
 //
-// في الموقع الحقيقي: الصور تمشي لـ Cloudflare R2 (مجاني لين 10 GB).
-//   قاعدة البيانات نحط فيها رابط الصورة بس، زي https://images.taj.ly/products/abc.webp
+// في الموقع الحقيقي: الصور تمشي لـ Supabase Storage (في bucket اسمه images).
+//   قاعدة البيانات نحط فيها رابط الصورة بس.
 //
-// على جهازي وقت التطوير: لو ما حطيتش مفاتيح R2 في .env، الصور تتحفظ في مجلد storage/uploads
+// على جهازي وقت التطوير: لو ما حطيتش مفاتيح Supabase في .env، الصور تتحفظ في مجلد storage/uploads
 //   وتنعرض من /media/... (ملف src/app/media/[...path]/route.ts)
 
 export class UploadError extends Error {}
@@ -24,15 +23,18 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
 type Folder = "products" | "banners" | "categories" | "brands";
 
-// ─── R2 ──────────────────────────────────────────
+// ─── Supabase Storage ────────────────────────────
 
-const r2 = (() => {
-  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL } = process.env;
-  if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY || !R2_BUCKET || !R2_PUBLIC_URL) return null;
+const supabase = (() => {
+  const { SUPABASE_URL, SUPABASE_SECRET_KEY, SUPABASE_BUCKET } = process.env;
+  if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) return null;
+  const base = SUPABASE_URL.replace(/\/+$/, "");
+  const bucket = SUPABASE_BUCKET || "images";
   return {
-    client: new AwsClient({ accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY, service: "s3", region: "auto" }),
-    bucketUrl: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${R2_BUCKET}`,
-    publicUrl: R2_PUBLIC_URL.replace(/\/+$/, ""),
+    // المفتاح السري يقعد في السيرفر بس، عمره ما يوصل لمتصفح الزبون
+    headers: { apikey: SUPABASE_SECRET_KEY, Authorization: `Bearer ${SUPABASE_SECRET_KEY}` },
+    objectUrl: (key: string) => `${base}/storage/v1/object/${bucket}/${key}`,
+    publicPrefix: `${base}/storage/v1/object/public/${bucket}/`,
   };
 })();
 
@@ -52,21 +54,22 @@ export async function saveImage(file: File, folder: Folder): Promise<string> {
   const key = `${folder}/${Date.now().toString(36)}-${crypto.randomBytes(6).toString("hex")}.${ext}`;
   const bytes = Buffer.from(await file.arrayBuffer());
 
-  if (r2) {
-    const res = await r2.client.fetch(`${r2.bucketUrl}/${key}`, {
-      method: "PUT",
+  if (supabase) {
+    const res = await fetch(supabase.objectUrl(key), {
+      method: "POST",
       body: bytes,
       headers: {
+        ...supabase.headers,
         "Content-Type": file.type,
         // الصورة ما تتبدلش أبداً (كل رفع ياخذ اسم جديد)، فالمتصفح يقدر يخزنها سنة
-        "Cache-Control": "public, max-age=31536000, immutable",
+        "Cache-Control": "31536000",
       },
     });
     if (!res.ok) {
-      console.error("R2 upload failed", res.status, await res.text());
+      console.error("Supabase upload failed", res.status, await res.text());
       throw new UploadError("ما قدرتش نرفع الصورة، عاود المحاولة");
     }
-    return `${r2.publicUrl}/${key}`;
+    return supabase.publicPrefix + key;
   }
 
   const target = path.join(/*turbopackIgnore: true*/ LOCAL_UPLOAD_DIR, key);
@@ -79,9 +82,9 @@ export async function saveImage(file: File, folder: Folder): Promise<string> {
 export async function deleteImage(url: string | null | undefined): Promise<void> {
   if (!url) return;
 
-  if (r2 && url.startsWith(r2.publicUrl + "/")) {
-    const key = url.slice(r2.publicUrl.length + 1);
-    await r2.client.fetch(`${r2.bucketUrl}/${key}`, { method: "DELETE" }).catch(() => {});
+  if (supabase && url.startsWith(supabase.publicPrefix)) {
+    const key = url.slice(supabase.publicPrefix.length);
+    await fetch(supabase.objectUrl(key), { method: "DELETE", headers: supabase.headers }).catch(() => {});
     return;
   }
 

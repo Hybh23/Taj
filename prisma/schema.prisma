@@ -1,10 +1,15 @@
 generator client {
   provider = "prisma-client-js"
+  // rhel-openssl-3.0.x هو نظام سيرفرات Netlify. بدونه الموقع يطيح هناك
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  // DATABASE_URL: رابط Supabase «Transaction pooler» (port 6543)، الموقع يستعمله وهو شغّال
+  // DIRECT_URL: رابط Supabase «Session pooler» (port 5432)، نستعمله لتحديث شكل قاعدة البيانات
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // شكل قاعدة البيانات: كل model هني جدول.

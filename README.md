@@ -17,15 +17,16 @@ npm run dev
 - المتجر: http://localhost:3000
 - لوحة التحكم: http://localhost:3000/admin
 
-## باش نطلعه على الموقع الحقيقي
+## الموقع الحقيقي (كله مجاني)
 
-```bash
-npm run build
-npm run db:deploy && npm run db:seed
-npm start
-```
+| الخدمة | شن تعمل |
+|---|---|
+| GitHub | يحفظ الكود |
+| Netlify | يشغّل الموقع. كل تعديل يتدمج في main يطلع لوحده (الخطوات في `netlify.toml`) |
+| Supabase | قاعدة البيانات والصور |
 
-الصور تمشي لـ Cloudflare R2. مفاتيحه نحطها في `.env`، والخطوات مكتوبة في `.env.example`.
+الإعدادات السرية نحطها في Netlify ← Site configuration ← Environment variables.
+أسماءها وكيف نجيبها مكتوبة في `.env.example`.
 
 ## وين نلقى كل حاجة
 

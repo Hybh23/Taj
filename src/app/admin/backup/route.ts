@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * زر «تحميل نسخة احتياطية» في الإعدادات يجي هني.
- * يطلّع ملف JSON فيه كل البيانات. ما فيهش كلمات السر، والصور ما تدخلش (هي في R2).
+ * يطلّع ملف JSON فيه كل البيانات. ما فيهش كلمات السر، والصور ما تدخلش (هي في Supabase).
  */
 export async function GET() {
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
