@@ -1,0 +1,193 @@
+-- ════════════════════════════════════════════════════════════════
+-- تاج — الجداول
+-- نشغله في Supabase ← SQL Editor ← New query ← نلصق الملف كله ← Run
+-- الترتيب: 01_tables.sql ثم 02_functions.sql ثم 03_seed.sql
+-- ════════════════════════════════════════════════════════════════
+--
+-- قاعدة الحماية اللي ماشي عليها في كل الملفات:
+--   الجداول كلها مقفولة (RLS بدون أي policy)، فالمتصفح ما يقدر يقرا ولا يكتب فيها مباشرة.
+--   كل حاجة تصير عن طريق دوال (02_functions.sql). الدوال اللي تخص لوحة التحكم
+--   تتأكد في أول سطر إن اللي داخل أدمن (is_admin).
+
+create extension if not exists pgcrypto;
+
+-- ─── الأدمن ─────────────────────────────────────
+-- الحساب نفسه (الإيميل وكلمة السر) في Supabase Auth.
+-- هني نسجل بس مين من الحسابات أدمن، وصلاحيته.
+create table if not exists admins (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  name text not null default 'المدير',
+  role text not null default 'owner' check (role in ('owner', 'staff')),
+  created_at timestamptz not null default now()
+);
+
+-- ─── المنتجات والأقسام ──────────────────────────
+create table if not exists categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique,
+  image text,
+  parent_id uuid references categories (id) on delete restrict,
+  sort_order int not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index if not exists categories_parent_idx on categories (parent_id);
+
+create table if not exists brands (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  logo text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists products (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique,
+  description text not null default '',
+  category_id uuid not null references categories (id) on delete restrict,
+  brand_id uuid references brands (id) on delete set null,
+  status text not null default 'active' check (status in ('active', 'hidden')),
+  is_featured boolean not null default false,
+  tags text[] not null default '{}',
+  low_stock_threshold int not null default 3,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists products_category_idx on products (category_id);
+
+create table if not exists product_images (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references products (id) on delete cascade,
+  url text not null,
+  sort_order int not null default 0
+);
+create index if not exists product_images_product_idx on product_images (product_id);
+
+-- الخيار = الحجم أو درجة اللون، بسعره. كل منتج عنده خيار واحد على الأقل
+-- (المنتج اللي ما عندهش أحجام عنده خيار واحد اسمه فاضي).
+create table if not exists product_variants (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references products (id) on delete cascade,
+  name text not null default '',
+  sku text unique,
+  barcode text,
+  price numeric(10, 2) not null check (price >= 0),
+  sale_price numeric(10, 2) check (sale_price >= 0),
+  sale_ends_at timestamptz,
+  sort_order int not null default 0
+);
+create index if not exists product_variants_product_idx on product_variants (product_id);
+
+-- الدفعة = شحنة وصلت للمحل، بكميتها وصلاحيتها وسعر شرائها.
+-- المخزون = مجموع الدفعات اللي فيها بضاعة وصلاحيتها ما خلصتش.
+create table if not exists stock_batches (
+  id uuid primary key default gen_random_uuid(),
+  variant_id uuid not null references product_variants (id) on delete cascade,
+  quantity int not null check (quantity >= 0),
+  initial_qty int not null,
+  expires_at date,
+  cost_price numeric(10, 2),
+  received_at timestamptz not null default now(),
+  note text
+);
+create index if not exists stock_batches_variant_idx on stock_batches (variant_id);
+
+-- ─── التوصيل ────────────────────────────────────
+create table if not exists regions (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  sort_order int not null default 0
+);
+
+create table if not exists cities (
+  id uuid primary key default gen_random_uuid(),
+  region_id uuid not null references regions (id) on delete restrict,
+  name text not null,
+  delivery_fee numeric(10, 2) not null,
+  delivery_time text not null default '',
+  sort_order int not null default 0,
+  is_active boolean not null default true,
+  unique (region_id, name)
+);
+
+-- ─── الطلبات ────────────────────────────────────
+create table if not exists orders (
+  id uuid primary key default gen_random_uuid(),
+  number serial unique,
+  -- يطلع في رابط صفحة الطلب للزبون. عشوائي باش ما حد يقدر يخمّن طلبات غيره
+  public_token uuid not null unique default gen_random_uuid(),
+  customer_name text not null,
+  phone text not null,
+  city_id uuid references cities (id) on delete set null,
+  city_name text not null,
+  address text not null,
+  notes text not null default '',
+  subtotal numeric(10, 2) not null,
+  delivery_fee numeric(10, 2) not null,
+  discount numeric(10, 2) not null default 0,
+  total numeric(10, 2) not null,
+  payment_method text not null default 'cod' check (payment_method in ('cod', 'sadad', 'edfali', 'local_card')),
+  payment_status text not null default 'pending' check (payment_status in ('pending', 'paid', 'failed', 'refunded')),
+  status text not null default 'new' check (status in ('new', 'confirmed', 'preparing', 'shipped', 'delivered', 'cancelled', 'returned')),
+  admin_note text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists orders_status_idx on orders (status);
+create index if not exists orders_created_idx on orders (created_at);
+
+create table if not exists order_items (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references orders (id) on delete cascade,
+  variant_id uuid references product_variants (id) on delete set null,
+  product_name text not null,
+  variant_name text not null default '',
+  unit_price numeric(10, 2) not null,
+  -- متوسط سعر الشراء وقت البيع، نحسب بيه الربح في التقارير
+  unit_cost numeric(10, 2),
+  quantity int not null check (quantity > 0)
+);
+create index if not exists order_items_order_idx on order_items (order_id);
+
+-- كل صنف من أي دفعة انخصم، باش لو تلغى الطلب نرجعه لنفس الدفعة
+create table if not exists order_allocations (
+  id uuid primary key default gen_random_uuid(),
+  order_item_id uuid not null references order_items (id) on delete cascade,
+  batch_id uuid not null references stock_batches (id) on delete cascade,
+  quantity int not null
+);
+create index if not exists order_allocations_item_idx on order_allocations (order_item_id);
+
+-- ─── الإعلانات والإعدادات ───────────────────────
+create table if not exists banners (
+  id uuid primary key default gen_random_uuid(),
+  title text not null default '',
+  subtitle text not null default '',
+  image text,
+  link text,
+  bg_color text not null default '#F6E7A6',
+  sort_order int not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+-- بيانات المحل اللي تظهر للزبون: whatsapp, phone, address, instagram, facebook
+create table if not exists settings (
+  key text primary key,
+  value text not null default ''
+);
+
+-- ─── القفل ──────────────────────────────────────
+-- RLS شغّال على كل جدول وما فيش ولا policy = المتصفح ما يوصل لحتى جدول.
+do $$
+declare t text;
+begin
+  foreach t in array array['admins','categories','brands','products','product_images','product_variants',
+    'stock_batches','regions','cities','orders','order_items','order_allocations','banners','settings']
+  loop
+    execute format('alter table %I enable row level security', t);
+    execute format('revoke all on table %I from anon, authenticated', t);
+  end loop;
+end $$;

@@ -1,7 +1,7 @@
 // قطع صغيرة متكررة في لوحة التحكم: عنوان الصفحة، مربعات الأرقام، الشارات، والتاريخ.
 
 import Link from "next/link";
-import type { OrderStatus } from "@prisma/client";
+import type { OrderStatus } from "@/lib/order-labels";
 
 export function PageHeader({ title, action }: { title: string; action?: { href: string; label: string } }) {
   return (
@@ -37,8 +37,9 @@ export function Empty({ children }: { children: React.ReactNode }) {
   return <p className="card p-10 text-center text-muted">{children}</p>;
 }
 
-export function fmtDate(d: Date | null | undefined, withTime = false) {
+export function fmtDate(d: string | Date | null | undefined, withTime = false) {
   if (!d) return "—";
+  if (typeof d === "string") d = new Date(d);
   return new Intl.DateTimeFormat("ar-LY-u-nu-latn", {
     dateStyle: "medium",
     ...(withTime ? { timeStyle: "short" } : {}),
@@ -47,8 +48,8 @@ export function fmtDate(d: Date | null | undefined, withTime = false) {
 }
 
 export function statusTone(s: OrderStatus) {
-  if (s === "NEW") return "warn" as const;
-  if (s === "CANCELLED" || s === "RETURNED") return "danger" as const;
-  if (s === "DELIVERED") return "default" as const;
+  if (s === "new") return "warn" as const;
+  if (s === "cancelled" || s === "returned") return "danger" as const;
+  if (s === "delivered") return "default" as const;
   return "brand" as const;
 }

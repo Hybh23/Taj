@@ -12,12 +12,12 @@ export function StoreHeader() {
         <Link href="/" aria-label="الرئيسية">
           <Logo compact />
         </Link>
-        <form action="/search" className="relative mx-auto hidden max-w-md flex-1 sm:block">
+        <form action="/search/" className="relative mx-auto hidden max-w-md flex-1 sm:block">
           <SearchIcon className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted" />
           <input name="q" type="search" placeholder="دوّر على عطر، ماركة، منتج…" className="input rounded-full bg-surface pr-9" />
         </form>
         <div className="ms-auto flex items-center gap-1 sm:ms-0">
-          <Link href="/search" className="grid size-10 place-items-center rounded-full hover:bg-surface sm:hidden" aria-label="بحث">
+          <Link href="/search/" className="grid size-10 place-items-center rounded-full hover:bg-surface sm:hidden" aria-label="بحث">
             <SearchIcon className="size-6" />
           </Link>
           <CartButton />

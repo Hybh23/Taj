@@ -1,41 +1,36 @@
 "use client";
 
 // صفحة إتمام الطلب: بيانات الزبون، المدينة، طريقة الدفع، وملخص الطلب.
+// الطلب يتسجل بدالة place_order في Supabase، وهي اللي تحسب الأسعار وتخصم المخزون.
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
-import { placeOrder, type CheckoutState } from "@/app/(store)/checkout-actions";
+import { useState } from "react";
+import { rpc } from "@/lib/supabase";
+import { useRpc } from "@/lib/use-rpc";
 import { formatLYD } from "@/lib/money";
-import type { PAYMENT_OPTIONS } from "@/lib/payment-methods";
+import { normalizeLibyanPhone } from "@/lib/libyan-phone";
+import { orderHref } from "@/lib/links";
+import { PAYMENT_OPTIONS } from "@/lib/payment-methods";
 import { useCart } from "./CartProvider";
+import { ErrorBox, Loading } from "../DataState";
 
 type City = { id: string; name: string; fee: number; time: string };
+type Region = { name: string; cities: City[] };
 
-export function CheckoutForm({
-  regions,
-  payments,
-}: {
-  regions: { name: string; cities: City[] }[];
-  payments: typeof PAYMENT_OPTIONS;
-}) {
+export function CheckoutForm() {
   const { lines, ready, subtotal, clear } = useCart();
   const router = useRouter();
-  const [state, action, pending] = useActionState<CheckoutState, FormData>(placeOrder, {});
+  const regions = useRpc<Region[]>("get_delivery");
   const [cityId, setCityId] = useState("");
-  const city = regions.flatMap((r) => r.cities).find((c) => c.id === cityId);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [done, setDone] = useState(false);
 
-  // ننفذ هذا مرة وحدة بس لكل طلب. clear() يغيّر السلة، ولو ما حطيتش الشرط يعاود يشتغل بلا نهاية
-  const handled = useRef<string | null>(null);
-  useEffect(() => {
-    if (!state.token || handled.current === state.token) return;
-    handled.current = state.token;
-    clear();
-    router.replace(`/order/${state.token}`);
-  }, [state.token, clear, router]);
-
-  if (!ready) return <div className="h-64" />;
-  if (lines.length === 0 && !state.token) {
+  if (!ready || (!regions.data && !regions.error)) return <Loading />;
+  if (regions.error) return <ErrorBox message={regions.error} onRetry={regions.reload} />;
+  if (lines.length === 0 && !done) {
     return (
       <div className="py-20 text-center">
         <p className="mb-4 font-bold">السلة فاضية</p>
@@ -44,21 +39,49 @@ export function CheckoutForm({
     );
   }
 
-  const fe = state.fieldErrors ?? {};
-  const items = JSON.stringify(lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })));
+  const city = regions.data!.flatMap((r) => r.cities).find((c) => c.id === cityId);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (pending) return;
+    const f = new FormData(e.currentTarget);
+    const name = String(f.get("customerName") ?? "").trim();
+    const phone = normalizeLibyanPhone(String(f.get("phone") ?? ""));
+    const address = String(f.get("address") ?? "").trim();
+    // نفس الفحص موجود في place_order. هني بس باش الزبون يشوف الخطأ جنب الخانة
+    const errs: Record<string, string> = {};
+    if (name.length < 2) errs.customerName = "اكتب اسمك";
+    if (!phone) errs.phone = "رقم الموبايل غير صحيح (مثال: 0912345678)";
+    if (!cityId) errs.cityId = "اختار المدينة";
+    if (address.length < 4) errs.address = "اكتب العنوان بالتفصيل";
+    setFieldErrors(errs);
+    setError("");
+    if (Object.keys(errs).length) return;
+
+    setPending(true);
+    try {
+      const res = await rpc<{ token: string; number: number }>("place_order", {
+        p_customer_name: name,
+        p_phone: phone,
+        p_city_id: cityId,
+        p_address: address,
+        p_notes: String(f.get("notes") ?? ""),
+        p_payment_method: String(f.get("paymentMethod") ?? "cod"),
+        p_items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
+      });
+      setDone(true);
+      clear();
+      router.replace(orderHref(res.token));
+    } catch (e) {
+      setError((e as Error).message);
+      setPending(false);
+    }
+  }
+
+  const fe = fieldErrors;
 
   return (
-    <form
-      className="grid gap-6 lg:grid-cols-[1fr_360px]"
-      onSubmit={(e) => {
-        // ما نستعملش action={...}: React يفضّي الفورم بعد الإرسال، والزبون يخسر كل اللي كتبه لو غلط في الرقم
-        e.preventDefault();
-        if (pending) return;
-        const data = new FormData(e.currentTarget);
-        startTransition(() => action(data));
-      }}
-    >
-      <input type="hidden" name="items" value={items} />
+    <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1fr_360px]">
       <div className="space-y-5">
         <h1 className="text-2xl font-black">إتمام الطلب</h1>
 
@@ -77,7 +100,7 @@ export function CheckoutForm({
           <Field label="المدينة" error={fe.cityId}>
             <select name="cityId" className="input" value={cityId} onChange={(e) => setCityId(e.target.value)} required>
               <option value="">اختار المدينة</option>
-              {regions.map((r) => (
+              {regions.data!.map((r) => (
                 <optgroup key={r.name} label={r.name}>
                   {r.cities.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -92,24 +115,23 @@ export function CheckoutForm({
           <Field label="العنوان بالتفصيل" error={fe.address}>
             <input name="address" className="input" placeholder="المنطقة، الشارع، أقرب معلم" required maxLength={300} />
           </Field>
-          <Field label="ملاحظات (اختياري)" error={fe.notes}>
+          <Field label="ملاحظات (اختياري)">
             <textarea name="notes" className="input min-h-20" maxLength={500} />
           </Field>
         </fieldset>
 
         <fieldset className="card space-y-2 p-4">
           <legend className="px-1 font-black">طريقة الدفع</legend>
-          {payments.map((p) => (
+          {PAYMENT_OPTIONS.map((p) => (
             <label
               key={p.method}
               className={`flex items-center gap-3 rounded-xl border p-3 ${p.enabled ? "cursor-pointer border-line has-[:checked]:border-brand has-[:checked]:bg-brand-soft" : "border-dashed border-line opacity-55"}`}
             >
-              <input type="radio" name="paymentMethod" value={p.method} disabled={!p.enabled} defaultChecked={p.method === "CASH_ON_DELIVERY"} className="accent-[var(--brand)]" />
+              <input type="radio" name="paymentMethod" value={p.method} disabled={!p.enabled} defaultChecked={p.method === "cod"} className="accent-[var(--brand)]" />
               <span className="font-bold">{p.label}</span>
               <span className="ms-auto text-xs text-muted">{p.hint}</span>
             </label>
           ))}
-          {fe.paymentMethod && <p className="text-sm text-danger">{fe.paymentMethod}</p>}
         </fieldset>
       </div>
 
@@ -134,7 +156,7 @@ export function CheckoutForm({
             <span>{formatLYD(subtotal + (city?.fee ?? 0))}</span>
           </div>
         </div>
-        {state.error && <p className="rounded-lg bg-danger-soft p-2.5 text-sm font-bold text-danger">{state.error}</p>}
+        {error && <p className="rounded-lg bg-danger-soft p-2.5 text-sm font-bold text-danger">{error}</p>}
         <button disabled={pending} className="btn-primary w-full py-3 text-base">
           {pending ? "جاري الإرسال…" : "أكّد الطلب"}
         </button>

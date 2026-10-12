@@ -9,7 +9,7 @@ import { BagIcon } from "../Icons";
 export function CartButton() {
   const { count, ready, lastAdded } = useCart();
   return (
-    <Link href="/cart" className="relative grid size-10 place-items-center rounded-full hover:bg-surface" aria-label="السلة">
+    <Link href="/cart/" className="relative grid size-10 place-items-center rounded-full hover:bg-surface" aria-label="السلة">
       <BagIcon className="size-6" />
       {ready && count > 0 && (
         <span

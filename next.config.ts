@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+// الموقع يتبنى صفحات جاهزة (مجلد out) ونرفعه على Cloudflare Pages، زي كرستال.
+// ما فيش سيرفر: الصفحات تكلم Supabase مباشرة من المتصفح.
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
@@ -8,9 +13,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  experimental: {
-    serverActions: { bodySizeLimit: "8mb" },
   },
 };
 

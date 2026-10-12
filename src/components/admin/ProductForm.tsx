@@ -26,14 +26,14 @@ export type ProductFormValues = {
   description: string;
   categoryId: string;
   brandId: string;
-  status: "ACTIVE" | "HIDDEN";
+  status: "active" | "hidden";
   isFeatured: boolean;
   tags: string;
   lowStockThreshold: number;
   variants: VariantRow[];
 };
 
-type CategoryOption = { id: string; name: string; children: { id: string; name: string }[] };
+export type CategoryOption = { id: string; name: string; children: { id: string; name: string }[] };
 
 const emptyVariant = (): VariantRow => ({ name: "", price: "", salePrice: "", saleEndsAt: "", sku: "", barcode: "", stock: "", expiresAt: "", cost: "" });
 
@@ -42,8 +42,10 @@ export function ProductForm({
   initial,
   categories,
   brands,
+  onSaved,
 }: {
   action: (prev: ActionResult, form: FormData) => Promise<ActionResult>;
+  onSaved?: () => void;
   initial?: ProductFormValues;
   categories: CategoryOption[];
   brands: { id: string; name: string }[];
@@ -56,7 +58,7 @@ export function ProductForm({
   const set = (i: number, patch: Partial<VariantRow>) => setVariants((vs) => vs.map((v, j) => (j === i ? { ...v, ...patch } : v)));
 
   return (
-    <ActionForm action={action} className="space-y-5">
+    <ActionForm action={action} onSuccess={onSaved} className="space-y-5">
       {initial?.id && <input type="hidden" name="id" value={initial.id} />}
       <input type="hidden" name="variants" value={JSON.stringify(variants)} />
 
@@ -184,9 +186,9 @@ export function ProductForm({
           <input name="lowStockThreshold" type="number" min={0} className="input" defaultValue={initial?.lowStockThreshold ?? 3} />
         </Field>
         <Field label="الحالة">
-          <select name="status" className="input" defaultValue={initial?.status ?? "ACTIVE"}>
-            <option value="ACTIVE">ظاهر في المتجر</option>
-            <option value="HIDDEN">مخفي</option>
+          <select name="status" className="input" defaultValue={initial?.status ?? "active"}>
+            <option value="active">ظاهر في المتجر</option>
+            <option value="hidden">مخفي</option>
           </select>
         </Field>
         <label className="flex items-center gap-2 self-end pb-2.5 font-bold">

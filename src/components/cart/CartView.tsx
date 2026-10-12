@@ -4,11 +4,23 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { refreshCart } from "@/app/(store)/checkout-actions";
+import { rpc } from "@/lib/supabase";
+import { productHref } from "@/lib/links";
 import { formatLYD } from "@/lib/money";
 import { useCart } from "./CartProvider";
 import { ProductImage } from "../store/ProductCard";
 import { MinusIcon, PlusIcon, TrashIcon, BagIcon } from "../Icons";
+
+type FreshLine = {
+  variantId: string;
+  available: boolean;
+  stock: number;
+  price: number;
+  productName: string;
+  variantName: string;
+  slug: string;
+  image: string | null;
+};
 
 export function CartView() {
   const { lines, ready, subtotal, setQty, remove, replace } = useCart();
@@ -21,7 +33,7 @@ export function CartView() {
   useEffect(() => {
     if (!ready || synced.current || lines.length === 0) return;
     synced.current = true;
-    refreshCart(lines.map((l) => l.variantId)).then((fresh) => {
+    rpc<FreshLine[]>("get_cart", { p_variant_ids: lines.map((l) => l.variantId) }).then((fresh) => {
       const map = new Map(fresh.map((f) => [f.variantId, f]));
       setUnavailable(new Set(lines.filter((l) => !map.get(l.variantId)?.available).map((l) => l.variantId)));
       setStock(Object.fromEntries(fresh.map((f) => [f.variantId, f.stock])));
@@ -62,11 +74,11 @@ export function CartView() {
             const max = Math.min(20, stock[l.variantId] ?? 20);
             return (
               <li key={l.variantId} className="flex gap-3 py-4">
-                <Link href={`/product/${l.slug}`} className="size-20 shrink-0 overflow-hidden rounded-xl border border-line">
+                <Link href={productHref(l.slug)} className="size-20 shrink-0 overflow-hidden rounded-xl border border-line">
                   <ProductImage src={l.image} alt={l.productName} />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Link href={`/product/${l.slug}`} className="line-clamp-2 text-sm font-bold">{l.productName}</Link>
+                  <Link href={productHref(l.slug)} className="line-clamp-2 text-sm font-bold">{l.productName}</Link>
                   {l.variantName && <span className="text-xs text-muted">{l.variantName}</span>}
                   {out && <span className="text-xs font-bold text-danger">ما عادش متوفر — احذفه باش تكمل</span>}
                   <div className="mt-auto flex items-center justify-between pt-2">
@@ -87,7 +99,7 @@ export function CartView() {
       <aside className="card h-fit space-y-3 p-4 lg:sticky lg:top-20">
         <div className="flex justify-between text-sm"><span className="text-muted">المجموع</span><span className="font-bold">{formatLYD(blocked ? validSubtotal : subtotal)}</span></div>
         <p className="text-xs text-muted">سعر التوصيل يتحسب حسب مدينتك في الخطوة الجاية.</p>
-        <Link href={blocked ? "#" : "/checkout"} aria-disabled={blocked} className={`btn-primary w-full py-3 text-base ${blocked ? "pointer-events-none opacity-50" : ""}`}>
+        <Link href={blocked ? "#" : "/checkout/"} aria-disabled={blocked} className={`btn-primary w-full py-3 text-base ${blocked ? "pointer-events-none opacity-50" : ""}`}>
           إتمام الطلب
         </Link>
       </aside>

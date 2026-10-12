@@ -3,7 +3,7 @@
 import { createContext, startTransition, useActionState, useContext, useEffect, useRef } from "react";
 
 export type ActionResult = { error?: string; ok?: string; at?: number };
-type ServerAction = (prev: ActionResult, form: FormData) => Promise<ActionResult>;
+type FormAction = (prev: ActionResult, form: FormData) => Promise<ActionResult>;
 
 const PendingCtx = createContext(false);
 
@@ -20,18 +20,25 @@ export function ActionForm({
   className = "",
   resetOnSuccess = false,
   confirm,
+  onSuccess,
 }: {
-  action: ServerAction;
+  action: FormAction;
   children: React.ReactNode;
   className?: string;
   resetOnSuccess?: boolean;
   confirm?: string;
+  /** بعد الحفظ (مثلاً نعاودوا نجيبوا البيانات) */
+  onSuccess?: () => void;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
-    if (state.ok && resetOnSuccess) ref.current?.reset();
-  }, [state, resetOnSuccess]);
+    if (!state.ok) return;
+    if (resetOnSuccess) ref.current?.reset();
+    onSuccess?.();
+    // نبي ننفذ بس لما state تتبدل (كل حفظ ناجح عنده at جديد)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
   return (
     <form
       ref={ref}
@@ -58,4 +65,20 @@ export function Submit({ children, className = "btn-primary", pendingText = "ج�
       {pending ? pendingText : children}
     </button>
   );
+}
+
+/** يلف أي حفظ: لو نجح يرجع «تم الحفظ» (أو الرسالة اللي ترجعها fn)، ولو فشل يرجع رسالة الخطأ */
+export async function attempt(fn: () => Promise<string | void>): Promise<ActionResult> {
+  try {
+    const ok = await fn();
+    return { ok: ok || "تم الحفظ", at: Date.now() };
+  } catch (e) {
+    return { error: (e as Error).message || "صار خطأ غير متوقع" };
+  }
+}
+
+/** قراية خانة نصية من الفورم */
+export function str(form: FormData, key: string): string {
+  const v = form.get(key);
+  return typeof v === "string" ? v.trim() : "";
 }

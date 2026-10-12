@@ -1,0 +1,47 @@
+"use client";
+
+// دخول لوحة التحكم بحساب Supabase Auth. بعد الدخول نتأكد إن الحساب مسجل كأدمن.
+
+import { useRouter } from "next/navigation";
+import { rpc, supabase } from "@/lib/supabase";
+import { Logo } from "../Logo";
+import { ActionForm, Submit, attempt, str } from "./ActionForm";
+
+export function LoginForm() {
+  const router = useRouter();
+
+  const login = async (_prev: unknown, form: FormData) =>
+    attempt(async () => {
+      const { error } = await supabase.auth.signInWithPassword({ email: str(form, "email"), password: String(form.get("password") ?? "") });
+      if (error) throw new Error("البريد أو كلمة السر غلط");
+      const me = await rpc("admin_me");
+      if (!me) {
+        await supabase.auth.signOut();
+        throw new Error("الحساب هذا مش مسجل كأدمن");
+      }
+      router.replace("/admin/");
+      return "أهلاً";
+    });
+
+  return (
+    <div className="grid min-h-screen place-items-center bg-surface px-4">
+      <div className="card w-full max-w-sm p-6">
+        <div className="mb-6 text-center">
+          <Logo />
+          <p className="mt-2 text-sm text-muted">لوحة التحكم</p>
+        </div>
+        <ActionForm action={login} className="space-y-4">
+          <div>
+            <label className="label" htmlFor="email">البريد</label>
+            <input id="email" name="email" type="email" className="input" dir="ltr" autoComplete="username" required />
+          </div>
+          <div>
+            <label className="label" htmlFor="password">كلمة السر</label>
+            <input id="password" name="password" type="password" className="input" dir="ltr" autoComplete="current-password" required />
+          </div>
+          <Submit className="btn-primary w-full" pendingText="جاري الدخول…">دخول</Submit>
+        </ActionForm>
+      </div>
+    </div>
+  );
+}

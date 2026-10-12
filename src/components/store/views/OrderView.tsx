@@ -1,0 +1,82 @@
+"use client";
+
+// صفحة تأكيد الطلب (/order/?token=...): الزبون يوصلها بعد ما يأكد، والرابط عشوائي ما يتخمنش
+
+import { useSearchParams } from "next/navigation";
+import { useRpc } from "@/lib/use-rpc";
+import { formatLYD } from "@/lib/money";
+import { ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus, type PaymentMethod } from "@/lib/order-labels";
+import { waLink } from "@/lib/libyan-phone";
+import type { StoreSettings } from "@/lib/types";
+import { CheckIcon, WhatsAppIcon } from "../../Icons";
+import { ErrorBox, Loading, NotFound } from "../../DataState";
+
+type Order = {
+  number: number;
+  status: OrderStatus;
+  paymentMethod: PaymentMethod;
+  cityName: string;
+  deliveryFee: number;
+  total: number;
+  items: { productName: string; variantName: string; unitPrice: number; quantity: number }[];
+} | null;
+
+export function OrderView() {
+  const token = useSearchParams().get("token") ?? "";
+  const valid = /^[0-9a-f-]{36}$/i.test(token);
+  const { data: order, error, loading, reload } = useRpc<Order>(valid ? "get_order" : null, { p_token: token });
+  const settings = useRpc<StoreSettings>("get_settings").data ?? {};
+
+  if (!valid) return <NotFound text="الطلب هذا مش موجود" />;
+  if (error) return <ErrorBox message={error} onRetry={reload} />;
+  if (loading) return <Loading />;
+  if (!order) return <NotFound text="الطلب هذا مش موجود" />;
+
+  return (
+    <div className="mx-auto max-w-lg space-y-5 py-6">
+      <div className="text-center">
+        <div className="mx-auto mb-3 grid size-16 place-items-center rounded-full bg-brand text-white">
+          <CheckIcon className="size-8" />
+        </div>
+        <h1 className="text-2xl font-black">وصلنا طلبك</h1>
+        <p className="mt-1 text-muted">
+          رقم الطلب <span className="font-black text-ink">#{order.number}</span> — بنكلموك قريب للتأكيد.
+        </p>
+      </div>
+
+      <div className="card divide-y divide-line">
+        <div className="flex justify-between p-4 text-sm">
+          <span className="text-muted">الحالة</span>
+          <span className="rounded-full bg-brand-soft px-3 py-0.5 font-bold text-brand-strong">{ORDER_STATUS_LABEL[order.status]}</span>
+        </div>
+        <ul className="space-y-2 p-4 text-sm">
+          {order.items.map((i, idx) => (
+            <li key={idx} className="flex justify-between gap-2">
+              <span>
+                {i.productName}
+                {i.variantName && ` (${i.variantName})`} × {i.quantity}
+              </span>
+              <span className="shrink-0">{formatLYD(i.unitPrice * i.quantity)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="space-y-1.5 p-4 text-sm">
+          <div className="flex justify-between"><span className="text-muted">التوصيل إلى {order.cityName}</span><span>{formatLYD(order.deliveryFee)}</span></div>
+          <div className="flex justify-between"><span className="text-muted">طريقة الدفع</span><span>{PAYMENT_LABEL[order.paymentMethod]}</span></div>
+          <div className="flex justify-between pt-1 text-base font-black"><span>الإجمالي</span><span>{formatLYD(order.total)}</span></div>
+        </div>
+      </div>
+
+      {settings.whatsapp && (
+        <a
+          href={waLink(settings.whatsapp, `السلام عليكم، بخصوص طلبي رقم #${order.number}`)}
+          target="_blank"
+          rel="noreferrer"
+          className="btn w-full bg-[#25D366] py-3 text-white hover:brightness-95"
+        >
+          <WhatsAppIcon /> تواصل معانا على واتساب
+        </a>
+      )}
+    </div>
+  );
+}
