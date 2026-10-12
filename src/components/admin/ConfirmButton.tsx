@@ -1,5 +1,6 @@
 "use client";
 
+import { texts } from "@/texts";
 import { useTransition } from "react";
 
 /** زر يسألني «متأكد؟» قبل ما ينفذ (نستعمله للحذف) */
@@ -24,7 +25,7 @@ export function ConfirmButton({
         if (confirm(message)) start(() => action());
       }}
     >
-      {pending ? "…" : children}
+      {pending ? texts.common.working : children}
     </button>
   );
 }

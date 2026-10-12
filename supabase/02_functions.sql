@@ -8,6 +8,9 @@
 --   - دوال المتجر (get_*, place_order) ترجع بس اللي يصلح للزبون يشوفه.
 --   - دوال لوحة التحكم (admin_*) أول سطر فيها require_admin().
 -- وفي آخر الملف نحدد مين يقدر ينادي كل دالة.
+--
+-- رسائل الأخطاء هني مفاتيح بالإنجليزي (زي 'phone_invalid')، والكلام العربي اللي يشوفه الزبون
+-- في src/texts.ts تحت errors. باش نبدل رسالة، نبدلها هناك مش هني.
 
 -- ════════════════ أدوات داخلية ════════════════
 
@@ -22,7 +25,7 @@ begin
   if not exists (
     select 1 from admins where user_id = auth.uid() and (not p_owner_only or role = 'owner')
   ) then
-    raise exception 'ما عندكش صلاحية' using errcode = '42501';
+    raise exception 'no_permission' using errcode = '42501';
   end if;
 end $$;
 
@@ -221,14 +224,14 @@ declare
   v_remaining int; v_take int; v_cost numeric; v_cost_known boolean;
   v_subtotal numeric := 0;
 begin
-  if length(trim(coalesce(p_customer_name, ''))) < 2 then raise exception 'اكتب اسمك'; end if;
-  if v_phone is null then raise exception 'رقم الموبايل غير صحيح (مثال: 0912345678)'; end if;
-  if length(trim(coalesce(p_address, ''))) < 4 then raise exception 'اكتب العنوان بالتفصيل'; end if;
-  if p_payment_method is distinct from 'cod' then raise exception 'طريقة الدفع غير متاحة'; end if;
-  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then raise exception 'السلة فاضية'; end if;
+  if length(trim(coalesce(p_customer_name, ''))) < 2 then raise exception 'name_required'; end if;
+  if v_phone is null then raise exception 'phone_invalid'; end if;
+  if length(trim(coalesce(p_address, ''))) < 4 then raise exception 'address_required'; end if;
+  if p_payment_method is distinct from 'cod' then raise exception 'payment_unavailable'; end if;
+  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then raise exception 'cart_empty'; end if;
 
   select * into v_city from cities where id = p_city_id and is_active;
-  if not found then raise exception 'اختار مدينة التوصيل'; end if;
+  if not found then raise exception 'city_required'; end if;
 
   insert into orders (customer_name, phone, city_id, city_name, address, notes, payment_method, subtotal, delivery_fee, total)
   values (left(trim(p_customer_name), 80), v_phone, v_city.id, v_city.name, left(trim(p_address), 300),
@@ -239,13 +242,13 @@ begin
     select (e ->> 'variantId')::uuid as variant_id, sum((e ->> 'quantity')::int) as qty
     from jsonb_array_elements(p_items) e group by 1
   loop
-    if v_line.qty is null or v_line.qty < 1 or v_line.qty > 20 then raise exception 'الكمية غير صحيحة'; end if;
+    if v_line.qty is null or v_line.qty < 1 or v_line.qty > 20 then raise exception 'quantity_invalid'; end if;
 
     select v.id, v.name, p.name as product_name, effective_price(v.price, v.sale_price, v.sale_ends_at) as price
       into v_var
     from product_variants v join products p on p.id = v.product_id
     where v.id = v_line.variant_id and p.status = 'active';
-    if not found then raise exception 'فيه منتج في السلة ما عادش متوفر، حدّث السلة'; end if;
+    if not found then raise exception 'product_unavailable'; end if;
 
     insert into order_items (order_id, variant_id, product_name, variant_name, unit_price, quantity)
     values (v_order_id, v_var.id, v_var.product_name, v_var.name, v_var.price, v_line.qty)
@@ -270,7 +273,7 @@ begin
     end loop;
 
     if v_remaining > 0 then
-      raise exception 'الكمية المتوفرة من "%" أقل من المطلوب',
+      raise exception 'not_enough_stock:%',
         v_var.product_name || case when v_var.name <> '' then ' (' || v_var.name || ')' else '' end;
     end if;
 
@@ -366,9 +369,9 @@ declare cur text; releasing text[] := array['cancelled', 'returned'];
 begin
   perform require_admin();
   select status into cur from orders where id = p_id for update;
-  if not found then raise exception 'الطلب مش موجود'; end if;
+  if not found then raise exception 'order_not_found'; end if;
   if cur = any (releasing) and not (p_status = any (releasing)) then
-    raise exception 'الطلب الملغي أو المرجّع ما يرجعش نشط، دير طلب جديد';
+    raise exception 'order_cannot_reactivate';
   end if;
   if not (cur = any (releasing)) and p_status = any (releasing) then
     update stock_batches b set quantity = b.quantity + a.quantity
@@ -442,11 +445,11 @@ declare
   v jsonb; v_keep uuid[] := '{}'; v_var_id uuid; v_order int := 0; v_stock int;
 begin
   perform require_admin();
-  if length(trim(coalesce(p ->> 'name', ''))) < 2 then raise exception 'اكتب اسم المنتج'; end if;
-  if nullif(p ->> 'categoryId', '') is null then raise exception 'اختار القسم'; end if;
-  if jsonb_array_length(coalesce(p -> 'variants', '[]')) = 0 then raise exception 'لازم خيار واحد على الأقل (السعر)'; end if;
+  if length(trim(coalesce(p ->> 'name', ''))) < 2 then raise exception 'product_name_required'; end if;
+  if nullif(p ->> 'categoryId', '') is null then raise exception 'category_required'; end if;
+  if jsonb_array_length(coalesce(p -> 'variants', '[]')) = 0 then raise exception 'variant_required'; end if;
   if (select count(distinct coalesce(x ->> 'name', '')) <> count(*) from jsonb_array_elements(p -> 'variants') x) then
-    raise exception 'فيه خيارين بنفس الاسم';
+    raise exception 'variant_duplicate';
   end if;
 
   if length(trim(coalesce(p ->> 'newBrand', ''))) > 0 then
@@ -474,13 +477,13 @@ begin
       tags = coalesce(array(select jsonb_array_elements_text(p -> 'tags')), '{}'),
       low_stock_threshold = coalesce((p ->> 'lowStockThreshold')::int, 3), updated_at = now()
     where id = v_id;
-    if not found then raise exception 'المنتج مش موجود'; end if;
+    if not found then raise exception 'product_not_found'; end if;
   end if;
 
   for v in select * from jsonb_array_elements(p -> 'variants') loop
-    if (v ->> 'price') is null or (v ->> 'price')::numeric < 0 then raise exception 'السعر لازم يكون رقم'; end if;
+    if (v ->> 'price') is null or (v ->> 'price')::numeric < 0 then raise exception 'price_invalid'; end if;
     if nullif(v ->> 'salePrice', '') is not null and (v ->> 'salePrice')::numeric >= (v ->> 'price')::numeric then
-      raise exception 'سعر التخفيض لازم يكون أقل من السعر الأصلي';
+      raise exception 'sale_price_invalid';
     end if;
     v_var_id := nullif(v ->> 'id', '')::uuid;
     if v_var_id is null then
@@ -551,7 +554,7 @@ create or replace function admin_add_batch(p_variant_id uuid, p_quantity int, p_
 returns void language plpgsql volatile security definer set search_path = public as $$
 begin
   perform require_admin();
-  if p_quantity is null or p_quantity < 1 then raise exception 'اكتب الكمية (رقم صحيح)'; end if;
+  if p_quantity is null or p_quantity < 1 then raise exception 'batch_quantity_required'; end if;
   insert into stock_batches (variant_id, quantity, initial_qty, expires_at, cost_price, note)
   values (p_variant_id, p_quantity, p_quantity, p_expires_at, p_cost, nullif(trim(p_note), ''));
 end $$;
@@ -560,7 +563,7 @@ create or replace function admin_update_batch(p_id uuid, p_quantity int, p_expir
 returns void language plpgsql volatile security definer set search_path = public as $$
 begin
   perform require_admin();
-  if p_quantity is null or p_quantity < 0 then raise exception 'الكمية لازم تكون رقم صحيح'; end if;
+  if p_quantity is null or p_quantity < 0 then raise exception 'batch_quantity_invalid'; end if;
   update stock_batches set quantity = p_quantity, expires_at = p_expires_at, cost_price = p_cost where id = p_id;
 end $$;
 
@@ -613,12 +616,12 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_id uuid := nullif(p ->> 'id', '')::uuid; v_parent uuid := nullif(p ->> 'parentId', '')::uuid;
 begin
   perform require_admin();
-  if length(trim(coalesce(p ->> 'name', ''))) < 2 then raise exception 'اكتب اسم القسم'; end if;
+  if length(trim(coalesce(p ->> 'name', ''))) < 2 then raise exception 'category_name_required'; end if;
   if v_parent is not null then
-    if v_parent = v_id then raise exception 'القسم ما يكونش تحت نفسه'; end if;
-    if (select parent_id from categories where id = v_parent) is not null then raise exception 'الأقسام مستويين بس: رئيسي وفرعي'; end if;
+    if v_parent = v_id then raise exception 'category_self_parent'; end if;
+    if (select parent_id from categories where id = v_parent) is not null then raise exception 'category_two_levels'; end if;
     if v_id is not null and exists (select 1 from categories where parent_id = v_id) then
-      raise exception 'القسم هذا عنده أقسام فرعية، ما ينفعش يصير فرعي';
+      raise exception 'category_has_children';
     end if;
   end if;
   if v_id is null then
@@ -631,7 +634,7 @@ begin
       is_active = coalesce((p ->> 'isActive')::boolean, true), image = coalesce(nullif(p ->> 'image', ''), image)
     where id = v_id;
   end if;
-exception when unique_violation then raise exception 'الرابط (slug) هذا مستعمل لقسم ثاني';
+exception when unique_violation then raise exception 'category_slug_taken';
 end $$;
 
 create or replace function admin_delete_category(p_id uuid) returns text
@@ -640,7 +643,7 @@ declare img text;
 begin
   perform require_admin();
   if exists (select 1 from products where category_id = p_id) or exists (select 1 from categories where parent_id = p_id) then
-    raise exception 'ما ينفعش يتحذف لأن فيه منتجات أو أقسام فرعية. تقدر تخفيه';
+    raise exception 'category_not_empty';
   end if;
   delete from categories where id = p_id returning image into img;
   return img;
@@ -660,11 +663,11 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_id uuid := nullif(p ->> 'id', '')::uuid;
 begin
   perform require_admin();
-  if length(trim(coalesce(p ->> 'name', ''))) = 0 then raise exception 'اكتب اسم الماركة'; end if;
+  if length(trim(coalesce(p ->> 'name', ''))) = 0 then raise exception 'brand_name_required'; end if;
   if v_id is null then insert into brands (name, logo) values (trim(p ->> 'name'), nullif(p ->> 'logo', ''));
   else update brands set name = trim(p ->> 'name'), logo = coalesce(nullif(p ->> 'logo', ''), logo) where id = v_id;
   end if;
-exception when unique_violation then raise exception 'الماركة هذي موجودة قبل';
+exception when unique_violation then raise exception 'brand_exists';
 end $$;
 
 -- منتجاتها ما تنحذفش، تقعد بدون ماركة
@@ -690,9 +693,9 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_id uuid := nullif(p ->> 'id', '')::uuid; v_link text := nullif(trim(p ->> 'link'), '');
 begin
   perform require_admin();
-  if v_link is not null and v_link !~ '^(/|https?://)' then raise exception 'الرابط لازم يبدا بـ / أو https://'; end if;
+  if v_link is not null and v_link !~ '^(/|https?://)' then raise exception 'banner_link_invalid'; end if;
   if v_id is null and nullif(p ->> 'image', '') is null and length(trim(coalesce(p ->> 'title', ''))) = 0 then
-    raise exception 'حط صورة أو عنوان للإعلان';
+    raise exception 'banner_empty';
   end if;
   if v_id is null then
     insert into banners (title, subtitle, image, link, bg_color, sort_order, is_active)
@@ -732,8 +735,8 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_id uuid := nullif(p ->> 'id', '')::uuid;
 begin
   perform require_admin();
-  if length(trim(coalesce(p ->> 'name', ''))) = 0 then raise exception 'اكتب اسم المدينة'; end if;
-  if nullif(p ->> 'deliveryFee', '') is null then raise exception 'اكتب سعر التوصيل'; end if;
+  if length(trim(coalesce(p ->> 'name', ''))) = 0 then raise exception 'city_name_required'; end if;
+  if nullif(p ->> 'deliveryFee', '') is null then raise exception 'city_fee_required'; end if;
   if v_id is null then
     insert into cities (region_id, name, delivery_fee, delivery_time, is_active, sort_order)
     values ((p ->> 'regionId')::uuid, trim(p ->> 'name'), (p ->> 'deliveryFee')::numeric,
@@ -743,7 +746,7 @@ begin
       delivery_time = left(coalesce(p ->> 'deliveryTime', ''), 40), is_active = coalesce((p ->> 'isActive')::boolean, true)
     where id = v_id;
   end if;
-exception when unique_violation then raise exception 'المدينة هذي موجودة في نفس المنطقة';
+exception when unique_violation then raise exception 'city_exists';
 end $$;
 
 -- الطلبات القديمة ما تتأثرش، اسم المدينة محفوظ فيها
@@ -758,9 +761,9 @@ create or replace function admin_add_region(p_name text) returns void
 language plpgsql volatile security definer set search_path = public as $$
 begin
   perform require_admin();
-  if length(trim(coalesce(p_name, ''))) = 0 then raise exception 'اكتب اسم المنطقة'; end if;
+  if length(trim(coalesce(p_name, ''))) = 0 then raise exception 'region_name_required'; end if;
   insert into regions (name, sort_order) values (trim(p_name), (select coalesce(max(sort_order), 0) + 1 from regions));
-exception when unique_violation then raise exception 'المنطقة هذي موجودة قبل';
+exception when unique_violation then raise exception 'region_exists';
 end $$;
 
 -- ─── التقارير ───
@@ -823,7 +826,7 @@ declare uid uuid;
 begin
   perform require_admin(true);
   select id into uid from auth.users where lower(email) = lower(trim(p_email));
-  if uid is null then raise exception 'ما فيش حساب بالإيميل هذا. اعمله أول من Supabase ← Authentication ← Add user'; end if;
+  if uid is null then raise exception 'admin_user_not_found'; end if;
   insert into admins (user_id, name, role) values (uid, coalesce(nullif(trim(p_name), ''), 'موظف'),
     case when p_role = 'owner' then 'owner' else 'staff' end)
   on conflict (user_id) do update set name = excluded.name, role = excluded.role;
@@ -833,7 +836,7 @@ create or replace function admin_remove_admin(p_user_id uuid) returns void
 language plpgsql volatile security definer set search_path = public as $$
 begin
   perform require_admin(true);
-  if p_user_id = auth.uid() then raise exception 'ما تقدرش تحذف حسابك'; end if;
+  if p_user_id = auth.uid() then raise exception 'cannot_remove_self'; end if;
   delete from admins where user_id = p_user_id;
 end $$;
 

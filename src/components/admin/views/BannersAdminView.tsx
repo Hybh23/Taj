@@ -2,6 +2,7 @@
 
 // إعلانات الصفحة الرئيسية. الشريحة الأولى دايماً الشعار، والإعلانات بعدها بالترتيب
 
+import { texts } from "@/texts";
 import { useState } from "react";
 import { rpc } from "@/lib/supabase";
 import { useRpc } from "@/lib/use-rpc";
@@ -23,14 +24,14 @@ export function BannersAdminView() {
 
   return (
     <div className="max-w-4xl space-y-5">
-      <PageHeader title="الإعلانات (شرائح الصفحة الرئيسية)" />
-      <p className="text-sm text-muted">الشريحة الأولى دايماً شعار تاج. الإعلانات تظهر بعدها بالترتيب وتتحرك يمين ويسار. المقاس المناسب للصورة 1600×600.</p>
+      <PageHeader title={texts.admin.banners.title} />
+      <p className="text-sm text-muted">{texts.admin.banners.help}</p>
       <div className="card overflow-hidden">
         <div className="aspect-[21/8] max-h-40"><LogoHero /></div>
-        <p className="p-3 text-xs text-muted">الشريحة الثابتة: الشعار</p>
+        <p className="p-3 text-xs text-muted">{texts.admin.banners.fixedSlide}</p>
       </div>
       <details className="card p-4" open={adding ?? data.length === 0} onToggle={(e) => setAdding(e.currentTarget.open)}>
-        <summary className="cursor-pointer font-black text-brand">+ إعلان جديد</summary>
+        <summary className="cursor-pointer font-black text-brand">{texts.admin.banners.new}</summary>
         <BannerFields onSaved={reload} />
       </details>
       {data.map((b) => (
@@ -41,10 +42,10 @@ export function BannersAdminView() {
               <p className="font-black">{b.title}</p>
               <p className="text-sm">{b.subtitle}</p>
             </div>
-            {!b.is_active && <span className="absolute top-2 left-2"><Badge tone="danger">مخفي</Badge></span>}
+            {!b.is_active && <span className="absolute top-2 left-2"><Badge tone="danger">{texts.common.hidden}</Badge></span>}
           </div>
           <details className="p-4">
-            <summary className="cursor-pointer text-sm font-bold text-brand">تعديل</summary>
+            <summary className="cursor-pointer text-sm font-bold text-brand">{texts.common.edit}</summary>
             <BannerFields b={b} onSaved={reload} />
             <ConfirmButton
               action={async () => {
@@ -52,10 +53,10 @@ export function BannersAdminView() {
                 await deleteImages([img]);
                 reload();
               }}
-              message="حذف الإعلان؟"
+              message={texts.admin.banners.deleteConfirm}
               className="mt-2 text-sm font-bold text-danger"
             >
-              حذف
+              {texts.common.delete}
             </ConfirmButton>
           </details>
         </div>
@@ -82,19 +83,19 @@ function BannerFields({ b, onSaved }: { b?: Banner; onSaved: () => void }) {
         },
       });
       if (image && b?.image) await deleteImages([b.image]);
-      return "تم حفظ الإعلان";
+      return texts.admin.banners.saved;
     });
 
   return (
     <ActionForm action={save} onSuccess={onSaved} resetOnSuccess={!b} className="mt-3 grid gap-3 sm:grid-cols-2">
-      <label className="sm:col-span-2"><span className="label text-xs">الصورة</span><input name="image" type="file" accept="image/*" className="input" /></label>
-      <label><span className="label text-xs">العنوان</span><input name="title" defaultValue={b?.title} className="input" placeholder="تخفيضات الصيف" /></label>
-      <label><span className="label text-xs">نص صغير</span><input name="subtitle" defaultValue={b?.subtitle} className="input" placeholder="لين 30% على العطور" /></label>
-      <label><span className="label text-xs">الرابط لما يضغط عليه</span><input name="link" defaultValue={b?.link ?? ""} dir="ltr" className="input" placeholder="/category/?slug=perfumes" /></label>
-      <label><span className="label text-xs">لون الخلفية</span><input name="bgColor" type="color" defaultValue={b?.bg_color ?? "#F6E7A6"} className="input h-11 p-1" /></label>
-      <label><span className="label text-xs">الترتيب</span><input name="sortOrder" type="number" defaultValue={b?.sort_order ?? 0} className="input" /></label>
-      <label className="flex items-center gap-2 self-end pb-2.5 font-bold"><input type="checkbox" name="isActive" defaultChecked={b?.is_active ?? true} className="size-4 accent-[var(--brand)]" />ظاهر</label>
-      <div className="sm:col-span-2"><Submit>{b ? "حفظ" : "إضافة"}</Submit></div>
+      <label className="sm:col-span-2"><span className="label text-xs">{texts.admin.banners.image}</span><input name="image" type="file" accept="image/*" className="input" /></label>
+      <label><span className="label text-xs">{texts.admin.banners.bannerTitle}</span><input name="title" defaultValue={b?.title} className="input" placeholder={texts.admin.banners.titlePlaceholder} /></label>
+      <label><span className="label text-xs">{texts.admin.banners.subtitle}</span><input name="subtitle" defaultValue={b?.subtitle} className="input" placeholder={texts.admin.banners.subtitlePlaceholder} /></label>
+      <label><span className="label text-xs">{texts.admin.banners.link}</span><input name="link" defaultValue={b?.link ?? ""} dir="ltr" className="input" placeholder="/category/?slug=perfumes" /></label>
+      <label><span className="label text-xs">{texts.admin.banners.bgColor}</span><input name="bgColor" type="color" defaultValue={b?.bg_color ?? "#F6E7A6"} className="input h-11 p-1" /></label>
+      <label><span className="label text-xs">{texts.admin.banners.sortOrder}</span><input name="sortOrder" type="number" defaultValue={b?.sort_order ?? 0} className="input" /></label>
+      <label className="flex items-center gap-2 self-end pb-2.5 font-bold"><input type="checkbox" name="isActive" defaultChecked={b?.is_active ?? true} className="size-4 accent-[var(--brand)]" />{texts.common.visible}</label>
+      <div className="sm:col-span-2"><Submit>{b ? texts.common.save : texts.common.add}</Submit></div>
     </ActionForm>
   );
 }

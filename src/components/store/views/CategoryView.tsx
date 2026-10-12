@@ -2,6 +2,7 @@
 
 // صفحة القسم (/category/?slug=...): الأقسام الفرعية كأزرار، الترتيب، والمنتجات
 
+import { fill, texts } from "@/texts";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -18,7 +19,7 @@ type CategoryPage = {
   products: ProductCardDTO[];
 } | null;
 
-const SORTS = { new: "الأحدث", name: "الاسم" } as const;
+const SORTS = { new: texts.categoryPage.sortNewest, name: texts.categoryPage.sortName } as const;
 
 export function CategoryView() {
   const params = useSearchParams();
@@ -27,13 +28,13 @@ export function CategoryView() {
   const { data, error, loading, reload } = useRpc<CategoryPage>(slug ? "get_category" : null, { p_slug: slug, p_sort: sort });
 
   useEffect(() => {
-    if (data) document.title = `${data.category.name} | تاج`;
+    if (data) document.title = texts.site.titleTemplate.replace("%s", data.category.name);
   }, [data]);
 
   if (!slug) return <NotFound />;
   if (error) return <ErrorBox message={error} onRetry={reload} />;
   if (loading) return <Loading />;
-  if (!data) return <NotFound text="القسم هذا مش موجود" />;
+  if (!data) return <NotFound text={texts.categoryPage.notFound} />;
 
   const { category, parent, siblings, products } = data;
   const top = parent ?? category;
@@ -41,7 +42,7 @@ export function CategoryView() {
   return (
     <div className="space-y-4">
       <nav className="text-sm text-muted">
-        <Link href="/" className="hover:text-brand">الرئيسية</Link>
+        <Link href="/" className="hover:text-brand">{texts.categoryPage.home}</Link>
         <span className="mx-1.5">/</span>
         {parent && (
           <>
@@ -55,7 +56,7 @@ export function CategoryView() {
 
       {siblings.length > 0 && (
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
-          <Chip href={categoryHref(top.slug)} on={!parent}>الكل</Chip>
+          <Chip href={categoryHref(top.slug)} on={!parent}>{texts.categoryPage.all}</Chip>
           {siblings.map((s) => (
             <Chip key={s.id} href={categoryHref(s.slug)} on={s.id === category.id}>
               {s.name}
@@ -65,7 +66,7 @@ export function CategoryView() {
       )}
 
       <div className="flex items-center justify-between text-sm">
-        <span className="text-muted">{products.length} منتج</span>
+        <span className="text-muted">{fill(texts.categoryPage.productCount, { count: products.length })}</span>
         <div className="flex gap-1">
           {Object.entries(SORTS).map(([k, label]) => (
             <Link

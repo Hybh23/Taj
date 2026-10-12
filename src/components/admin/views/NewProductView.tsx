@@ -2,6 +2,7 @@
 
 // إضافة منتج جديد. بعد الحفظ يمشي لصفحة تعديله (باش نزيدوا دفعات أو صور)
 
+import { texts } from "@/texts";
 import { useRouter } from "next/navigation";
 import { useRpc } from "@/lib/use-rpc";
 import { adminProductHref } from "@/lib/links";
@@ -23,12 +24,12 @@ export function NewProductView() {
     attempt(async () => {
       const id = await saveProductFromForm(form);
       router.replace(adminProductHref(id) + "&created=1");
-      return "تمت إضافة المنتج";
+      return texts.admin.products.added;
     });
 
   return (
     <div className="max-w-4xl">
-      <PageHeader title="منتج جديد" />
+      <PageHeader title={texts.pageTitles.adminNewProduct} />
       <ProductForm action={save} categories={data.categories} brands={data.brands} />
     </div>
   );

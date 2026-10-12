@@ -1,11 +1,13 @@
+import { texts } from "@/texts";
 import type { PaymentMethod } from "./order-labels";
 
-// طرق الدفع اللي تظهر للزبون في صفحة إتمام الطلب.
+// طرق الدفع اللي تظهر للزبون في صفحة إتمام الطلب. الكلام في src/texts.ts (paymentOptions).
 // سداد وادفعلي والبطاقات المحلية نفعّلهم (enabled: true) لما يتفتح حساب Plutu،
 // ونزيدوا ليهم Supabase Edge Function تخبي مفاتيح Plutu.
-export const PAYMENT_OPTIONS: { method: PaymentMethod; label: string; hint: string; enabled: boolean }[] = [
-  { method: "cod", label: "الدفع عند الاستلام", hint: "كاش للمندوب لما يوصلك الطلب", enabled: true },
-  { method: "sadad", label: "سداد", hint: "قريباً", enabled: false },
-  { method: "edfali", label: "ادفعلي", hint: "قريباً", enabled: false },
-  { method: "local_card", label: "بطاقة مصرفية محلية", hint: "قريباً", enabled: false },
-];
+const ENABLED: Record<PaymentMethod, boolean> = { cod: true, sadad: false, edfali: false, local_card: false };
+
+export const PAYMENT_OPTIONS = (Object.keys(ENABLED) as PaymentMethod[]).map((method) => ({
+  method,
+  ...texts.paymentOptions[method],
+  enabled: ENABLED[method],
+}));

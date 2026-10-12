@@ -2,6 +2,7 @@
 
 // قائمة المنتجات: بحث، تصفية بالقسم والحالة، والمخزون
 
+import { fill, texts } from "@/texts";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRpc } from "@/lib/use-rpc";
@@ -27,19 +28,19 @@ export function ProductsView() {
 
   return (
     <div>
-      <PageHeader title="المنتجات" action={{ href: "/admin/products/new/", label: "+ منتج جديد" }} />
+      <PageHeader title={texts.admin.products.title} action={{ href: "/admin/products/new/", label: texts.admin.products.newProduct }} />
       <form key={q + cat + status} className="mb-4 flex flex-wrap gap-2">
-        <input name="q" defaultValue={q} placeholder="بحث بالاسم، الماركة، SKU، الباركود" className="input max-w-xs bg-bg" />
+        <input name="q" defaultValue={q} placeholder={texts.admin.products.searchPlaceholder} className="input max-w-xs bg-bg" />
         <select name="cat" defaultValue={cat} className="input w-auto bg-bg">
-          <option value="">كل الأقسام</option>
+          <option value="">{texts.admin.products.allCategories}</option>
           {options?.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
         <select name="status" defaultValue={status ?? ""} className="input w-auto bg-bg">
-          <option value="">كل الحالات</option>
-          <option value="active">ظاهر</option>
-          <option value="hidden">مخفي</option>
+          <option value="">{texts.admin.products.allStatuses}</option>
+          <option value="active">{texts.common.visible}</option>
+          <option value="hidden">{texts.common.hidden}</option>
         </select>
-        <button className="btn-ghost">تصفية</button>
+        <button className="btn-ghost">{texts.admin.products.filter}</button>
       </form>
 
       {error ? (
@@ -47,12 +48,12 @@ export function ProductsView() {
       ) : !data ? (
         <Loading />
       ) : data.length === 0 ? (
-        <Empty>ما فيش منتجات. <Link href="/admin/products/new/" className="font-bold text-brand">زيد أول منتج</Link></Empty>
+        <Empty>{texts.admin.products.empty} <Link href="/admin/products/new/" className="font-bold text-brand">{texts.admin.products.addFirst}</Link></Empty>
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="bg-surface text-right text-xs text-muted">
-              <tr><th className="p-3">المنتج</th><th className="p-3">القسم</th><th className="p-3">السعر</th><th className="p-3">المخزون</th><th className="p-3">الحالة</th></tr>
+              <tr><th className="p-3">{texts.admin.products.colProduct}</th><th className="p-3">{texts.admin.products.colCategory}</th><th className="p-3">{texts.admin.products.colPrice}</th><th className="p-3">{texts.admin.products.colStock}</th><th className="p-3">{texts.admin.products.colStatus}</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {data.map((p) => (
@@ -64,14 +65,14 @@ export function ProductsView() {
                       </span>
                       <span>
                         <span className="block font-bold">{p.name}</span>
-                        <span className="text-xs text-muted">{p.brand ?? "—"}{p.variantCount > 1 && ` · ${p.variantCount} خيارات`}</span>
+                        <span className="text-xs text-muted">{p.brand ?? "—"}{p.variantCount > 1 && fill(texts.admin.products.variantCount, { count: p.variantCount })}</span>
                       </span>
                     </Link>
                   </td>
                   <td className="p-3 text-muted">{p.category}</td>
                   <td className="p-3 font-bold">{p.minPrice === p.maxPrice ? formatLYD(p.minPrice) : `${formatLYD(p.minPrice)} – ${formatLYD(p.maxPrice)}`}</td>
                   <td className="p-3"><Badge tone={p.stock === 0 ? "danger" : p.stock <= p.lowStockThreshold ? "warn" : "default"}>{p.stock}</Badge></td>
-                  <td className="p-3"><Badge tone={p.status === "active" ? "brand" : "default"}>{p.status === "active" ? "ظاهر" : "مخفي"}</Badge></td>
+                  <td className="p-3"><Badge tone={p.status === "active" ? "brand" : "default"}>{p.status === "active" ? texts.common.visible : texts.common.hidden}</Badge></td>
                 </tr>
               ))}
             </tbody>

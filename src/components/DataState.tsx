@@ -1,5 +1,6 @@
 // حالات التحميل والخطأ، نفس الشكل في المتجر ولوحة التحكم
 
+import { texts } from "@/texts";
 export function Loading({ className = "h-64" }: { className?: string }) {
   return (
     <div className={`grid place-items-center ${className}`} aria-busy>
@@ -14,13 +15,13 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
       <p className="font-bold text-danger">{message}</p>
       {onRetry && (
         <button onClick={onRetry} className="btn-ghost mt-3">
-          عاود المحاولة
+          {texts.common.retry}
         </button>
       )}
     </div>
   );
 }
 
-export function NotFound({ text = "الصفحة هذي مش موجودة" }: { text?: string }) {
+export function NotFound({ text = texts.common.pageNotFound }: { text?: string }) {
   return <p className="py-20 text-center text-lg font-bold text-muted">{text}</p>;
 }

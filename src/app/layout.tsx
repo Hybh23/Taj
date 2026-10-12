@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Tajawal } from "next/font/google";
 import "./globals.css";
+import { texts } from "@/texts";
 
 const tajawal = Tajawal({
   variable: "--font-tajawal",
@@ -9,8 +10,8 @@ const tajawal = Tajawal({
 });
 
 export const metadata: Metadata = {
-  title: { default: "تاج للعطور ومستحضرات التجميل", template: "%s | تاج" },
-  description: "عطور، مكياج، عناية بالبشرة والشعر وإكسسوارات — توصيل لكل مدن ليبيا.",
+  title: { default: texts.site.titleDefault, template: texts.site.titleTemplate },
+  description: texts.site.description,
 };
 
 export const viewport: Viewport = {

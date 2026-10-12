@@ -1,10 +1,11 @@
+import { texts } from "@/texts";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { AdminGate } from "@/components/admin/AdminGate";
 import { AdminUserMenu } from "@/components/admin/AdminUserMenu";
 
-export const metadata = { title: { default: "الإدارة", template: "%s | إدارة تاج" }, robots: { index: false } };
+export const metadata = { title: { default: texts.pageTitles.adminDefault, template: texts.pageTitles.adminTemplate }, robots: { index: false } };
 
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,9 +14,9 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
         <header className="sticky top-0 z-20 border-b border-line bg-bg">
           <div className="flex h-14 items-center gap-3 px-4">
             <Link href="/admin/"><Logo compact /></Link>
-            <span className="text-sm font-bold text-muted">لوحة التحكم</span>
+            <span className="text-sm font-bold text-muted">{texts.admin.panel}</span>
             <div className="ms-auto flex items-center gap-3 text-sm">
-              <Link href="/" target="_blank" className="font-bold text-brand">عرض المتجر</Link>
+              <Link href="/" target="_blank" className="font-bold text-brand">{texts.admin.viewStore}</Link>
               <AdminUserMenu />
             </div>
           </div>

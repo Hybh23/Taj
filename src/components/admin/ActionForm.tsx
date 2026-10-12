@@ -1,5 +1,6 @@
 "use client";
 
+import { texts } from "@/texts";
 import { createContext, startTransition, useActionState, useContext, useEffect, useRef } from "react";
 
 export type ActionResult = { error?: string; ok?: string; at?: number };
@@ -58,7 +59,7 @@ export function ActionForm({
   );
 }
 
-export function Submit({ children, className = "btn-primary", pendingText = "جاري الحفظ…" }: { children: React.ReactNode; className?: string; pendingText?: string }) {
+export function Submit({ children, className = "btn-primary", pendingText = texts.common.saving }: { children: React.ReactNode; className?: string; pendingText?: string }) {
   const pending = useContext(PendingCtx);
   return (
     <button type="submit" disabled={pending} className={className}>
@@ -71,9 +72,9 @@ export function Submit({ children, className = "btn-primary", pendingText = "ج�
 export async function attempt(fn: () => Promise<string | void>): Promise<ActionResult> {
   try {
     const ok = await fn();
-    return { ok: ok || "تم الحفظ", at: Date.now() };
+    return { ok: ok || texts.common.saved, at: Date.now() };
   } catch (e) {
-    return { error: (e as Error).message || "صار خطأ غير متوقع" };
+    return { error: (e as Error).message || texts.common.unexpectedError };
   }
 }
 

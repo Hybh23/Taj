@@ -2,6 +2,7 @@
 
 // صفحة المنتج (/product/?slug=...): الصور، السعر، الخيارات، زر السلة، الوصف، ومنتجات من نفس القسم
 
+import { texts } from "@/texts";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -31,13 +32,13 @@ export function ProductView() {
   const { data: p, error, loading, reload } = useRpc<Product>(slug ? "get_product" : null, { p_slug: slug });
 
   useEffect(() => {
-    if (p) document.title = `${p.name} | تاج`;
+    if (p) document.title = texts.site.titleTemplate.replace("%s", p.name);
   }, [p]);
 
   if (!slug) return <NotFound />;
   if (error) return <ErrorBox message={error} onRetry={reload} />;
   if (loading) return <Loading />;
-  if (!p) return <NotFound text="المنتج هذا مش موجود" />;
+  if (!p) return <NotFound text={texts.productPage.notFound} />;
 
   return (
     <div className="space-y-10">
@@ -58,7 +59,7 @@ export function ProductView() {
           <AddToCartBox product={{ name: p.name, slug: p.slug, image: p.images[0] ?? null }} variants={p.variants} />
           {p.description && (
             <div className="border-t border-line pt-4">
-              <h2 className="mb-2 font-black">الوصف</h2>
+              <h2 className="mb-2 font-black">{texts.productPage.description}</h2>
               <p className="whitespace-pre-line leading-relaxed text-ink/85">{p.description}</p>
             </div>
           )}
@@ -66,7 +67,7 @@ export function ProductView() {
       </div>
       {p.related.length > 0 && (
         <section>
-          <h2 className="mb-3 text-xl font-black">ممكن يعجبك</h2>
+          <h2 className="mb-3 text-xl font-black">{texts.productPage.related}</h2>
           <ProductGrid products={p.related} />
         </section>
       )}
