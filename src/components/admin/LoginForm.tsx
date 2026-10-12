@@ -6,6 +6,7 @@ import { texts } from "@/texts";
 import { useRouter } from "next/navigation";
 import { rpc, supabase } from "@/lib/supabase";
 import { Logo } from "../Logo";
+import { Copyright } from "../Copyright";
 import { ActionForm, Submit, attempt, str } from "./ActionForm";
 
 export function LoginForm() {
@@ -25,7 +26,7 @@ export function LoginForm() {
     });
 
   return (
-    <div className="grid min-h-screen place-items-center bg-surface px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-surface px-4">
       <div className="card w-full max-w-sm p-6">
         <div className="mb-6 text-center">
           <Logo />
@@ -43,6 +44,7 @@ export function LoginForm() {
           <Submit className="btn-primary w-full" pendingText={texts.admin.login.submitting}>{texts.admin.login.submit}</Submit>
         </ActionForm>
       </div>
+      <Copyright />
     </div>
   );
 }

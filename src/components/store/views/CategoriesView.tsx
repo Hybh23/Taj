@@ -6,6 +6,7 @@ import { texts } from "@/texts";
 import Link from "next/link";
 import { useRpc } from "@/lib/use-rpc";
 import { categoryHref } from "@/lib/links";
+import { CategoryIcon } from "../../CategoryIcons";
 import { ErrorBox, Loading } from "../../DataState";
 
 type Tree = { id: string; name: string; slug: string; children: { id: string; name: string; slug: string }[] }[];
@@ -19,7 +20,10 @@ export function CategoriesView() {
       <h1 className="text-2xl font-black">{texts.categoriesPage.title}</h1>
       {data.map((c) => (
         <section key={c.id} className="card p-4">
-          <Link href={categoryHref(c.slug)} className="text-lg font-black hover:text-brand">
+          <Link href={categoryHref(c.slug)} className="flex items-center gap-3 text-lg font-black hover:text-brand">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+              <CategoryIcon slug={c.slug} className="size-6" />
+            </span>
             {c.name}
           </Link>
           {c.children.length > 0 && (
