@@ -1,10 +1,10 @@
-import type { Prisma } from "@prisma/client";
+// تنسيق الأسعار بالدينار الليبي
 
-type Num = number | Prisma.Decimal | string;
+type Num = number | string;
 
 export function toNumber(v: Num | null | undefined): number {
-  if (v == null) return 0;
-  return typeof v === "number" ? v : Number(v.toString());
+  if (v == null || v === "") return 0;
+  return typeof v === "number" ? v : Number(v);
 }
 
 const fmt = new Intl.NumberFormat("ar-LY-u-nu-latn", { maximumFractionDigits: 2 });

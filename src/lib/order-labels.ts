@@ -1,20 +1,30 @@
 // أسماء حالات الطلب وطرق الدفع بالعربي، زي ما تظهر في الموقع ولوحة التحكم.
+// المفاتيح (new, cod...) هي نفسها اللي في قاعدة البيانات.
 
-import type { OrderStatus, PaymentMethod } from "@prisma/client";
+export type OrderStatus = "new" | "confirmed" | "preparing" | "shipped" | "delivered" | "cancelled" | "returned";
+export type PaymentMethod = "cod" | "sadad" | "edfali" | "local_card";
+export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
-  NEW: "جديد",
-  CONFIRMED: "مؤكد",
-  PREPARING: "قيد التجهيز",
-  SHIPPED: "مع المندوب",
-  DELIVERED: "تم التسليم",
-  CANCELLED: "ملغي",
-  RETURNED: "مرجّع",
+  new: "جديد",
+  confirmed: "مؤكد",
+  preparing: "قيد التجهيز",
+  shipped: "مع المندوب",
+  delivered: "تم التسليم",
+  cancelled: "ملغي",
+  returned: "مرجّع",
 };
 
 export const PAYMENT_LABEL: Record<PaymentMethod, string> = {
-  CASH_ON_DELIVERY: "الدفع عند الاستلام",
-  SADAD: "سداد",
-  EDFALI: "ادفعلي",
-  LOCAL_CARD: "بطاقة مصرفية محلية",
+  cod: "الدفع عند الاستلام",
+  sadad: "سداد",
+  edfali: "ادفعلي",
+  local_card: "بطاقة مصرفية محلية",
+};
+
+export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
+  pending: "لم يُدفع",
+  paid: "مدفوع",
+  failed: "فشل",
+  refunded: "مسترجع",
 };

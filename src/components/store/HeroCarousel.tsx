@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LogoHero } from "../Logo";
 
-export type BannerDTO = { id: string; title: string; subtitle: string; image: string | null; link: string | null; bgColor: string };
+import type { BannerDTO } from "@/lib/types";
 
 const INTERVAL = 5000;
 

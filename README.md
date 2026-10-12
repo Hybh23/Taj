@@ -1,50 +1,76 @@
 # تاج: متجر العطور ومستحضرات التجميل
 
 موقع محل تاج متاع خالي: متجر للزبائن، ولوحة تحكم نديروا منها كل شي.
-مبني بـ Next.js 16 وقاعدة بيانات PostgreSQL (عن طريق Prisma) وتصميم Tailwind. كله عربي ومن اليمين لليسار.
+مبني بنفس طريقة كرستال، والكل مجاني:
 
-## باش نشغله على جهازي
+| الخدمة | شن تعمل |
+|---|---|
+| GitHub | يحفظ الكود |
+| Cloudflare Pages | يعرض الموقع (صفحات جاهزة، ما فيش سيرفر) |
+| Supabase | قاعدة البيانات، الدخول للوحة التحكم، والصور |
+
+الصفحات تكلم Supabase مباشرة من المتصفح. الجداول كلها مقفولة، وكل حاجة تصير
+عن طريق دوال PL/pgSQL في `supabase/02_functions.sql`. دوال لوحة التحكم تتأكد إن اللي داخل أدمن.
+
+## أول مرة: تجهيز Supabase
+
+1. Supabase ← **SQL Editor** ← New query. نلصق كل ملف ونضغط Run، بالترتيب:
+   1. `supabase/01_tables.sql`: الجداول
+   2. `supabase/02_functions.sql`: الدوال، والحماية، ومكان الصور
+   3. `supabase/03_seed.sql`: الأقسام، والمدن وأسعار التوصيل
+2. **Authentication** ← **Users** ← **Add user**: نعمل حساب الأدمن (إيميل وكلمة سر).
+3. نرجع لـ **SQL Editor** ونشغل السطر هذا (بالإيميل اللي عملناه):
+   ```sql
+   insert into admins (user_id, name, role) select id, 'المدير', 'owner' from auth.users where email = 'الإيميل هني';
+   ```
+
+## Cloudflare Pages
+
+**Workers & Pages** ← Create ← Pages ← Connect to Git ← نختار `Hybh23/Taj`:
+
+| الخانة | القيمة |
+|---|---|
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+
+ونزيد في **Environment variables**:
+
+| الاسم | القيمة |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | رابط المشروع من Supabase ← Project Settings ← API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | المفتاح العام (anon / publishable) من نفس الصفحة |
+
+المفتاح هذا عام عادي ويطلع في المتصفح. ما نحطوش أبداً الـ service_role أو الـ secret key.
+كل ما ندمجوا في `main`، Cloudflare يبني وينشر لوحده.
+
+## على جهازي
 
 ```bash
-cp .env.example .env        # نعبّي DATABASE_URL و SESSION_SECRET و ADMIN_PASSWORD
+cp .env.example .env.local   # نعبي رابط Supabase والمفتاح العام
 npm install
-npm run db:migrate          # ينشئ جداول قاعدة البيانات
-npm run db:seed             # يزيد الأقسام، المدن وأسعار التوصيل، وحساب الأدمن
-npm run db:demo             # (اختياري) 10 منتجات وهمية للتجربة
-npm run dev
+npm run dev                  # http://localhost:3000 والإدارة في /admin
 ```
-
-- المتجر: http://localhost:3000
-- لوحة التحكم: http://localhost:3000/admin
-
-## باش نطلعه على الموقع الحقيقي
-
-```bash
-npm run build
-npm run db:deploy && npm run db:seed
-npm start
-```
-
-الصور تمشي لـ Cloudflare R2. مفاتيحه نحطها في `.env`، والخطوات مكتوبة في `.env.example`.
 
 ## وين نلقى كل حاجة
 
 | المجلد | شن فيه |
 |---|---|
-| `src/app/(store)/` | صفحات المتجر: الرئيسية، القسم، المنتج، البحث، السلة، إتمام الطلب |
-| `src/app/admin/(panel)/` | صفحات لوحة التحكم |
-| `src/app/admin/actions/` | الحفظ والحذف في لوحة التحكم، ملف لكل قسم (`product-actions.ts`، `order-actions.ts`…) |
-| `src/components/store/` | قطع المتجر: بطاقة المنتج، الشرائح، الشريط اللي فوق… |
-| `src/components/cart/` | السلة وصفحة إتمام الطلب |
-| `src/components/admin/` | قطع لوحة التحكم: فورم المنتج، الدفعات… |
-| `src/lib/` | المنطق: تسجيل الطلبات (`order-service.ts`)، المخزون (`stock-batches.ts`)، الصور (`image-storage.ts`)… |
-| `prisma/schema.prisma` | شكل قاعدة البيانات |
-| `prisma/data/` | الأقسام والمدن الأولية |
+| `supabase/` | قاعدة البيانات: الجداول، الدوال (كل المنطق)، والبيانات الأولية |
+| `src/app/(store)/` | صفحات المتجر |
+| `src/app/admin/` | صفحات لوحة التحكم |
+| `src/components/store/views/` | محتوى كل صفحة في المتجر |
+| `src/components/admin/views/` | محتوى كل صفحة في لوحة التحكم |
+| `src/components/cart/` | السلة وإتمام الطلب |
+| `src/lib/supabase.ts` | الاتصال بـ Supabase، و `rpc()` اللي تنادي الدوال |
 
 ## حاجات لازم ما ننساهاش
 
-- **المخزون بالدفعة:** كل شحنة تجي نسجلها دفعة بكميتها وصلاحيتها وسعر شرائها. البيع يخصم من الأقرب صلاحية، والمنتهي ما ينباعش. لو طلب تلغى، الكمية ترجع لنفس الدفعة.
-- **الأسعار تنحسب في السيرفر** وقت الطلب. السلة اللي في المتصفح للعرض بس.
-- **الدفع:** الدفع عند الاستلام شغّال. سداد وادفعلي والبطاقات المحلية مكتوب عليهم «قريباً» لين يتفتح حساب Plutu (`src/lib/payment-methods.ts`).
-- **إشعار واتساب** بالطلبات الجديدة مؤقتاً عن طريق CallMeBot (`src/lib/whatsapp-notify.ts`). المفروض نحوله لحساب واتساب بزنس متاع خالي.
-- **الألوان** كلها في `src/app/globals.css`، و**الشعار** المؤقت في `src/components/Logo.tsx`.
+- **المخزون بالدفعة:** كل شحنة تجي نسجلها دفعة بكميتها وصلاحيتها وسعر شرائها.
+  - البيع يخصم من الأقرب صلاحية، والمنتهي ما ينباعش.
+  - لو طلب تلغى، الكمية ترجع لنفس الدفعة.
+  - كل هذا في دالة `place_order`.
+- **الأسعار:** تنحسب في قاعدة البيانات، مش في المتصفح.
+- **أي جدول جديد:** لازم RLS شغّال عليه، وما يتقراش إلا عن طريق دالة.
+- **الدفع:** الدفع عند الاستلام شغّال. سداد وادفعلي والبطاقات المحلية يحتاجوا Supabase Edge Function تخبي مفاتيح Plutu (`src/lib/payment-methods.ts`).
+- **الصفحات:** المنتج والقسم والطلب يتحددوا من الرابط: `/product/?slug=...` و `/category/?slug=...` و `/order/?token=...`.

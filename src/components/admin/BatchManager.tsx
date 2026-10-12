@@ -2,8 +2,8 @@
 
 // قسم «الدفعات» في صفحة المنتج: الكميات وتواريخ الصلاحية وسعر الشراء لكل شحنة.
 
-import { addBatch, deleteBatch, updateBatch } from "@/app/admin/actions/product-actions";
-import { ActionForm, Submit } from "./ActionForm";
+import { rpc } from "@/lib/supabase";
+import { ActionForm, Submit, attempt, str } from "./ActionForm";
 import { ConfirmButton } from "./ConfirmButton";
 
 type Batch = { id: string; quantity: number; initialQty: number; expiresAt: string; costPrice: string; receivedAt: string; note: string };
@@ -16,7 +16,32 @@ function expiryTone(date: string) {
   return "";
 }
 
-export function BatchManager({ variants }: { variants: { id: string; name: string; batches: Batch[] }[] }) {
+const num = (form: FormData, key: string) => (str(form, key) === "" ? null : Number(str(form, key)));
+
+const addBatch = (_: unknown, form: FormData) =>
+  attempt(async () => {
+    await rpc("admin_add_batch", {
+      p_variant_id: str(form, "variantId"),
+      p_quantity: num(form, "quantity"),
+      p_expires_at: str(form, "expiresAt") || null,
+      p_cost: num(form, "costPrice"),
+      p_note: str(form, "note"),
+    });
+    return "تمت إضافة الدفعة";
+  });
+
+const updateBatch = (_: unknown, form: FormData) =>
+  attempt(async () => {
+    await rpc("admin_update_batch", {
+      p_id: str(form, "id"),
+      p_quantity: num(form, "quantity"),
+      p_expires_at: str(form, "expiresAt") || null,
+      p_cost: num(form, "costPrice"),
+    });
+    return "تم التعديل";
+  });
+
+export function BatchManager({ variants, onChange }: { variants: { id: string; name: string; batches: Batch[] }[]; onChange: () => void }) {
   return (
     <section className="card space-y-4 p-4">
       <div>
@@ -30,7 +55,7 @@ export function BatchManager({ variants }: { variants: { id: string; name: strin
           {v.batches.length > 0 && (
             <div className="divide-y divide-line">
               {v.batches.map((b) => (
-                <ActionForm key={b.id} action={updateBatch} className="grid grid-cols-2 items-end gap-2 p-3 text-sm sm:grid-cols-[1fr_1.4fr_1fr_auto]">
+                <ActionForm key={b.id} action={updateBatch} onSuccess={onChange} className="grid grid-cols-2 items-end gap-2 p-3 text-sm sm:grid-cols-[1fr_1.4fr_1fr_auto]">
                   <input type="hidden" name="id" value={b.id} />
                   <label>
                     <span className="text-xs text-muted">الكمية (من {b.initialQty})</span>
@@ -46,14 +71,14 @@ export function BatchManager({ variants }: { variants: { id: string; name: strin
                   </label>
                   <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
                     <Submit className="btn-ghost py-1.5" pendingText="…">حفظ</Submit>
-                    <ConfirmButton action={() => deleteBatch(b.id)} message="حذف الدفعة؟" className="text-xs font-bold text-danger">حذف</ConfirmButton>
+                    <ConfirmButton action={async () => { await rpc("admin_delete_batch", { p_id: b.id }); onChange(); }} message="حذف الدفعة؟" className="text-xs font-bold text-danger">حذف</ConfirmButton>
                   </div>
                   <p className="col-span-full text-xs text-muted">استلام {b.receivedAt}{b.note && ` · ${b.note}`}</p>
                 </ActionForm>
               ))}
             </div>
           )}
-          <ActionForm action={addBatch} resetOnSuccess className="grid grid-cols-2 items-end gap-2 border-t border-dashed border-line bg-brand-soft/40 p-3 text-sm sm:grid-cols-[1fr_1.4fr_1fr_1.2fr_auto]">
+          <ActionForm action={addBatch} resetOnSuccess onSuccess={onChange} className="grid grid-cols-2 items-end gap-2 border-t border-dashed border-line bg-brand-soft/40 p-3 text-sm sm:grid-cols-[1fr_1.4fr_1fr_1.2fr_auto]">
             <input type="hidden" name="variantId" value={v.id} />
             <label>
               <span className="text-xs font-bold">كمية جديدة</span>

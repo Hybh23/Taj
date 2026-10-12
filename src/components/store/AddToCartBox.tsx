@@ -82,7 +82,7 @@ export function AddToCartBox({
             </button>
           </div>
           {added && (
-            <Link href="/cart" className="btn-ghost w-full">
+            <Link href="/cart/" className="btn-ghost w-full">
               كمّل للسلة
             </Link>
           )}

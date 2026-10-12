@@ -6,16 +6,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/admin", label: "الرئيسية" },
-  { href: "/admin/orders", label: "الطلبات" },
-  { href: "/admin/products", label: "المنتجات" },
-  { href: "/admin/inventory", label: "المخزون والصلاحية" },
-  { href: "/admin/categories", label: "الأقسام" },
-  { href: "/admin/brands", label: "الماركات" },
-  { href: "/admin/banners", label: "الإعلانات" },
-  { href: "/admin/cities", label: "المدن والتوصيل" },
-  { href: "/admin/reports", label: "التقارير" },
-  { href: "/admin/settings", label: "الإعدادات" },
+  { href: "/admin/", label: "الرئيسية" },
+  { href: "/admin/orders/", label: "الطلبات" },
+  { href: "/admin/products/", label: "المنتجات" },
+  { href: "/admin/inventory/", label: "المخزون والصلاحية" },
+  { href: "/admin/categories/", label: "الأقسام" },
+  { href: "/admin/brands/", label: "الماركات" },
+  { href: "/admin/banners/", label: "الإعلانات" },
+  { href: "/admin/cities/", label: "المدن والتوصيل" },
+  { href: "/admin/reports/", label: "التقارير" },
+  { href: "/admin/settings/", label: "الإعدادات" },
 ];
 
 export function AdminNav() {
@@ -23,7 +23,7 @@ export function AdminNav() {
   return (
     <nav className="no-scrollbar flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
       {links.map((l) => {
-        const on = l.href === "/admin" ? path === "/admin" : path.startsWith(l.href);
+        const on = l.href === "/admin/" ? path.replace(/\/$/, "") === "/admin" : path.startsWith(l.href.slice(0, -1));
         return (
           <Link
             key={l.href}

@@ -1,7 +1,8 @@
 // بطاقة المنتج في القوائم، وصورة المنتج، وشبكة البطاقات.
 
 import Link from "next/link";
-import type { ProductCardDTO } from "@/lib/product-queries";
+import type { ProductCardDTO } from "@/lib/types";
+import { productHref } from "@/lib/links";
 import { formatLYD } from "@/lib/money";
 import { Crown } from "../Logo";
 import { QuickAddButton } from "./QuickAddButton";
@@ -19,7 +20,7 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
   const discount = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
   return (
     <div className="group relative flex flex-col">
-      <Link href={`/product/${p.slug}`} className="relative block aspect-square overflow-hidden rounded-2xl border border-line">
+      <Link href={productHref(p.slug)} className="relative block aspect-square overflow-hidden rounded-2xl border border-line">
         <ProductImage src={p.image} alt={p.name} className="transition duration-300 group-hover:scale-[1.03]" />
         <div className="absolute top-2 right-2 flex flex-col items-start gap-1">
           {discount > 0 && <span className="rounded-full bg-danger px-2 py-0.5 text-[11px] font-bold text-white">-{discount}%</span>}
@@ -33,7 +34,7 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
       </Link>
       <div className="mt-2 flex flex-1 flex-col px-0.5">
         {p.brand && <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{p.brand}</p>}
-        <Link href={`/product/${p.slug}`} className="line-clamp-2 text-sm font-medium leading-snug">
+        <Link href={productHref(p.slug)} className="line-clamp-2 text-sm font-medium leading-snug">
           {p.name}
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
