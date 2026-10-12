@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { StoreSettings } from "@/lib/types";
 import { useRpc } from "@/lib/use-rpc";
 import { Logo } from "../Logo";
+import { Copyright } from "../Copyright";
 import { waLink } from "@/lib/libyan-phone";
 
 export function StoreFooter() {
@@ -40,7 +41,7 @@ export function StoreFooter() {
           {settings.facebook && <a href={settings.facebook} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.facebook}</a>}
         </div>
       </div>
-      <p className="text-center text-xs text-muted">© {new Date().getFullYear()} {texts.site.name}</p>
+      <Copyright />
     </footer>
   );
 }

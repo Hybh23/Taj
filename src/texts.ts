@@ -103,6 +103,9 @@ export const texts = {
     deliveryPrices: "أسعار التوصيل",
     instagram: "إنستغرام",
     facebook: "فيسبوك",
+    // السطر اللي في آخر كل صفحة (المتجر ولوحة التحكم). {year} يتحط مكانها السنة
+    copyright: "© {year} Taj. All rights reserved.",
+    madeBy: "Made by Haybara",
   },
 
   carousel: {

@@ -4,6 +4,7 @@ import { Logo } from "@/components/Logo";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { AdminGate } from "@/components/admin/AdminGate";
 import { AdminUserMenu } from "@/components/admin/AdminUserMenu";
+import { Copyright } from "@/components/Copyright";
 
 export const metadata = { title: { default: texts.pageTitles.adminDefault, template: texts.pageTitles.adminTemplate }, robots: { index: false } };
 
@@ -28,7 +29,10 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto border-l border-line bg-bg p-3 lg:block">
             <AdminNav />
           </aside>
-          <main className="min-w-0 flex-1 p-4 lg:p-6">{children}</main>
+          <main className="flex min-w-0 flex-1 flex-col p-4 lg:p-6">
+            <div className="flex-1">{children}</div>
+            <Copyright className="mt-10" />
+          </main>
         </div>
       </div>
     </AdminGate>

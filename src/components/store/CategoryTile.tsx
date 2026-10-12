@@ -1,7 +1,8 @@
-// مربع القسم في الصفحة الرئيسية.
+// مربع القسم في الصفحة الرئيسية: صورة القسم لو موجودة، ولا أيقونته.
 
 import Link from "next/link";
 import { categoryHref } from "@/lib/links";
+import { CategoryIcon } from "../CategoryIcons";
 
 export function CategoryTile({ name, slug, image }: { name: string; slug: string; image: string | null }) {
   return (
@@ -10,7 +11,7 @@ export function CategoryTile({ name, slug, image }: { name: string; slug: string
         {image ? (
           <img src={image} alt="" className="h-full w-full object-cover" />
         ) : (
-          <span className="text-3xl font-black text-brand/70">{name.replace(/^ال/, "").charAt(0)}</span>
+          <CategoryIcon slug={slug} className="h-[46%] w-[46%] text-brand" />
         )}
       </div>
       <span className="line-clamp-2 text-[13px] font-bold leading-tight">{name}</span>
