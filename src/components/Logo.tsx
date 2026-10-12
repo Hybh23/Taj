@@ -1,5 +1,6 @@
-// شعار تاج المؤقت (تاج + كلمة «تاج»).
-// لما يجيني الشعار الرسمي، نبدل الملف هذا بس وكل الموقع يتبدل معاه.
+// شعار تاج الرسمي: تاج أخضر + كلمة «تاج»، وخلفيته الصفراء في الشريحة الأولى.
+// الألوان في globals.css (--logo-green و --logo-bg)، وأي تعديل على الشعار هني يتبدل في الموقع كله.
+// نسخ الشعار كصور (للبروفايل والطباعة) في مجلد brand/.
 
 import { texts } from "@/texts";
 export function Crown({ className = "", color = "currentColor", gem }: { className?: string; color?: string; gem?: string }) {
