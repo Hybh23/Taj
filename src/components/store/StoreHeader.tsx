@@ -18,7 +18,7 @@ export function StoreHeader() {
           <input name="q" type="search" placeholder={texts.header.searchPlaceholder} className="input rounded-full bg-surface pr-9" />
         </form>
         <div className="ms-auto flex items-center gap-1 sm:ms-0">
-          <Link href="/search/" className="grid size-10 place-items-center rounded-full hover:bg-surface sm:hidden" aria-label={texts.header.search}>
+          <Link href="/search/" className="grid size-11 place-items-center rounded-full hover:bg-surface sm:hidden" aria-label={texts.header.search}>
             <SearchIcon className="size-6" />
           </Link>
           <CartButton />

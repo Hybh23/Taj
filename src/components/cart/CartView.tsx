@@ -84,9 +84,9 @@ export function CartView() {
                   {out && <span className="text-xs font-bold text-danger">{texts.cart.unavailable}</span>}
                   <div className="mt-auto flex items-center justify-between pt-2">
                     <div className="flex items-center rounded-lg border border-line">
-                      <button className="grid size-8 place-items-center disabled:opacity-30" disabled={out || l.quantity >= max} onClick={() => setQty(l.variantId, l.quantity + 1)} aria-label={texts.common.increase}><PlusIcon /></button>
+                      <button className="grid size-11 place-items-center disabled:opacity-30" disabled={out || l.quantity >= max} onClick={() => setQty(l.variantId, l.quantity + 1)} aria-label={texts.common.increase}><PlusIcon /></button>
                       <span className="w-7 text-center text-sm font-bold">{l.quantity}</span>
-                      <button className="grid size-8 place-items-center" onClick={() => setQty(l.variantId, l.quantity - 1)} aria-label={texts.common.decrease}><MinusIcon /></button>
+                      <button className="grid size-11 place-items-center" onClick={() => setQty(l.variantId, l.quantity - 1)} aria-label={texts.common.decrease}><MinusIcon /></button>
                     </div>
                     <span className="font-black">{formatLYD(l.price * l.quantity)}</span>
                   </div>
