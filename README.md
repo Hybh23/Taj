@@ -78,3 +78,7 @@ npm run dev                  # http://localhost:3000 والإدارة في /admi
 - **أي جدول جديد:** لازم RLS شغّال عليه، وما يتقراش إلا عن طريق دالة.
 - **الدفع:** الدفع عند الاستلام شغّال. سداد وادفعلي والبطاقات المحلية يحتاجوا Supabase Edge Function تخبي مفاتيح Plutu (`src/lib/payment-methods.ts`).
 - **الصفحات:** المنتج والقسم والطلب يتحددوا من الرابط: `/product/?slug=...` و `/category/?slug=...` و `/order/?token=...`.
+
+## سكيل التصميم
+
+`.claude/skills/impeccable` (من pbakaus/impeccable، رخصة Apache-2.0): فحص الواجهة وتحسينها. الألوان في `src/app/globals.css`، وأي لون فيه نص لازم تباينه 4.5 على الأقل مع خلفيته (الأخضر `--brand` اتغمّق عشان هذا). الفولدر في تجاهل `eslint.config.mjs`.

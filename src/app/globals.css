@@ -11,17 +11,19 @@
   --muted: #6b746e;
   --line: #e6e9e7;
 
-  --brand: #3f9a5c;        /* أخضر الشعار — الأزرار والروابط */
+  /* الأزرار والروابط. الأخضر الأول #3f9a5c تباينه مع الأبيض 3.5 بس (WCAG AA يطلب 4.5)،
+     فهذا أغمق منه بشوية ويعدّي 4.5 على الأبيض و--surface و--brand-soft */
+  --brand: #2c7d47;
   --brand-ink: #ffffff;
   --brand-soft: #eaf5ed;
-  --brand-strong: #2f7a47;
+  --brand-strong: #24683b;
 
   --logo-bg: #f6e7a6;      /* أصفر خلفية الشعار */
   --logo-green: #5fb377;
 
-  --danger: #d6342c;       /* الأخطاء والتنبيهات */
+  --danger: #bf2b24;       /* الأخطاء والتنبيهات (أغمق شوية باش يعدّي 4.5 على --danger-soft) */
   --danger-soft: #fdecea;
-  --warn: #b7791f;
+  --warn: #946016;
   --warn-soft: #fdf3e1;
 }
 
@@ -61,7 +63,10 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  /* ضغطة سريعة بـ ease-out قوي، باش الزبون يحس إن الزر سمعه */
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 @utility btn-primary {
   @apply btn bg-brand text-brand-ink hover:bg-brand-strong;
@@ -73,11 +78,37 @@ body {
   @apply btn bg-danger-soft text-danger hover:bg-danger hover:text-white;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20;
+  /* text-base على الجوال: iOS يكبّر الصفحة بروحه لو الخط أصغر من 16px */
+  @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-base sm:text-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-bold text-ink;
 }
 @utility card {
   @apply rounded-2xl border border-line bg-bg;
+}
+
+/* حاجات المتصفح اللي ما رسمناهاش: نلونوها من الهوية */
+html {
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--brand);
+  caret-color: var(--brand);
+}
+::selection {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* تقليل الحركة: نوقفوا التكبير والتحريك، ونخلوا تغيّر الألوان */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active, [class*="active:scale"]:active { scale: none !important; transform: none !important; }
 }
