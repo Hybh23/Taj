@@ -15,6 +15,8 @@ const links = [
   { href: "/admin/brands/", label: texts.admin.nav.brands },
   { href: "/admin/banners/", label: texts.admin.nav.banners },
   { href: "/admin/cities/", label: texts.admin.nav.cities },
+  { href: "/admin/waiting/", label: texts.admin.nav.waiting },
+  { href: "/admin/reviews/", label: texts.admin.nav.reviews },
   { href: "/admin/reports/", label: texts.admin.nav.reports },
   { href: "/admin/settings/", label: texts.admin.nav.settings },
 ];
