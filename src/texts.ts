@@ -32,6 +32,7 @@ export const texts = {
     noConnection: "مافيش اتصال، تأكد من الإنترنت وعاود",
     noPermission: "ماعندكش صلاحية",
     unexpectedError: "صار خطأ غير متوقع",
+    notReady: "الجزء هذا مازال يتجهز، جرب بعد شوية",
     saved: "تم الحفظ",
     saving: "جاري الحفظ…",
     working: "…",
