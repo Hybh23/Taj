@@ -179,13 +179,41 @@ create table if not exists settings (
   value text not null default ''
 );
 
+-- ─── الزبائن: تقييمات و«خبروني لما يتوفر» ───────
+-- التقييم يجي من صفحة الطلب بعد ما يتسلم، فكل تقييم مربوط بطلب حقيقي.
+-- ما يبانش في المتجر لين نوافق عليه من لوحة التحكم.
+create table if not exists reviews (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references products (id) on delete cascade,
+  order_id uuid references orders (id) on delete set null,
+  name text not null,
+  rating int not null check (rating between 1 and 5),
+  body text not null default '',
+  is_approved boolean not null default false,
+  created_at timestamptz not null default now(),
+  unique (order_id, product_id)
+);
+create index if not exists reviews_product_idx on reviews (product_id) where is_approved;
+
+-- زبون حط رقمه على منتج خالص. لما نزيدوا دفعة، نلقوه في لوحة التحكم ونكلموه بواتساب
+create table if not exists stock_requests (
+  id uuid primary key default gen_random_uuid(),
+  variant_id uuid not null references product_variants (id) on delete cascade,
+  phone text not null,
+  created_at timestamptz not null default now(),
+  notified_at timestamptz
+);
+-- نفس الرقم على نفس الخيار مرة وحدة بس (لين نبلغوه)
+create unique index if not exists stock_requests_waiting_idx on stock_requests (variant_id, phone) where notified_at is null;
+
 -- ─── القفل ──────────────────────────────────────
 -- RLS شغّال على كل جدول وما فيش ولا policy = المتصفح ما يوصل لحتى جدول.
 do $$
 declare t text;
 begin
   foreach t in array array['admins','categories','brands','products','product_images','product_variants',
-    'stock_batches','regions','cities','orders','order_items','order_allocations','banners','settings']
+    'stock_batches','regions','cities','orders','order_items','order_allocations','banners','settings',
+    'reviews','stock_requests']
   loop
     execute format('alter table %I enable row level security', t);
     execute format('revoke all on table %I from anon, authenticated', t);

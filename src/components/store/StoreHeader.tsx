@@ -1,9 +1,9 @@
-// الشريط اللي فوق في المتجر: الشعار، البحث، والسلة.
+// الشريط اللي فوق في المتجر: الشعار، البحث، المفضلة (في الكمبيوتر)، والسلة.
 
 import { texts } from "@/texts";
 import Link from "next/link";
 import { Logo } from "../Logo";
-import { SearchIcon } from "../Icons";
+import { HeartIcon, SearchIcon } from "../Icons";
 import { CartButton } from "./CartButton";
 
 export function StoreHeader() {
@@ -20,6 +20,9 @@ export function StoreHeader() {
         <div className="ms-auto flex items-center gap-1 sm:ms-0">
           <Link href="/search/" className="grid size-11 place-items-center rounded-full hover:bg-surface sm:hidden" aria-label={texts.header.search}>
             <SearchIcon className="size-6" />
+          </Link>
+          <Link href="/favorites/" className="hidden size-11 place-items-center rounded-full hover:bg-surface sm:grid" aria-label={texts.header.favorites}>
+            <HeartIcon className="size-6" />
           </Link>
           <CartButton />
         </div>

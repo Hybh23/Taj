@@ -27,6 +27,8 @@ export async function rpc<T>(fn: string, args?: Record<string, unknown>): Promis
 function cleanError(msg: string): string {
   if (/fetch|network/i.test(msg)) return texts.common.noConnection;
   if (/permission denied/i.test(msg)) return texts.common.noPermission;
+  // دالة جديدة في الكود ومازال ما تشغلتش في Supabase (ننسى نعاود نشغل 02_functions.sql)
+  if (/could not find the function/i.test(msg)) return texts.common.notReady;
   const [key, ...rest] = msg.split(":");
   const text = (texts.errors as Record<string, string>)[key];
   return text ? fill(text, { name: rest.join(":") }) : msg;

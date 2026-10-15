@@ -1,16 +1,21 @@
 "use client";
 
-// صفحة تأكيد الطلب (/order/?token=...): الزبون يوصلها بعد ما يأكد، والرابط عشوائي ما يتخمنش
+// صفحة الطلب (/order/?token=...): الزبون يوصلها بعد ما يأكد، والرابط عشوائي ما يتخمنش.
+// الصفحة تحفظ الطلب في «طلباتي» على الموبايل هذا، ولما يتسلم يطلع فيها تقييم المنتجات.
 
 import { fill, texts } from "@/texts";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { useRpc } from "@/lib/use-rpc";
+import { useStoreSettings } from "@/lib/store-settings";
+import { rememberOrder } from "@/lib/device-storage";
 import { formatLYD } from "@/lib/money";
 import { ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus, type PaymentMethod } from "@/lib/order-labels";
 import { waLink } from "@/lib/libyan-phone";
-import type { StoreSettings } from "@/lib/types";
 import { CheckIcon, WhatsAppIcon } from "../../Icons";
 import { ErrorBox, Loading, NotFound } from "../../DataState";
+import { ReviewItems, type ReviewableItem } from "../ReviewItems";
 
 type Order = {
   number: number;
@@ -19,19 +24,30 @@ type Order = {
   cityName: string;
   deliveryFee: number;
   total: number;
-  items: { productName: string; variantName: string; unitPrice: number; quantity: number }[];
+  items: ({ productName: string; variantName: string; unitPrice: number; quantity: number } & Partial<ReviewableItem>)[];
 } | null;
 
 export function OrderView() {
   const token = useSearchParams().get("token") ?? "";
   const valid = /^[0-9a-f-]{36}$/i.test(token);
   const { data: order, error, loading, reload } = useRpc<Order>(valid ? "get_order" : null, { p_token: token });
-  const settings = useRpc<StoreSettings>("get_settings").data ?? {};
+  const settings = useStoreSettings();
+
+  // الطلب موجود = نحفظوه في «طلباتي» (حتى لو الزبون فتح الرابط من رسالة الواتساب)
+  useEffect(() => {
+    if (order) rememberOrder(token);
+  }, [order, token]);
 
   if (!valid) return <NotFound text={texts.orderPage.notFound} />;
   if (error) return <ErrorBox message={error} onRetry={reload} />;
   if (loading) return <Loading />;
   if (!order) return <NotFound text={texts.orderPage.notFound} />;
+
+  const delivered = order.status === "delivered";
+  // نفس المنتج ممكن يجي بخيارين في نفس الطلب، نقيموه مرة وحدة
+  const reviewable = delivered
+    ? [...new Map(order.items.filter((i) => i.productId).map((i) => [i.productId, i as ReviewableItem])).values()]
+    : [];
 
   return (
     <div className="mx-auto max-w-lg space-y-5 py-6">
@@ -39,11 +55,13 @@ export function OrderView() {
         <div className="mx-auto mb-3 grid size-16 place-items-center rounded-full bg-brand text-white">
           <CheckIcon className="size-8" />
         </div>
-        <h1 className="text-2xl font-black">{texts.orderPage.received}</h1>
+        <h1 className="text-2xl font-black">{delivered ? texts.orderPage.delivered : texts.orderPage.received}</h1>
         <p className="mt-1 text-muted">
-          {texts.orderPage.orderNumber} <span className="font-black text-ink">#{order.number}</span> {texts.orderPage.willCall}
+          {texts.orderPage.orderNumber} <span className="font-black text-ink">#{order.number}</span> {!delivered && texts.orderPage.willCall}
         </p>
       </div>
+
+      {reviewable.length > 0 && <ReviewItems token={token} items={reviewable} onDone={reload} />}
 
       <div className="card divide-y divide-line">
         <div className="flex justify-between p-4 text-sm">
@@ -78,6 +96,7 @@ export function OrderView() {
           <WhatsAppIcon /> {texts.orderPage.contactWhatsapp}
         </a>
       )}
+      <Link href="/my-orders/" className="btn-ghost w-full">{texts.orderPage.allMyOrders}</Link>
     </div>
   );
 }

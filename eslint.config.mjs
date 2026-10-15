@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // سكيلز التصميم ملفات خارجية، ما نفحصوهاش
     ".claude/**",
+    // ملفات wrangler المؤقتة
+    ".wrangler/**",
   ]),
 ]);
 

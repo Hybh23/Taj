@@ -7,6 +7,7 @@ import { productHref } from "@/lib/links";
 import { formatLYD } from "@/lib/money";
 import { Crown } from "../Logo";
 import { QuickAddButton } from "./QuickAddButton";
+import { FavoriteButton } from "./FavoriteButton";
 
 export function ProductImage({ src, alt, className = "" }: { src: string | null; alt: string; className?: string }) {
   if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
@@ -21,6 +22,7 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
   const discount = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
   return (
     <div className="group relative flex flex-col">
+      <FavoriteButton productId={p.id} className="absolute top-1 left-1 z-10 bg-white/80 backdrop-blur" />
       <Link href={productHref(p.slug)} className="relative block aspect-square overflow-hidden rounded-2xl border border-line">
         <ProductImage src={p.image} alt={p.name} className="transition duration-300 group-hover:scale-[1.03]" />
         <div className="absolute top-2 right-2 flex flex-col items-start gap-1">

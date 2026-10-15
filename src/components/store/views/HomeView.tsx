@@ -1,6 +1,6 @@
 "use client";
 
-// الصفحة الرئيسية: الشرائح، البحث، الأقسام، مختارات تاج، ووصل جديد
+// الصفحة الرئيسية: الشرائح، البحث، الأقسام، العروض، مختارات تاج، ووصل جديد
 
 import { texts } from "@/texts";
 import Link from "next/link";
@@ -12,7 +12,7 @@ import { ProductGrid } from "../ProductCard";
 import { SearchIcon } from "../../Icons";
 import { ErrorBox, Loading } from "../../DataState";
 
-type Home = { banners: BannerDTO[]; categories: CategoryDTO[]; featured: ProductCardDTO[]; latest: ProductCardDTO[] };
+type Home = { banners: BannerDTO[]; categories: CategoryDTO[]; featured: ProductCardDTO[]; latest: ProductCardDTO[]; offers?: ProductCardDTO[] };
 
 export function HomeView() {
   const { data, error, reload } = useRpc<Home>("get_home");
@@ -42,6 +42,13 @@ export function HomeView() {
               ))}
             </div>
           </section>
+
+          {!!data.offers?.length && (
+            <section>
+              <SectionTitle title={texts.home.offers} href="/offers/" />
+              <ProductGrid products={data.offers} />
+            </section>
+          )}
 
           {data.featured.length > 0 && (
             <section>

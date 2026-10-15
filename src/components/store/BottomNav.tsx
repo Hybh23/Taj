@@ -4,23 +4,24 @@ import { texts } from "@/texts";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "../cart/CartProvider";
-import { BagIcon, GridIcon, HomeIcon, SearchIcon } from "../Icons";
+import { BagIcon, GridIcon, HeartIcon, HomeIcon, TagIcon } from "../Icons";
 
 const items = [
   { href: "/", label: texts.bottomNav.home, Icon: HomeIcon },
   { href: "/categories/", label: texts.bottomNav.categories, Icon: GridIcon },
-  { href: "/search/", label: texts.bottomNav.search, Icon: SearchIcon },
+  { href: "/offers/", label: texts.bottomNav.offers, Icon: TagIcon },
+  { href: "/favorites/", label: texts.bottomNav.favorites, Icon: HeartIcon },
   { href: "/cart/", label: texts.bottomNav.cart, Icon: BagIcon },
 ];
 
-/** الشريط اللي تحت في الموبايل (زي التطبيقات). في الكمبيوتر ما يظهرش */
+/** الشريط اللي تحت في الموبايل (زي التطبيقات). في الكمبيوتر ما يظهرش. البحث في الهيدر فوق */
 export function BottomNav() {
   const path = usePathname();
   const { count, ready } = useCart();
   if (path.startsWith("/checkout")) return null;
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
-      <div className="grid grid-cols-4">
+      <div className="grid grid-cols-5">
         {items.map(({ href, label, Icon }) => {
           const on = href === "/" ? path === "/" : path.startsWith(href.slice(0, -1));
           return (

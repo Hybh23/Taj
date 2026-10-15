@@ -1,6 +1,6 @@
 "use client";
 
-// صفحة الطلب (/admin/orders/view/?id=...): الأصناف، الزبون، تأكيد بواتساب، وتغيير الحالة
+// صفحة الطلب (/admin/orders/view/?id=...): الأصناف، الزبون، رسائل واتساب، الطباعة، وتغيير الحالة
 
 import { fill, texts } from "@/texts";
 import Link from "next/link";
@@ -8,7 +8,8 @@ import { useSearchParams } from "next/navigation";
 import { rpc } from "@/lib/supabase";
 import { useRpc } from "@/lib/use-rpc";
 import { formatLYD, toNumber } from "@/lib/money";
-import { adminProductHref } from "@/lib/links";
+import { adminPrintHref, adminProductHref, orderHref } from "@/lib/links";
+import { absoluteUrl } from "@/lib/site";
 import { displayPhone, waLink } from "@/lib/libyan-phone";
 import {
   ORDER_STATUS_LABEL, PAYMENT_LABEL, PAYMENT_STATUS_LABEL,
@@ -16,13 +17,14 @@ import {
 } from "@/lib/order-labels";
 import { ActionForm, Submit, attempt, str } from "../ActionForm";
 import { Badge, fmtDate, statusTone } from "../AdminUI";
-import { WhatsAppIcon } from "../../Icons";
+import { PrinterIcon, WhatsAppIcon } from "../../Icons";
 import { ErrorBox, Loading, NotFound } from "../../DataState";
 
 type Order = {
   id: string; number: number; customer_name: string; phone: string; city_name: string; address: string; notes: string;
   subtotal: number; delivery_fee: number; discount: number; total: number;
   payment_method: PaymentMethod; payment_status: PaymentStatus; status: OrderStatus; admin_note: string; created_at: string;
+  public_token: string;
   items: { id: string; productName: string; variantName: string; unitPrice: number; quantity: number; productId: string | null }[];
 } | null;
 
@@ -43,6 +45,13 @@ export function OrderDetailView() {
     fill(texts.admin.order.whatsapp.address, { city: o.city_name, address: o.address }),
     texts.admin.order.whatsapp.question,
   ].join("\n");
+  // رابط صفحة الطلب عند الزبون: يتابع منه، وبعد التسليم يقيّم منه
+  const values = { name: o.customer_name, number: o.number, city: o.city_name, total: formatLYD(o.total), link: absoluteUrl(orderHref(o.public_token)) };
+  // رسائل باقي المراحل (التأكيد عنده زره الأخضر فوق)
+  const messages = [
+    { label: texts.admin.order.msgShipped, text: fill(texts.admin.order.shippedMessage, values) },
+    { label: texts.admin.order.msgDelivered, text: fill(texts.admin.order.deliveredMessage, values) },
+  ];
 
   const save = (_: unknown, form: FormData) =>
     attempt(async () => {
@@ -62,6 +71,7 @@ export function OrderDetailView() {
         <h1 className="text-2xl font-black">{fill(texts.admin.order.title, { number: o.number })}</h1>
         <Badge tone={statusTone(o.status)}>{ORDER_STATUS_LABEL[o.status]}</Badge>
         <span className="text-sm text-muted">{fmtDate(o.created_at, true)}</span>
+        <Link href={adminPrintHref(o.id)} target="_blank" className="btn-ghost ms-auto"><PrinterIcon /> {texts.admin.order.print}</Link>
       </div>
 
       <div className="grid gap-4 md:grid-cols-[1fr_320px]">
@@ -107,6 +117,15 @@ export function OrderDetailView() {
               <a href={waLink(o.phone, confirmText)} target="_blank" rel="noreferrer" className="btn flex-1 bg-[#25D366] text-white"><WhatsAppIcon /> {texts.admin.order.confirmWhatsapp}</a>
               <a href={`tel:+${o.phone}`} className="btn-ghost">{texts.admin.order.call}</a>
             </div>
+          </section>
+
+          <section className="card space-y-2 p-4 text-sm">
+            <h2 className="font-black">{texts.admin.order.messages}</h2>
+            {messages.map((m) => (
+              <a key={m.label} href={waLink(o.phone, m.text)} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 font-bold hover:border-[#25D366] hover:bg-[#25D366]/5">
+                <WhatsAppIcon className="size-5 text-[#1DA851]" /> {m.label}
+              </a>
+            ))}
           </section>
 
           <ActionForm action={save} onSuccess={reload} className="card space-y-3 p-4">
