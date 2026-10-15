@@ -1,14 +1,24 @@
-// إعدادات Cloudflare: الموقع صفحات جاهزة في مجلد out (يطلعها npm run build)،
-// وCloudflare يعرضها كما هي. ما فيش سيرفر ولا Worker script.
+// إعدادات Cloudflare: الموقع صفحات جاهزة في مجلد out (يطلعها npm run build)، وCloudflare يعرضها كما هي.
+// قدامها Worker صغير (worker/index.js) يتدخل بس في صفحة المنتج والقسم والـ sitemap، باش واتساب وGoogle
+// يشوفوا اسم المنتج وصورته. باقي الروابط تمشي للصفحات مباشرة من غير ما تمر عليه.
 {
   "name": "taj",
+  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     // صفحة مش موجودة ← نعرض out/404.html
     "not_found_handling": "404-page",
     // /product/?slug=... يفتح out/product/index.html
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // الروابط اللي تمر على الـ Worker أول
+    "run_worker_first": ["/product/*", "/category/*", "/sitemap.xml"]
+  },
+  // نفس رابط Supabase والمفتاح العام اللي في src/lib/supabase.ts (مش سريين)
+  "vars": {
+    "SUPABASE_URL": "https://rcpghunnlugypdubmgkz.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_ByLZdv85O27GaUcDnYxivA_q3zyfoEn"
   },
   // Cloudflare يبني نسخة تجربة (Preview) لكل PR بالأمر `wrangler preview`،
   // والأمر هذا ما يشتغلش إلا لو فيه بلوك previews (حتى لو فاضي).

@@ -43,3 +43,6 @@ next-env.d.ts
 # app
 /storage/
 !.env.example
+
+# ملفات wrangler المؤقتة (wrangler dev)
+.wrangler/
