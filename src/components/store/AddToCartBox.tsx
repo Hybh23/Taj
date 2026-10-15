@@ -8,6 +8,7 @@ import { useState } from "react";
 import { formatLYD } from "@/lib/money";
 import { useCart } from "../cart/CartProvider";
 import { CheckIcon, MinusIcon, PlusIcon } from "../Icons";
+import { NotifyWhenAvailable } from "./NotifyWhenAvailable";
 
 export type VariantDTO = { id: string; name: string; price: number; compareAt: number | null; stock: number };
 
@@ -47,8 +48,8 @@ export function AddToCartBox({
                   setSelectedId(x.id);
                   setQty(1);
                 }}
-                disabled={x.stock === 0}
-                className={`rounded-xl border-2 px-4 py-2 text-sm font-bold transition disabled:border-dashed disabled:text-muted disabled:line-through ${
+                // الخيار الخالص ينضغط عادي، باش الزبون يقدر يطلب «خبروني لما يتوفر» عليه
+                className={`rounded-xl border-2 px-4 py-2 text-sm font-bold transition ${x.stock === 0 ? "border-dashed text-muted line-through" : ""} ${
                   x.id === v.id ? "border-brand bg-brand-soft text-brand-strong" : "border-line hover:border-brand"
                 }`}
               >
@@ -89,7 +90,7 @@ export function AddToCartBox({
           )}
         </>
       ) : (
-        <p className="rounded-xl bg-surface p-3 text-center font-bold text-muted">{texts.productPage.outOfStock}</p>
+        <NotifyWhenAvailable key={v.id} variantId={v.id} />
       )}
     </div>
   );

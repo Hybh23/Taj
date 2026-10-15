@@ -58,6 +58,9 @@ export const texts = {
     checkout: "إتمام الطلب",
     order: "طلبك",
     delivery: "أسعار التوصيل",
+    offers: "العروض",
+    favorites: "المفضلة",
+    myOrders: "طلباتي",
     adminDefault: "الإدارة",
     adminTemplate: "%s | إدارة تاج",
     adminLogin: "دخول الإدارة",
@@ -74,6 +77,9 @@ export const texts = {
     adminCities: "المدن والتوصيل",
     adminReports: "التقارير",
     adminSettings: "الإعدادات",
+    adminWaiting: "ينتظروا التوفر",
+    adminReviews: "التقييمات",
+    adminPrint: "طباعة الطلب",
   },
 
   // ════════════════ المتجر ════════════════
@@ -83,14 +89,24 @@ export const texts = {
     searchPlaceholder: "دوّر على عطر، ماركة، منتج…",
     search: "بحث",
     cart: "السلة",
+    favorites: "المفضلة",
   },
 
   // الشريط اللي تحت في الموبايل
   bottomNav: {
     home: "الرئيسية",
     categories: "الأقسام",
-    search: "بحث",
+    offers: "العروض",
+    favorites: "المفضلة",
     cart: "السلة",
+  },
+
+  // زر الواتساب اللي فوق الصفحة في الركن
+  whatsappButton: {
+    label: "كلمنا على واتساب",
+    message: "السلام عليكم، عندي سؤال",
+    // في صفحة المنتج الرسالة فيها اسم المنتج ورابطه
+    productMessage: "السلام عليكم، نبي نسأل على: {name}\n{link}",
   },
 
   footer: {
@@ -101,11 +117,22 @@ export const texts = {
     links: "روابط",
     allCategories: "كل الأقسام",
     deliveryPrices: "أسعار التوصيل",
+    offers: "العروض",
+    favorites: "المفضلة",
+    myOrders: "طلباتي",
     instagram: "إنستغرام",
     facebook: "فيسبوك",
     // السطر اللي في آخر كل صفحة (المتجر ولوحة التحكم). {year} يتحط مكانها السنة
     copyright: "© {year} Taj. All rights reserved.",
     madeBy: "Made by Haybara",
+    // زر يطلع في المتصفحات اللي تدعم تثبيت الموقع كتطبيق
+    installApp: "ثبّت تطبيق تاج على موبايلك",
+  },
+
+  // اللي يطلع في Google ولما حد يبعت رابط منتج أو قسم في واتساب (يحطه الـ Worker في worker/index.js)
+  seo: {
+    productDescription: "{name} بـ{price} من تاج. توصيل لكل مدن ليبيا.",
+    categoryDescription: "تسوق {name} من تاج: عطور، مكياج وعناية. توصيل لكل مدن ليبيا.",
   },
 
   carousel: {
@@ -116,6 +143,7 @@ export const texts = {
     searchPlaceholder: "بحث",
     browseCategories: "تصفح حسب القسم",
     featured: "مختارات تاج ✨",
+    offers: "عروض وتخفيضات",
     latest: "وصل جديد",
     seeAll: "عرض الكل",
     noProductsYet: "  قريباً...",
@@ -126,6 +154,29 @@ export const texts = {
     outOfStock: "نفذت الكمية",
     addToCart: "أضف للسلة",
     emptyList: "مافيش منتجات مازال",
+  },
+
+  offersPage: {
+    title: "العروض والتخفيضات",
+    empty: "مافيش عروض توا، تابعنا قريب",
+  },
+
+  favoritesPage: {
+    title: "المفضلة",
+    help: "المنتجات اللي عجبتك محفوظة في موبايلك هذا.",
+    empty: "مازال ما حطيت شي في المفضلة. اضغط ♡ على أي منتج.",
+    add: "زيد للمفضلة",
+    remove: "شيل من المفضلة",
+  },
+
+  myOrdersPage: {
+    title: "طلباتي",
+    help: "الطلبات اللي درتها من الموبايل هذا.",
+    empty: "مافيش طلبات من الموبايل هذا مازال.",
+    otherDevice: "درت الطلب من موبايل ثاني؟ رابط الطلب يوصلك في رسالة الواتساب منا، ولا كلمنا ونبعتوهولك.",
+    askWhatsapp: "اسأل على طلبك في واتساب",
+    askMessage: "السلام عليكم، نبي نعرف حالة طلبي",
+    itemCount: "{count} قطعة",
   },
 
   categoriesPage: {
@@ -151,6 +202,16 @@ export const texts = {
     outOfStock: "نفذت الكمية",
     description: "الوصف",
     related: "ممكن يعجبك!",
+    // «خبروني لما يتوفر»
+    notifyTitle: "خبرني لما يرجع",
+    notifyHelp: "حط رقمك ونكلموك على واتساب أول ما يوصل.",
+    notifyPhone: "رقم الهاتف",
+    notifyButton: "خبروني",
+    notifyDone: "تمام! بنكلموك أول ما يتوفر.",
+    // التقييمات
+    reviews: "التقييمات",
+    reviewCount: "{count} تقييم",
+    noReviews: "مازال ما فيش تقييمات",
   },
 
   searchPage: {
@@ -219,6 +280,16 @@ export const texts = {
     total: "الإجمالي",
     whatsappMessage: "السلام عليكم، بخصوص طلبي رقم #{number}",
     contactWhatsapp: "تواصل معانا على واتساب",
+    allMyOrders: "كل طلباتي",
+    delivered: "وصلك طلبك",
+    // التقييم يطلع بس لما الطلب يكون «تم التسليم»
+    reviewTitle: "شن رأيك في اللي شريته؟",
+    reviewHelp: "تقييمك يساعد غيرك يختار. يبان في المتجر بعد ما نراجعوه.",
+    reviewPlaceholder: "اكتب رأيك (اختياري)",
+    reviewSubmit: "أرسل التقييم",
+    reviewThanks: "شكراً! وصلنا تقييمك.",
+    reviewDone: "قيّمته",
+    stars: "{n} من 5",
   },
 
   deliveryPage: {
@@ -296,6 +367,9 @@ export const texts = {
     image_type: "نوع الصورة لازم يكون JPG أو PNG أو WEBP",
     image_size: "حجم الصورة أكبر من 5 ميغا",
     image_upload: "ماقدرتش نرفع الصورة: {reason}",
+    review_not_allowed: "التقييم يتفتح بعد ما يوصلك الطلب",
+    review_rating_required: "اختار عدد النجوم",
+    review_exists: "قيّمت المنتج هذا قبل",
   },
 
   // ════════════════ لوحة التحكم ════════════════
@@ -315,6 +389,8 @@ export const texts = {
       banners: "الإعلانات",
       cities: "المدن والتوصيل",
       reports: "التقارير",
+      waiting: "ينتظروا التوفر",
+      reviews: "التقييمات",
       settings: "الإعدادات",
     },
 
@@ -342,6 +418,14 @@ export const texts = {
       recentOrders: "آخر الطلبات",
       all: "الكل",
       noOrders: "ما فيش طلبات مازال",
+      alerts: "تنبيهات",
+      noAlerts: "كل شي تمام، ما فيش تنبيهات",
+      alertExpiring: "صلاحيتها تتم خلال 30 يوم — دير عليها عرض",
+      alertLow: "قرب يخلص",
+      alertWaiting: "{count} زبون يستنوا منتجات رجعت متوفرة — كلمهم",
+      alertReviews: "{count} تقييم يستنى موافقتك",
+      daysLeft: "باقي {days} يوم",
+      qtyLeft: "باقي {count}",
     },
 
     orders: {
@@ -380,6 +464,14 @@ export const texts = {
       adminNote: "ملاحظة داخلية",
       adminNotePlaceholder: "رقم الشحنة، ملاحظات المندوب…",
       updated: "تم تحديث الطلب",
+      print: "طباعة البوليصة",
+      messages: "رسائل واتساب للزبون",
+      msgShipped: "طلع مع المندوب",
+      msgDelivered: "وصل + تقييم",
+      // رسالة «طلع مع المندوب»
+      shippedMessage: "السلام عليكم {name}، طلبكم رقم #{number} طلع مع المندوب لـ{city}. جهزوا {total} للمندوب. تقدروا تتابعوه هني:\n{link}",
+      // رسالة بعد التسليم، فيها رابط التقييم
+      deliveredMessage: "السلام عليكم {name}، نتمنوا طلبكم #{number} عجبكم! يسعدنا تقييمكم للمنتجات من هني:\n{link}\nشكراً لاختياركم تاج.",
       // رسالة تأكيد الطلب اللي تتبعت للزبون على واتساب. كل سطر بروحه
       whatsapp: {
         greeting: "السلام عليكم {name}، معاكم محل تاج.",
@@ -581,6 +673,52 @@ export const texts = {
       noSales: "مافيش مبيعات",
       byCity: "الطلبات حسب المدينة",
       noOrders: "مافيش طلبات",
+    },
+
+    // ورقة الطلب اللي تتلصق على الكيس (A5)
+    print: {
+      button: "اطبع",
+      back: "رجوع",
+      order: "طلب #{number}",
+      date: "التاريخ",
+      customer: "الزبون",
+      phone: "الهاتف",
+      address: "العنوان",
+      notes: "ملاحظة",
+      item: "الصنف",
+      qty: "الكمية",
+      price: "السعر",
+      subtotal: "المجموع",
+      delivery: "التوصيل",
+      discount: "خصم",
+      total: "الإجمالي",
+      collect: "المطلوب من الزبون",
+      paid: "مدفوع",
+      thanks: "شكراً لاختياركم تاج ♡",
+    },
+
+    waiting: {
+      title: "زبائن ينتظروا التوفر",
+      help: "زبائن حطوا أرقامهم على منتجات خالصة. لما تزيد دفعة، المنتج يطلع فوق: كلمهم بواتساب واضغط «تم».",
+      empty: "ما فيش حد يستنى",
+      available: "رجع متوفر",
+      unavailable: "مازال خالص",
+      message: "السلام عليكم، {name} اللي طلبتوه رجع متوفر في تاج:\n{link}",
+      done: "تم",
+      doneAll: "تم للكل",
+      since: "من {date}",
+    },
+
+    reviews: {
+      title: "التقييمات",
+      help: "الزبون يقيّم بعد ما يوصله الطلب. التقييم ما يبانش في المتجر لين توافق عليه.",
+      pending: "تستنى الموافقة",
+      approved: "ظاهرة في المتجر",
+      empty: "ما فيش تقييمات هني",
+      approve: "وافق",
+      hide: "خفيه",
+      deleteConfirm: "حذف التقييم نهائياً؟",
+      order: "طلب #{number}",
     },
 
     settings: {

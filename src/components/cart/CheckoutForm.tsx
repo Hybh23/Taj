@@ -10,13 +10,15 @@ import { useState } from "react";
 import { rpc } from "@/lib/supabase";
 import { useRpc } from "@/lib/use-rpc";
 import { formatLYD } from "@/lib/money";
-import { normalizeLibyanPhone } from "@/lib/libyan-phone";
+import { displayPhone, normalizeLibyanPhone } from "@/lib/libyan-phone";
 import { orderHref } from "@/lib/links";
 import { PAYMENT_OPTIONS } from "@/lib/payment-methods";
+import { KEYS, rememberOrder, useStored, writeStored, type SavedCustomer } from "@/lib/device-storage";
 import { useCart } from "./CartProvider";
 import { ErrorBox, Loading } from "../DataState";
 
 type City = { id: string; name: string; fee: number; time: string };
+const NO_CUSTOMER: SavedCustomer = {};
 type Region = { name: string; cities: City[] };
 
 export function CheckoutForm() {
@@ -28,8 +30,10 @@ export function CheckoutForm() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  // الاسم والرقم من آخر طلب، باش الزبون ما يعاودش يكتبهم
+  const [saved, , savedReady] = useStored<SavedCustomer>(KEYS.customer, NO_CUSTOMER);
 
-  if (!ready || (!regions.data && !regions.error)) return <Loading />;
+  if (!ready || !savedReady || (!regions.data && !regions.error)) return <Loading />;
   if (regions.error) return <ErrorBox message={regions.error} onRetry={regions.reload} />;
   if (lines.length === 0 && !done) {
     return (
@@ -71,6 +75,8 @@ export function CheckoutForm() {
         p_items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
       });
       setDone(true);
+      rememberOrder(res.token);
+      writeStored(KEYS.customer, { name, phone });
       clear();
       router.replace(orderHref(res.token));
     } catch (e) {
@@ -89,10 +95,10 @@ export function CheckoutForm() {
         <fieldset className="card space-y-4 p-4">
           <legend className="px-1 font-black">{texts.checkout.yourInfo}</legend>
           <Field label={texts.checkout.name} error={fe.customerName}>
-            <input name="customerName" className="input" autoComplete="name" required maxLength={80} />
+            <input name="customerName" className="input" autoComplete="name" defaultValue={saved.name ?? ""} required maxLength={80} />
           </Field>
           <Field label={texts.checkout.phone} error={fe.phone}>
-            <input name="phone" className="input text-left" dir="ltr" inputMode="tel" autoComplete="tel" placeholder={texts.checkout.phonePlaceholder} required />
+            <input name="phone" className="input text-left" dir="ltr" inputMode="tel" autoComplete="tel" defaultValue={saved.phone ? displayPhone(saved.phone) : ""} placeholder={texts.checkout.phonePlaceholder} required />
           </Field>
         </fieldset>
 

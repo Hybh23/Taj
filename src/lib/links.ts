@@ -4,3 +4,4 @@ export const categoryHref = (slug: string) => `/category/?slug=${encodeURICompon
 export const orderHref = (token: string) => `/order/?token=${encodeURIComponent(token)}`;
 export const adminOrderHref = (id: string) => `/admin/orders/view/?id=${encodeURIComponent(id)}`;
 export const adminProductHref = (id: string) => `/admin/products/edit/?id=${encodeURIComponent(id)}`;
+export const adminPrintHref = (id: string) => `/admin/print/?id=${encodeURIComponent(id)}`;
