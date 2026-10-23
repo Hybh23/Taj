@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 /*
- * ألوان تاج. كل ألوان الموقع هني.
+ * ألوان تاج الذهبية (من ملف الهوية). كل ألوان الموقع هني.
  * لو بدلت الهوية، نبدل القيم هذي بس وكل الموقع يتبدل.
  */
 :root {
   --bg: #ffffff;
-  --surface: #f6f7f6;
-  --ink: #17201a;
-  --muted: #6b746e;
-  --line: #e6e9e7;
+  --surface: #f8f5f2;      /* كريمي فاتح: خلفية المربعات والفوتر */
+  --ink: #231f20;          /* نفس أسود الاسم في الشعار */
+  --muted: #736a63;
+  --line: #ece5de;
 
-  /* الأزرار والروابط. الأخضر الأول #3f9a5c تباينه مع الأبيض 3.5 بس (WCAG AA يطلب 4.5)،
-     فهذا أغمق منه بشوية ويعدّي 4.5 على الأبيض و--surface و--brand-soft */
-  --brand: #2c7d47;
+  /* الأزرار والروابط: ذهبي الشعار (#b77f4b) تباينه مع الأبيض 3.4 بس (WCAG AA يطلب 4.5)،
+     فهذا أغمق منه شوية ويعدّي 4.5 على الأبيض و--surface و--brand-soft */
+  --brand: #8f5e31;
   --brand-ink: #ffffff;
-  --brand-soft: #eaf5ed;
-  --brand-strong: #24683b;
+  --brand-soft: #f6eee6;
+  --brand-strong: #6e4523;
 
-  --logo-bg: #f6e7a6;      /* أصفر خلفية الشعار */
-  --logo-green: #5fb377;
+  /* ألوان الشعار نفسه (من ملف الهوية). ما نستعملوهمش لكلام صغير، تباينهم ضعيف */
+  --gold: #b77f4b;
+  --gold-light: #c99d78;
+  --logo-bg: #f4ece4;      /* كريمي خلفية الشريحة الأولى */
 
   --danger: #bf2b24;       /* الأخطاء والتنبيهات (أغمق شوية باش يعدّي 4.5 على --danger-soft) */
   --danger-soft: #fdecea;
@@ -37,8 +39,9 @@
   --color-brand-ink: var(--brand-ink);
   --color-brand-soft: var(--brand-soft);
   --color-brand-strong: var(--brand-strong);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --color-logo-bg: var(--logo-bg);
-  --color-logo-green: var(--logo-green);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);

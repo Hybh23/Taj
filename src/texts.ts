@@ -18,11 +18,11 @@
 export const texts = {
   // ─── عام: اسم المحل وأشياء تتكرر في كل مكان ─────────────────
   site: {
-    name: "تاج",
-    tagline: "للعطور ومستحضرات التجميل والاكسسوارات",
-    titleDefault:  "تاج للعطور ومستحضرات التجميل والاكسسوارات",
-    titleTemplate: "%s | تاج", // %s يتحط مكانها اسم الصفحة
-    description: "عطور، مكياج، عناية بالبشرة والشعر وإكسسوارات — توصيل لكل مدن ليبيا.",
+    name: "تاج الذهبية",
+    tagline: "لتسويق الاكسسوارات ومواد الزينة",
+    titleDefault:  "تاج الذهبية لتسويق الاكسسوارات ومواد الزينة",
+    titleTemplate: "%s | تاج الذهبية", // %s يتحط مكانها اسم الصفحة
+    description: "إكسسوارات، عطور، مكياج ومواد الزينة — توصيل لكل مدن ليبيا.",
     currency: "د.ل",
   },
 
@@ -63,7 +63,7 @@ export const texts = {
     favorites: "المفضلة",
     myOrders: "طلباتي",
     adminDefault: "الإدارة",
-    adminTemplate: "%s | إدارة تاج",
+    adminTemplate: "%s | إدارة تاج الذهبية",
     adminLogin: "دخول الإدارة",
     adminDashboard: "الرئيسية",
     adminOrders: "الطلبات",
@@ -111,7 +111,7 @@ export const texts = {
   },
 
   footer: {
-    about: "عطور، مكياج، عناية وإكسسوارات. توصيل لكل مدن ليبيا.",
+    about: "إكسسوارات، عطور، مكياج ومواد الزينة. توصيل لكل مدن ليبيا.",
     contact: "تواصل معانا",
     whatsapp: "واتساب:",
     phone: "هاتف:",
@@ -124,16 +124,16 @@ export const texts = {
     instagram: "إنستغرام",
     facebook: "فيسبوك",
     // السطر اللي في آخر كل صفحة (المتجر ولوحة التحكم). {year} يتحط مكانها السنة
-    copyright: "© {year} Taj. All rights reserved.",
+    copyright: "© {year} Taj Al-Dhahabiya. All rights reserved.",
     madeBy: "Made by Haybara",
     // زر يطلع في المتصفحات اللي تدعم تثبيت الموقع كتطبيق
-    installApp: "ثبّت تطبيق تاج على موبايلك",
+    installApp: "ثبّت تطبيق تاج الذهبية على موبايلك",
   },
 
   // اللي يطلع في Google ولما حد يبعت رابط منتج أو قسم في واتساب (يحطه الـ Worker في worker/index.js)
   seo: {
-    productDescription: "{name} بـ{price} من تاج. توصيل لكل مدن ليبيا.",
-    categoryDescription: "تسوق {name} من تاج: عطور، مكياج وعناية. توصيل لكل مدن ليبيا.",
+    productDescription: "{name} بـ{price} من تاج الذهبية. توصيل لكل مدن ليبيا.",
+    categoryDescription: "تسوق {name} من تاج الذهبية: عطور، مكياج وعناية. توصيل لكل مدن ليبيا.",
   },
 
   carousel: {
@@ -143,7 +143,7 @@ export const texts = {
   home: {
     searchPlaceholder: "بحث",
     browseCategories: "تصفح حسب القسم",
-    featured: "مختارات تاج ✨",
+    featured: "مختارات تاج الذهبية ✨",
     offers: "عروض وتخفيضات",
     latest: "وصل جديد",
     seeAll: "عرض الكل",
@@ -472,10 +472,10 @@ export const texts = {
       // رسالة «طلع مع المندوب»
       shippedMessage: "السلام عليكم {name}، طلبكم رقم #{number} طلع مع المندوب لـ{city}. جهزوا {total} للمندوب. تقدروا تتابعوه هني:\n{link}",
       // رسالة بعد التسليم، فيها رابط التقييم
-      deliveredMessage: "السلام عليكم {name}، نتمنوا طلبكم #{number} عجبكم! يسعدنا تقييمكم للمنتجات من هني:\n{link}\nشكراً لاختياركم تاج.",
+      deliveredMessage: "السلام عليكم {name}، نتمنوا طلبكم #{number} عجبكم! يسعدنا تقييمكم للمنتجات من هني:\n{link}\nشكراً لاختياركم تاج الذهبية.",
       // رسالة تأكيد الطلب اللي تتبعت للزبون على واتساب. كل سطر بروحه
       whatsapp: {
-        greeting: "السلام عليكم {name}، معاكم محل تاج.",
+        greeting: "السلام عليكم {name}، معاكم محل تاج الذهبية.",
         about: "بخصوص طلبكم رقم #{number}:",
         total: "الإجمالي مع التوصيل: {total}",
         address: "العنوان: {city} — {address}",
@@ -540,7 +540,7 @@ export const texts = {
       status: "الحالة",
       statusActive: "ظاهر في المتجر",
       statusHidden: "مخفي",
-      featured: "يظهر في «مختارات تاج»",
+      featured: "يظهر في «مختارات تاج الذهبية»",
       submitNew: "إضافة المنتج",
       submitEdit: "حفظ التعديلات",
     },
@@ -625,7 +625,7 @@ export const texts = {
 
     banners: {
       title: "الإعلانات (شرائح الصفحة الرئيسية)",
-      help: "الشريحة الأولى ديما شعار تاج. الإعلانات تظهر بعدها بالترتيب وتتحرك يمين ويسار. المقاس المناسب للصورة 1600×600.",
+      help: "الشريحة الأولى ديما شعار تاج الذهبية. الإعلانات تظهر بعدها بالترتيب وتتحرك يمين ويسار. المقاس المناسب للصورة 1600×600.",
       fixedSlide: "الشريحة الثابتة: الشعار",
       new: "+ إعلان جديد",
       deleteConfirm: "حذف الإعلان؟",
@@ -695,7 +695,7 @@ export const texts = {
       total: "الإجمالي",
       collect: "المطلوب من الزبون",
       paid: "مدفوع",
-      thanks: "شكراً لاختياركم تاج ♡",
+      thanks: "شكراً لاختياركم تاج الذهبية ♡",
     },
 
     waiting: {
@@ -704,7 +704,7 @@ export const texts = {
       empty: "ما فيش حد يستنى",
       available: "رجع متوفر",
       unavailable: "مازال خالص",
-      message: "السلام عليكم، {name} اللي طلبتوه رجع متوفر في تاج:\n{link}",
+      message: "السلام عليكم، {name} اللي طلبتوه رجع متوفر في تاج الذهبية:\n{link}",
       done: "تم",
       doneAll: "تم للكل",
       since: "من {date}",
