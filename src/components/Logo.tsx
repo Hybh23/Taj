@@ -1,5 +1,4 @@
-// شعار تاج الذهبية: الرسمة الذهبية والاسم، من ملف الهوية.
-// الملفات الأصلية في public/brand/ (taj-logo.svg كامل، taj-name.svg الاسم بالخط متاع الشعار).
+// شعار تاج الذهبية: الرسمة الذهبية من ملف الهوية، والاسم مكتوب بخط الموقع (Tajawal) باش يمشي مع باقي الصفحات.
 // الألوان في globals.css (--gold و --gold-light و --logo-bg).
 
 import { texts } from "@/texts";
@@ -10,16 +9,17 @@ export function Logo({ className = "", compact = false }: { className?: string; 
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <BrandMark className={compact ? "size-8" : "size-10"} />
-      <img src="/brand/taj-name.svg" alt={texts.site.name} className={compact ? "h-6 w-auto" : "h-8 w-auto"} />
+      <span className={`font-black leading-none text-ink ${compact ? "text-xl" : "text-2xl"}`}>{texts.site.name}</span>
     </span>
   );
 }
 
-/** أول شريحة في الصفحة الرئيسية: الشعار كامل على الكريمي، من غير منتجات */
+/** أول شريحة في الصفحة الرئيسية: الرسمة بالنجمتين وتحتها الاسم، على الكريمي ومن غير منتجات */
 export function LogoHero() {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-logo-bg p-6">
-      <img src="/brand/taj-logo.svg" alt={`${texts.site.name} — ${texts.site.tagline}`} className="h-full max-h-56 w-auto max-w-full" />
+    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-logo-bg p-6">
+      <BrandMark stars className="h-24 w-auto sm:h-32" />
+      <span className="text-5xl font-black leading-tight text-ink sm:text-6xl">{texts.site.name}</span>
     </div>
   );
 }
