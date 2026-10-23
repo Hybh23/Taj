@@ -3,17 +3,10 @@
 // السلة: محفوظة في متصفح الزبون (localStorage)، وأي صفحة تقدر توصلها بـ useCart().
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { addLine, cartTotals, parseCart, setLineQty, type CartLine } from "@/lib/cart-lines";
 
-export type CartLine = {
-  variantId: string;
-  quantity: number;
-  // هذي نسخة للعرض بس. السعر اللي ينحسب فعلاً ناخذه من قاعدة البيانات وقت الطلب.
-  productName: string;
-  variantName: string;
-  slug: string;
-  image: string | null;
-  price: number;
-};
+// QuickAddButton ياخذ النوع من هني
+export type { CartLine };
 
 type CartCtx = {
   lines: CartLine[];
@@ -29,14 +22,11 @@ type CartCtx = {
 };
 
 const KEY = "taj.cart.v1";
-export const MAX_QTY = 20;
 const Ctx = createContext<CartCtx | null>(null);
 
 function read(): CartLine[] {
   try {
-    const raw = localStorage.getItem(KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((l) => l && typeof l.variantId === "string") : [];
+    return parseCart(localStorage.getItem(KEY));
   } catch {
     return [];
   }
@@ -70,27 +60,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => ({
       lines: current,
       ready: hydrated,
-      count: current.reduce((n, l) => n + l.quantity, 0),
-      subtotal: current.reduce((n, l) => n + l.quantity * l.price, 0),
+      ...cartTotals(current),
       lastAdded,
       add: (line, qty = 1) => {
-        update((prev) => {
-          const found = prev.find((l) => l.variantId === line.variantId);
-          if (found) {
-            return prev.map((l) =>
-              l.variantId === line.variantId ? { ...l, ...line, quantity: Math.min(MAX_QTY, l.quantity + qty) } : l,
-            );
-          }
-          return [...prev, { ...line, quantity: Math.min(MAX_QTY, qty) }];
-        });
+        update((prev) => addLine(prev, line, qty));
         setLastAdded(Date.now());
       },
-      setQty: (variantId, qty) =>
-        update((prev) =>
-          qty <= 0
-            ? prev.filter((l) => l.variantId !== variantId)
-            : prev.map((l) => (l.variantId === variantId ? { ...l, quantity: Math.min(MAX_QTY, qty) } : l)),
-        ),
+      setQty: (variantId, qty) => update((prev) => setLineQty(prev, variantId, qty)),
       remove: (variantId) => update((prev) => prev.filter((l) => l.variantId !== variantId)),
       replace: (next) => update(() => next),
       clear: () => update(() => []),
