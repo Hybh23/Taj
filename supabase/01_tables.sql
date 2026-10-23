@@ -206,6 +206,11 @@ create table if not exists stock_requests (
 -- نفس الرقم على نفس الخيار مرة وحدة بس (لين نبلغوه)
 create unique index if not exists stock_requests_waiting_idx on stock_requests (variant_id, phone) where notified_at is null;
 
+-- ─── المخزون: «متوفر» ولا «خالص» ────────────────
+-- خالي ما يحسبش الكميات ولا الصلاحية. كل خيار يحدده من فورم المنتج: متوفر ولا خالص.
+-- جداول الدفعات (stock_batches) والماركات والتقييمات و«خبروني» تقعد ببياناتها، بس الموقع ما عادش يستعملها.
+alter table product_variants add column if not exists is_available boolean not null default true;
+
 -- ─── تبديل الهوية (تاج الذهبية) ────────────────
 -- لون خلفية الإعلان الجديد ولّا كريمي بدل الأصفر. الإعلانات القديمة تقعد بلونها، نبدلوه من لوحة التحكم
 alter table banners alter column bg_color set default '#F4ECE4';

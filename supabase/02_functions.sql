@@ -42,13 +42,11 @@ create or replace function ly_today() returns timestamptz language sql stable as
   select date_trunc('day', now() at time zone 'Africa/Tripoli') at time zone 'Africa/Tripoli';
 $$;
 
--- الكمية اللي ينفع نبيعوها من كل خيار: الدفعات اللي فيها بضاعة وصلاحيتها ما خلصتش
+-- خالي ما يحسبش المخزون: كل خيار يا «متوفر» يا «خالص»، يحدده من فورم المنتج.
+-- خليت الاسم والشكل زي ما كانوا (qty) باش باقي الدوال ما تتبدلش: المتوفر = 20 (أكثر كمية في الطلب)، الخالص = 0
 create or replace view v_variant_stock as
-select v.id as variant_id,
-       coalesce(sum(b.quantity) filter (where b.quantity > 0 and (b.expires_at is null or b.expires_at > current_date)), 0)::int as qty
-from product_variants v
-left join stock_batches b on b.variant_id = v.id
-group by v.id;
+select v.id as variant_id, case when v.is_available then 20 else 0 end as qty
+from product_variants v;
 
 -- بطاقة المنتج في القوائم: أرخص خيار متوفر، الصورة الأولى، متوفر ولا لا
 create or replace view v_cards as
@@ -76,7 +74,7 @@ left join lateral (
 
 create or replace function card_json(c v_cards) returns jsonb language sql stable as $$
   select jsonb_build_object(
-    'id', c.id, 'slug', c.slug, 'name', c.name, 'brand', c.brand, 'image', c.image,
+    'id', c.id, 'slug', c.slug, 'name', c.name, 'image', c.image,
     'price', c.price, 'compareAt', c.compare_at, 'inStock', c.in_stock,
     'singleVariantId', c.single_variant_id, 'isNew', c.is_new);
 $$;
@@ -155,15 +153,14 @@ end $$;
 
 create or replace function get_product(p_slug text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
-declare p products; cat categories; par categories; br brands;
+declare p products; cat categories; par categories;
 begin
   select * into p from products where slug = p_slug and status = 'active';
   if not found then return null; end if;
   select * into cat from categories where id = p.category_id;
   if cat.parent_id is not null then select * into par from categories where id = cat.parent_id; end if;
-  if p.brand_id is not null then select * into br from brands where id = p.brand_id; end if;
   return jsonb_build_object(
-    'id', p.id, 'name', p.name, 'slug', p.slug, 'description', p.description, 'brand', br.name,
+    'id', p.id, 'name', p.name, 'slug', p.slug, 'description', p.description,
     'category', jsonb_build_object('name', cat.name, 'slug', cat.slug),
     'parent', case when par.id is null then null else jsonb_build_object('name', par.name, 'slug', par.slug) end,
     'images', (select coalesce(jsonb_agg(url order by sort_order), '[]') from product_images where product_id = p.id),
@@ -173,20 +170,14 @@ begin
                     'compareAt', case when effective_price(v.price, v.sale_price, v.sale_ends_at) < v.price then v.price end,
                     'stock', least(s.qty, 20)) order by v.sort_order), '[]')
                  from product_variants v join v_variant_stock s on s.variant_id = v.id where v.product_id = p.id),
-    -- «ممكن يعجبك»: نفس القسم أول، بعدها نفس الماركة، بعدها نفس القسم الرئيسي. المتوفر قبل الخالص
+    -- «ممكن يعجبك»: نفس القسم أول، بعدها نفس القسم الرئيسي. المتوفر قبل الخالص
     'related', (select coalesce(jsonb_agg(card_json(r.c) order by (r.c).in_stock desc, r.rk, (r.c).created_at desc), '[]') from (
-                  select c, case when c.category_id = p.category_id then 1
-                                 when c.brand_id = p.brand_id then 2 else 3 end as rk
+                  select c, case when c.category_id = p.category_id then 1 else 2 end as rk
                   from v_cards c
                   where c.status = 'active' and c.id <> p.id
-                    and (c.category_id = p.category_id or c.brand_id = p.brand_id
+                    and (c.category_id = p.category_id
                          or coalesce(c.parent_category_id, c.category_id) = coalesce(cat.parent_id, cat.id))
-                  order by c.in_stock desc, rk, c.created_at desc limit 8) r),
-    'rating', (select jsonb_build_object('avg', round(avg(rating), 1), 'count', count(*))
-               from reviews where product_id = p.id and is_approved),
-    'reviews', (select coalesce(jsonb_agg(jsonb_build_object('name', name, 'rating', rating, 'body', body,
-                  'createdAt', created_at) order by created_at desc), '[]')
-                from (select * from reviews where product_id = p.id and is_approved order by created_at desc limit 30) r)
+                  order by c.in_stock desc, rk, c.created_at desc limit 8) r)
   );
 end $$;
 
@@ -221,7 +212,6 @@ language sql stable security definer set search_path = public as $$
       coalesce(trim(p_q), '') = ''
       or c.name ilike '%' || trim(p_q) || '%'
       or c.description ilike '%' || trim(p_q) || '%'
-      or c.brand ilike '%' || trim(p_q) || '%'
       or trim(p_q) = any (c.tags)
       or exists (select 1 from product_variants v where v.product_id = c.id and (v.sku = trim(p_q) or v.barcode = trim(p_q))))
     order by c.in_stock desc, c.created_at desc limit 120
@@ -249,7 +239,7 @@ language sql stable security definer set search_path = public as $$
   from regions r where exists (select 1 from cities c where c.region_id = r.id and c.is_active);
 $$;
 
--- قلب المتجر: يسجل الطلب ويخصم من المخزون في نفس اللحظة. لو أي حاجة فشلت، ولا شي يتسجل.
+-- قلب المتجر: يسجل الطلب. لو فيه خيار خالص ولا أي حاجة فشلت، ولا شي يتسجل.
 -- الأسعار ناخذها من قاعدة البيانات، مش من المتصفح (المتصفح ممكن يتلاعب بيها).
 create or replace function place_order(
   p_customer_name text, p_phone text, p_city_id uuid, p_address text,
@@ -260,8 +250,7 @@ declare
   v_city cities;
   v_phone text := normalize_ly_phone(p_phone);
   v_order_id uuid; v_number int; v_token uuid;
-  v_line record; v_var record; v_batch record; v_item_id uuid;
-  v_remaining int; v_take int; v_cost numeric; v_cost_known boolean;
+  v_line record; v_var record;
   v_subtotal numeric := 0;
 begin
   if length(trim(coalesce(p_customer_name, ''))) < 2 then raise exception 'name_required'; end if;
@@ -284,41 +273,18 @@ begin
   loop
     if v_line.qty is null or v_line.qty < 1 or v_line.qty > 20 then raise exception 'quantity_invalid'; end if;
 
-    select v.id, v.name, p.name as product_name, effective_price(v.price, v.sale_price, v.sale_ends_at) as price
+    select v.id, v.name, v.is_available, p.name as product_name, effective_price(v.price, v.sale_price, v.sale_ends_at) as price
       into v_var
     from product_variants v join products p on p.id = v.product_id
     where v.id = v_line.variant_id and p.status = 'active';
     if not found then raise exception 'product_unavailable'; end if;
-
-    insert into order_items (order_id, variant_id, product_name, variant_name, unit_price, quantity)
-    values (v_order_id, v_var.id, v_var.product_name, v_var.name, v_var.price, v_line.qty)
-    returning id into v_item_id;
-
-    v_remaining := v_line.qty; v_cost := 0; v_cost_known := true;
-    -- نخصم من الأقرب صلاحية. "for update" تقفل الدفعات لين الطلب يكمل،
-    -- فلو زبونين اشتروا آخر حبة في نفس اللحظة، واحد بس يكمل
-    for v_batch in
-      select id, quantity, cost_price from stock_batches
-      where variant_id = v_var.id and quantity > 0 and (expires_at is null or expires_at > current_date)
-      order by expires_at asc nulls last, received_at asc
-      for update
-    loop
-      exit when v_remaining = 0;
-      v_take := least(v_batch.quantity, v_remaining);
-      update stock_batches set quantity = quantity - v_take where id = v_batch.id;
-      insert into order_allocations (order_item_id, batch_id, quantity) values (v_item_id, v_batch.id, v_take);
-      if v_batch.cost_price is null then v_cost_known := false;
-      else v_cost := v_cost + v_batch.cost_price * v_take; end if;
-      v_remaining := v_remaining - v_take;
-    end loop;
-
-    if v_remaining > 0 then
+    if not v_var.is_available then
       raise exception 'not_enough_stock:%',
         v_var.product_name || case when v_var.name <> '' then ' (' || v_var.name || ')' else '' end;
     end if;
 
-    update order_items set unit_cost = case when v_cost_known then round(v_cost / v_line.qty, 2) end
-    where id = v_item_id;
+    insert into order_items (order_id, variant_id, product_name, variant_name, unit_price, quantity)
+    values (v_order_id, v_var.id, v_var.product_name, v_var.name, v_var.price, v_line.qty);
     v_subtotal := v_subtotal + v_var.price * v_line.qty;
   end loop;
 
@@ -334,8 +300,7 @@ language sql stable security definer set search_path = public as $$
     'items', (select jsonb_agg(jsonb_build_object('productName', i.product_name, 'variantName', i.variant_name,
                 'unitPrice', i.unit_price, 'quantity', i.quantity,
                 'productId', p.id, 'slug', p.slug, 'image',
-                (select url from product_images m where m.product_id = p.id order by sort_order limit 1),
-                'reviewed', exists (select 1 from reviews r where r.order_id = o.id and r.product_id = p.id)))
+                (select url from product_images m where m.product_id = p.id order by sort_order limit 1)))
               from order_items i
               left join product_variants v on v.id = i.variant_id
               left join products p on p.id = v.product_id
@@ -352,37 +317,6 @@ language sql stable security definer set search_path = public as $$
            'itemCount', (select sum(quantity) from order_items i where i.order_id = o.id)) order by o.created_at desc), '[]')
   from orders o where o.public_token = any (p_tokens[1:50]);
 $$;
-
--- تقييم من صفحة الطلب: الطلب لازم يكون تسلّم وفيه المنتج هذا
-create or replace function submit_review(p_token uuid, p_product_id uuid, p_rating int, p_body text) returns void
-language plpgsql volatile security definer set search_path = public as $$
-declare o orders;
-begin
-  select * into o from orders where public_token = p_token;
-  if not found or o.status <> 'delivered' then raise exception 'review_not_allowed'; end if;
-  if not exists (select 1 from order_items i join product_variants v on v.id = i.variant_id
-                 where i.order_id = o.id and v.product_id = p_product_id) then
-    raise exception 'review_not_allowed';
-  end if;
-  if p_rating is null or p_rating not between 1 and 5 then raise exception 'review_rating_required'; end if;
-  insert into reviews (product_id, order_id, name, rating, body)
-  values (p_product_id, o.id, split_part(trim(o.customer_name), ' ', 1), p_rating, left(trim(coalesce(p_body, '')), 1000));
-exception when unique_violation then raise exception 'review_exists';
-end $$;
-
--- «خبروني لما يتوفر» على منتج خالص
-create or replace function request_stock(p_variant_id uuid, p_phone text) returns void
-language plpgsql volatile security definer set search_path = public as $$
-declare v_phone text := normalize_ly_phone(p_phone);
-begin
-  if v_phone is null then raise exception 'phone_invalid'; end if;
-  if not exists (select 1 from product_variants v join products p on p.id = v.product_id
-                 where v.id = p_variant_id and p.status = 'active') then
-    raise exception 'product_unavailable';
-  end if;
-  insert into stock_requests (variant_id, phone) values (p_variant_id, v_phone)
-  on conflict (variant_id, phone) where notified_at is null do nothing;
-end $$;
 
 -- ════════════════ لوحة التحكم ════════════════
 
@@ -403,33 +337,9 @@ begin
               and status not in ('cancelled', 'returned')),
     'month', (select coalesce(sum(subtotal), 0) from orders where created_at >= d30 and status not in ('cancelled', 'returned')),
     'monthOrders', (select count(*) from orders where created_at >= d30 and status not in ('cancelled', 'returned')),
-    'monthProfit', (select coalesce(sum((i.unit_price - i.unit_cost) * i.quantity), 0) from order_items i
-                    join orders o on o.id = i.order_id
-                    where o.created_at >= d30 and o.status not in ('cancelled', 'returned') and i.unit_cost is not null),
-    'expiringSoon', (select count(*) from stock_batches where quantity > 0 and expires_at > current_date
-                     and expires_at <= current_date + 60),
-    'expired', (select count(*) from stock_batches where quantity > 0 and expires_at <= current_date),
-    'lowStock', (select count(*) from product_variants v join products p on p.id = v.product_id
-                 join v_variant_stock s on s.variant_id = v.id where p.status = 'active' and s.qty <= p.low_stock_threshold),
     'recent', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'number', number, 'customerName', customer_name,
                  'cityName', city_name, 'total', total, 'status', status, 'createdAt', created_at) order by created_at desc), '[]')
-               from (select * from orders order by created_at desc limit 8) o),
-    -- التنبيهات: الحاجات اللي تحتاج نتصرفوا فيها توا
-    'alerts', jsonb_build_object(
-      'expiring', (select coalesce(jsonb_agg(jsonb_build_object('productId', p.id, 'name', p.name, 'variantName', v.name,
-                     'quantity', b.quantity, 'daysLeft', b.expires_at - current_date) order by b.expires_at), '[]')
-                   from (select * from stock_batches where quantity > 0 and expires_at > current_date
-                         and expires_at <= current_date + 30 order by expires_at limit 6) b
-                   join product_variants v on v.id = b.variant_id join products p on p.id = v.product_id),
-      'low', (select coalesce(jsonb_agg(jsonb_build_object('productId', x.product_id, 'name', x.name,
-                'variantName', x.variant_name, 'qty', x.qty) order by x.qty), '[]')
-              from (select p.id as product_id, p.name, v.name as variant_name, s.qty
-                    from product_variants v join products p on p.id = v.product_id join v_variant_stock s on s.variant_id = v.id
-                    where p.status = 'active' and s.qty <= p.low_stock_threshold order by s.qty limit 6) x),
-      -- زبائن يستنوا منتج رجع توا متوفر = لازم نكلموهم
-      'waitingReady', (select count(*) from stock_requests r join v_variant_stock s on s.variant_id = r.variant_id
-                       where r.notified_at is null and s.qty > 0),
-      'pendingReviews', (select count(*) from reviews where not is_approved))
+               from (select * from orders order by created_at desc limit 8) o)
   );
 end $$;
 
@@ -466,22 +376,16 @@ begin
     from orders o where o.id = p_id);
 end $$;
 
--- لو الطلب تلغى أو ترجّع، الكميات ترجع لنفس الدفعات اللي انخصمت منها
+-- الطلب الملغي أو المرجّع ما يرجعش نشط (الأرقام في التقارير تتلخبط)
 create or replace function admin_update_order(p_id uuid, p_status text, p_payment_status text, p_admin_note text)
 returns void language plpgsql volatile security definer set search_path = public as $$
-declare cur text; releasing text[] := array['cancelled', 'returned'];
+declare cur text; closed text[] := array['cancelled', 'returned'];
 begin
   perform require_admin();
   select status into cur from orders where id = p_id for update;
   if not found then raise exception 'order_not_found'; end if;
-  if cur = any (releasing) and not (p_status = any (releasing)) then
+  if cur = any (closed) and not (p_status = any (closed)) then
     raise exception 'order_cannot_reactivate';
-  end if;
-  if not (cur = any (releasing)) and p_status = any (releasing) then
-    update stock_batches b set quantity = b.quantity + a.quantity
-    from order_allocations a join order_items i on i.id = a.order_item_id
-    where i.order_id = p_id and a.batch_id = b.id;
-    delete from order_allocations a using order_items i where i.id = a.order_item_id and i.order_id = p_id;
   end if;
   update orders set status = p_status, payment_status = p_payment_status,
          admin_note = left(coalesce(p_admin_note, ''), 2000), updated_at = now()
@@ -497,8 +401,7 @@ begin
     'categories', (select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name,
                      'children', (select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name) order by s.sort_order), '[]')
                                   from categories s where s.parent_id = c.id)) order by c.sort_order), '[]')
-                   from categories c where c.parent_id is null),
-    'brands', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'name', name) order by name), '[]') from brands)
+                   from categories c where c.parent_id is null)
   );
 end $$;
 
@@ -508,18 +411,18 @@ declare q text := nullif(trim(coalesce(p_q, '')), '');
 begin
   perform require_admin();
   return (select coalesce(jsonb_agg(jsonb_build_object(
-      'id', p.id, 'name', p.name, 'brand', b.name, 'category', c.name, 'status', p.status,
+      'id', p.id, 'name', p.name, 'category', c.name, 'status', p.status,
       'image', (select url from product_images i where i.product_id = p.id order by sort_order limit 1),
       'variantCount', (select count(*) from product_variants v where v.product_id = p.id),
       'minPrice', (select min(price) from product_variants v where v.product_id = p.id),
       'maxPrice', (select max(price) from product_variants v where v.product_id = p.id),
-      'stock', (select coalesce(sum(s.qty), 0) from product_variants v join v_variant_stock s on s.variant_id = v.id where v.product_id = p.id),
-      'lowStockThreshold', p.low_stock_threshold) order by p.created_at desc), '[]')
+      -- كم خيار متوفر من كم
+      'availableCount', (select count(*) from product_variants v where v.product_id = p.id and v.is_available)) order by p.created_at desc), '[]')
     from (select * from products order by created_at desc limit 300) p
-    join categories c on c.id = p.category_id left join brands b on b.id = p.brand_id
+    join categories c on c.id = p.category_id
     where (p_status is null or p.status = p_status)
       and (p_category is null or c.id = p_category or c.parent_id = p_category)
-      and (q is null or p.name ilike '%' || q || '%' or b.name ilike '%' || q || '%'
+      and (q is null or p.name ilike '%' || q || '%'
            or exists (select 1 from product_variants v where v.product_id = p.id and (v.sku = q or v.barcode = q))));
 end $$;
 
@@ -530,23 +433,20 @@ begin
   return (select to_jsonb(p) || jsonb_build_object(
       'images', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'url', url) order by sort_order), '[]')
                  from product_images where product_id = p.id),
-      'variants', (select coalesce(jsonb_agg(to_jsonb(v) || jsonb_build_object(
-                     'batches', (select coalesce(jsonb_agg(to_jsonb(b) order by b.expires_at asc nulls last, b.received_at), '[]')
-                                 from stock_batches b where b.variant_id = v.id)) order by v.sort_order), '[]')
+      'variants', (select coalesce(jsonb_agg(to_jsonb(v) order by v.sort_order), '[]')
                    from product_variants v where v.product_id = p.id))
     from products p where p.id = p_id);
 end $$;
 
 -- يحفظ المنتج كامل (جديد أو تعديل) مع خياراته. يرجع رقم المنتج.
--- p: {id?, name, slug?, description, categoryId, brandId?, newBrand?, status, isFeatured, tags[], lowStockThreshold,
---     variants: [{id?, name, price, salePrice?, saleEndsAt?, sku?, barcode?, stock?, expiresAt?, cost?}]}
+-- p: {id?, name, slug?, description, categoryId, status, isFeatured, tags[],
+--     variants: [{id?, name, price, salePrice?, saleEndsAt?, sku?, barcode?, isAvailable}]}
 create or replace function admin_save_product(p jsonb) returns uuid
 language plpgsql volatile security definer set search_path = public as $$
 declare
   v_id uuid := nullif(p ->> 'id', '')::uuid;
-  v_brand uuid := nullif(p ->> 'brandId', '')::uuid;
   v_base text; v_slug text; i int := 1;
-  v jsonb; v_keep uuid[] := '{}'; v_var_id uuid; v_order int := 0; v_stock int;
+  v jsonb; v_keep uuid[] := '{}'; v_var_id uuid; v_order int := 0;
 begin
   perform require_admin();
   if length(trim(coalesce(p ->> 'name', ''))) < 2 then raise exception 'product_name_required'; end if;
@@ -556,11 +456,6 @@ begin
     raise exception 'variant_duplicate';
   end if;
 
-  if length(trim(coalesce(p ->> 'newBrand', ''))) > 0 then
-    insert into brands (name) values (trim(p ->> 'newBrand')) on conflict (name) do update set name = excluded.name
-    returning id into v_brand;
-  end if;
-
   v_base := slugify(coalesce(nullif(trim(p ->> 'slug'), ''), p ->> 'name'));
   v_slug := v_base;
   while exists (select 1 from products where slug = v_slug and id is distinct from v_id) loop
@@ -568,18 +463,16 @@ begin
   end loop;
 
   if v_id is null then
-    insert into products (name, slug, description, category_id, brand_id, status, is_featured, tags, low_stock_threshold)
-    values (trim(p ->> 'name'), v_slug, coalesce(p ->> 'description', ''), (p ->> 'categoryId')::uuid, v_brand,
+    insert into products (name, slug, description, category_id, status, is_featured, tags)
+    values (trim(p ->> 'name'), v_slug, coalesce(p ->> 'description', ''), (p ->> 'categoryId')::uuid,
             coalesce(p ->> 'status', 'active'), coalesce((p ->> 'isFeatured')::boolean, false),
-            coalesce(array(select jsonb_array_elements_text(p -> 'tags')), '{}'),
-            coalesce((p ->> 'lowStockThreshold')::int, 3))
+            coalesce(array(select jsonb_array_elements_text(p -> 'tags')), '{}'))
     returning id into v_id;
   else
     update products set name = trim(p ->> 'name'), slug = v_slug, description = coalesce(p ->> 'description', ''),
-      category_id = (p ->> 'categoryId')::uuid, brand_id = v_brand, status = coalesce(p ->> 'status', 'active'),
+      category_id = (p ->> 'categoryId')::uuid, status = coalesce(p ->> 'status', 'active'),
       is_featured = coalesce((p ->> 'isFeatured')::boolean, false),
-      tags = coalesce(array(select jsonb_array_elements_text(p -> 'tags')), '{}'),
-      low_stock_threshold = coalesce((p ->> 'lowStockThreshold')::int, 3), updated_at = now()
+      tags = coalesce(array(select jsonb_array_elements_text(p -> 'tags')), '{}'), updated_at = now()
     where id = v_id;
     if not found then raise exception 'product_not_found'; end if;
   end if;
@@ -591,26 +484,22 @@ begin
     end if;
     v_var_id := nullif(v ->> 'id', '')::uuid;
     if v_var_id is null then
-      insert into product_variants (product_id, name, price, sale_price, sale_ends_at, sku, barcode, sort_order)
+      insert into product_variants (product_id, name, price, sale_price, sale_ends_at, sku, barcode, sort_order, is_available)
       values (v_id, trim(coalesce(v ->> 'name', '')), (v ->> 'price')::numeric, nullif(v ->> 'salePrice', '')::numeric,
-              nullif(v ->> 'saleEndsAt', '')::timestamptz, nullif(trim(v ->> 'sku'), ''), nullif(trim(v ->> 'barcode'), ''), v_order)
+              nullif(v ->> 'saleEndsAt', '')::timestamptz, nullif(trim(v ->> 'sku'), ''), nullif(trim(v ->> 'barcode'), ''), v_order,
+              coalesce((v ->> 'isAvailable')::boolean, true))
       returning id into v_var_id;
-      -- الخيار الجديد ممكن يجي معاه أول دفعة مخزون
-      v_stock := coalesce(nullif(v ->> 'stock', '')::int, 0);
-      if v_stock > 0 then
-        insert into stock_batches (variant_id, quantity, initial_qty, expires_at, cost_price)
-        values (v_var_id, v_stock, v_stock, nullif(v ->> 'expiresAt', '')::date, nullif(v ->> 'cost', '')::numeric);
-      end if;
     else
       update product_variants set name = trim(coalesce(v ->> 'name', '')), price = (v ->> 'price')::numeric,
         sale_price = nullif(v ->> 'salePrice', '')::numeric, sale_ends_at = nullif(v ->> 'saleEndsAt', '')::timestamptz,
-        sku = nullif(trim(v ->> 'sku'), ''), barcode = nullif(trim(v ->> 'barcode'), ''), sort_order = v_order
+        sku = nullif(trim(v ->> 'sku'), ''), barcode = nullif(trim(v ->> 'barcode'), ''), sort_order = v_order,
+        is_available = coalesce((v ->> 'isAvailable')::boolean, true)
       where id = v_var_id and product_id = v_id;
     end if;
     v_keep := v_keep || v_var_id;
     v_order := v_order + 1;
   end loop;
-  -- الخيارات اللي انشالت من الفورم تنحذف (ومخزونها معاها)
+  -- الخيارات اللي انشالت من الفورم تنحذف
   delete from product_variants where product_id = v_id and not (id = any (v_keep));
   return v_id;
 end $$;
@@ -651,56 +540,6 @@ begin
   perform require_admin();
   update product_images set sort_order = (select min(sort_order) - 1 from product_images x where x.product_id = product_images.product_id)
   where id = p_id;
-end $$;
-
--- ─── الدفعات ───
-create or replace function admin_add_batch(p_variant_id uuid, p_quantity int, p_expires_at date, p_cost numeric, p_note text)
-returns void language plpgsql volatile security definer set search_path = public as $$
-begin
-  perform require_admin();
-  if p_quantity is null or p_quantity < 1 then raise exception 'batch_quantity_required'; end if;
-  insert into stock_batches (variant_id, quantity, initial_qty, expires_at, cost_price, note)
-  values (p_variant_id, p_quantity, p_quantity, p_expires_at, p_cost, nullif(trim(p_note), ''));
-end $$;
-
-create or replace function admin_update_batch(p_id uuid, p_quantity int, p_expires_at date, p_cost numeric)
-returns void language plpgsql volatile security definer set search_path = public as $$
-begin
-  perform require_admin();
-  if p_quantity is null or p_quantity < 0 then raise exception 'batch_quantity_invalid'; end if;
-  update stock_batches set quantity = p_quantity, expires_at = p_expires_at, cost_price = p_cost where id = p_id;
-end $$;
-
--- الدفعة اللي انباع منها ما نحذفهاش، نصفّرها بس (لو تلغى طلب بعدين، الكمية لازم ترجعلها)
-create or replace function admin_delete_batch(p_id uuid) returns void
-language plpgsql volatile security definer set search_path = public as $$
-begin
-  perform require_admin();
-  if exists (select 1 from order_allocations where batch_id = p_id) then
-    update stock_batches set quantity = 0 where id = p_id;
-  else
-    delete from stock_batches where id = p_id;
-  end if;
-end $$;
-
--- ─── المخزون والصلاحية ───
-create or replace function admin_inventory() returns jsonb
-language plpgsql stable security definer set search_path = public as $$
-begin
-  perform require_admin();
-  return jsonb_build_object(
-    'value', (select coalesce(sum(quantity * cost_price), 0) from stock_batches
-              where quantity > 0 and (expires_at is null or expires_at > current_date)),
-    'expiring', (select coalesce(jsonb_agg(jsonb_build_object('id', b.id, 'productId', p.id, 'name', p.name,
-                   'variantName', v.name, 'quantity', b.quantity, 'expiresAt', b.expires_at,
-                   'daysLeft', b.expires_at - current_date) order by b.expires_at), '[]')
-                 from stock_batches b join product_variants v on v.id = b.variant_id join products p on p.id = v.product_id
-                 where b.quantity > 0 and b.expires_at <= current_date + 90),
-    'low', (select coalesce(jsonb_agg(jsonb_build_object('productId', p.id, 'name', p.name, 'variantName', v.name,
-              'qty', s.qty) order by s.qty), '[]')
-            from product_variants v join products p on p.id = v.product_id join v_variant_stock s on s.variant_id = v.id
-            where p.status = 'active' and s.qty <= p.low_stock_threshold)
-  );
 end $$;
 
 -- ─── الأقسام ───
@@ -750,37 +589,6 @@ begin
     raise exception 'category_not_empty';
   end if;
   delete from categories where id = p_id returning image into img;
-  return img;
-end $$;
-
--- ─── الماركات ───
-create or replace function admin_brands() returns jsonb
-language plpgsql stable security definer set search_path = public as $$
-begin
-  perform require_admin();
-  return (select coalesce(jsonb_agg(to_jsonb(b) || jsonb_build_object(
-      'productCount', (select count(*) from products p where p.brand_id = b.id)) order by b.name), '[]') from brands b);
-end $$;
-
-create or replace function admin_save_brand(p jsonb) returns void
-language plpgsql volatile security definer set search_path = public as $$
-declare v_id uuid := nullif(p ->> 'id', '')::uuid;
-begin
-  perform require_admin();
-  if length(trim(coalesce(p ->> 'name', ''))) = 0 then raise exception 'brand_name_required'; end if;
-  if v_id is null then insert into brands (name, logo) values (trim(p ->> 'name'), nullif(p ->> 'logo', ''));
-  else update brands set name = trim(p ->> 'name'), logo = coalesce(nullif(p ->> 'logo', ''), logo) where id = v_id;
-  end if;
-exception when unique_violation then raise exception 'brand_exists';
-end $$;
-
--- منتجاتها ما تنحذفش، تقعد بدون ماركة
-create or replace function admin_delete_brand(p_id uuid) returns text
-language plpgsql volatile security definer set search_path = public as $$
-declare img text;
-begin
-  perform require_admin();
-  delete from brands where id = p_id returning logo into img;
   return img;
 end $$;
 
@@ -870,55 +678,6 @@ begin
 exception when unique_violation then raise exception 'region_exists';
 end $$;
 
--- ─── «خبروني لما يتوفر» ───
--- مقسمين حسب الخيار. اللي رجع متوفر يطلع أول، لأنه اللي نكلموا أصحابه توا
-create or replace function admin_stock_requests() returns jsonb
-language plpgsql stable security definer set search_path = public as $$
-begin
-  perform require_admin();
-  return (select coalesce(jsonb_agg(jsonb_build_object('variantId', v.id, 'productId', p.id, 'productName', p.name,
-      'variantName', v.name, 'slug', p.slug, 'inStock', s.qty > 0,
-      'requests', (select jsonb_agg(jsonb_build_object('id', r.id, 'phone', r.phone, 'createdAt', r.created_at) order by r.created_at)
-                   from stock_requests r where r.variant_id = v.id and r.notified_at is null))
-      order by s.qty > 0 desc, p.name), '[]')
-    from product_variants v join products p on p.id = v.product_id join v_variant_stock s on s.variant_id = v.id
-    where exists (select 1 from stock_requests r where r.variant_id = v.id and r.notified_at is null));
-end $$;
-
-create or replace function admin_mark_notified(p_ids uuid[]) returns void
-language plpgsql volatile security definer set search_path = public as $$
-begin
-  perform require_admin();
-  update stock_requests set notified_at = now() where id = any (p_ids) and notified_at is null;
-end $$;
-
--- ─── التقييمات ───
-create or replace function admin_reviews(p_pending boolean default true) returns jsonb
-language plpgsql stable security definer set search_path = public as $$
-begin
-  perform require_admin();
-  return (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'rating', r.rating, 'body', r.body,
-      'isApproved', r.is_approved, 'createdAt', r.created_at, 'productId', p.id, 'productName', p.name, 'slug', p.slug,
-      'orderId', r.order_id, 'orderNumber', (select number from orders o where o.id = r.order_id))
-      order by r.created_at desc), '[]')
-    from (select * from reviews where is_approved = not p_pending order by created_at desc limit 200) r
-    join products p on p.id = r.product_id);
-end $$;
-
-create or replace function admin_set_review(p_id uuid, p_approved boolean) returns void
-language plpgsql volatile security definer set search_path = public as $$
-begin
-  perform require_admin();
-  update reviews set is_approved = p_approved where id = p_id;
-end $$;
-
-create or replace function admin_delete_review(p_id uuid) returns void
-language plpgsql volatile security definer set search_path = public as $$
-begin
-  perform require_admin();
-  delete from reviews where id = p_id;
-end $$;
-
 -- ─── التقارير ───
 create or replace function admin_reports(p_days int default 30) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
@@ -929,12 +688,6 @@ begin
     'revenue', (select coalesce(sum(subtotal), 0) from orders where created_at >= d_from and status not in ('cancelled', 'returned')),
     'orders', (select count(*) from orders where created_at >= d_from and status not in ('cancelled', 'returned')),
     'cancelled', (select count(*) from orders where created_at >= d_from and status in ('cancelled', 'returned')),
-    -- الربح ينحسب بس على الأصناف اللي سجلت سعر شرائها في الدفعة
-    'profit', (select coalesce(sum((i.unit_price - i.unit_cost) * i.quantity), 0) from order_items i join orders o on o.id = i.order_id
-               where o.created_at >= d_from and o.status not in ('cancelled', 'returned') and i.unit_cost is not null),
-    'costCoverage', (select case when count(*) = 0 then 1 else count(i.unit_cost)::numeric / count(*) end
-                     from order_items i join orders o on o.id = i.order_id
-                     where o.created_at >= d_from and o.status not in ('cancelled', 'returned')),
     'daily', (select jsonb_agg(jsonb_build_object('date', d::date, 'revenue', coalesce(x.revenue, 0), 'orders', coalesce(x.n, 0)) order by d)
               from generate_series((now() at time zone 'Africa/Tripoli')::date - (least(p_days, 30) - 1), (now() at time zone 'Africa/Tripoli')::date, '1 day') d
               left join (select (created_at at time zone 'Africa/Tripoli')::date as day, sum(subtotal) revenue, count(*) n
@@ -1016,6 +769,24 @@ begin
     'stockRequests', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from stock_requests x));
 end $$;
 
+-- ════════════════ دوال قديمة ما عادش نستعملوها ════════════════
+-- خالي ما يبيش: المخزون بالدفعات، الماركات، التقييمات، و«خبروني لما يتوفر».
+-- نشيلوا الدوال بس. الجداول وبياناتها تقعد زي ما هي (ما نمسحوش حاجة ما ترجعش).
+drop function if exists submit_review(uuid, uuid, int, text);
+drop function if exists request_stock(uuid, text);
+drop function if exists admin_add_batch(uuid, int, date, numeric, text);
+drop function if exists admin_update_batch(uuid, int, date, numeric);
+drop function if exists admin_delete_batch(uuid);
+drop function if exists admin_inventory();
+drop function if exists admin_brands();
+drop function if exists admin_save_brand(jsonb);
+drop function if exists admin_delete_brand(uuid);
+drop function if exists admin_stock_requests();
+drop function if exists admin_mark_notified(uuid[]);
+drop function if exists admin_reviews(boolean);
+drop function if exists admin_set_review(uuid, boolean);
+drop function if exists admin_delete_review(uuid);
+
 -- ════════════════ مين يقدر ينادي شن ════════════════
 
 revoke all on v_variant_stock, v_cards from anon, authenticated;
@@ -1027,7 +798,6 @@ grant execute on function
   search_products(text), get_cart(uuid[]), get_delivery(),
   place_order(text, text, uuid, text, text, text, jsonb), get_order(uuid),
   get_offers(), get_cards(uuid[]), get_sitemap(), get_my_orders(uuid[]),
-  submit_review(uuid, uuid, int, text), request_stock(uuid, text),
   is_admin(), admin_me()
 to anon, authenticated;
 
@@ -1036,15 +806,11 @@ grant execute on function
   admin_dashboard(), admin_orders(text, text), admin_order(uuid), admin_update_order(uuid, text, text, text),
   admin_form_options(), admin_products(text, uuid, text), admin_product(uuid), admin_save_product(jsonb),
   admin_delete_product(uuid), admin_add_images(uuid, text[]), admin_delete_image(uuid), admin_cover_image(uuid),
-  admin_add_batch(uuid, int, date, numeric, text), admin_update_batch(uuid, int, date, numeric), admin_delete_batch(uuid),
-  admin_inventory(), admin_categories(), admin_save_category(jsonb), admin_delete_category(uuid),
-  admin_brands(), admin_save_brand(jsonb), admin_delete_brand(uuid),
+  admin_categories(), admin_save_category(jsonb), admin_delete_category(uuid),
   admin_banners(), admin_save_banner(jsonb), admin_delete_banner(uuid),
   admin_cities(), admin_save_city(jsonb), admin_delete_city(uuid), admin_add_region(text),
   admin_reports(int), admin_save_settings(jsonb), admin_list_admins(), admin_add_admin(text, text, text),
-  admin_remove_admin(uuid), admin_backup(),
-  admin_stock_requests(), admin_mark_notified(uuid[]),
-  admin_reviews(boolean), admin_set_review(uuid, boolean), admin_delete_review(uuid)
+  admin_remove_admin(uuid), admin_backup()
 to authenticated;
 
 -- ════════════════ الصور (Supabase Storage) ════════════════

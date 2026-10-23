@@ -1,6 +1,6 @@
 "use client";
 
-// تعديل منتج (/admin/products/edit/?id=...): الصور، البيانات، الدفعات، والحذف
+// تعديل منتج (/admin/products/edit/?id=...): الصور، البيانات، والحذف
 
 import { texts } from "@/texts";
 import Link from "next/link";
@@ -12,23 +12,21 @@ import { deleteImages } from "@/lib/image-upload";
 import { productHref } from "@/lib/links";
 import { attempt } from "../ActionForm";
 import { PageHeader } from "../AdminUI";
-import { BatchManager } from "../BatchManager";
 import { ConfirmButton } from "../ConfirmButton";
 import { ProductForm, type CategoryOption } from "../ProductForm";
 import { saveProductFromForm } from "../save-product";
 import { ErrorBox, Loading, NotFound } from "../../DataState";
 
-type Batch = { id: string; quantity: number; initial_qty: number; expires_at: string | null; cost_price: number | null; received_at: string; note: string | null };
 type Product = {
-  id: string; name: string; slug: string; description: string; category_id: string; brand_id: string | null;
-  status: "active" | "hidden"; is_featured: boolean; tags: string[]; low_stock_threshold: number; updated_at: string;
+  id: string; name: string; slug: string; description: string; category_id: string;
+  status: "active" | "hidden"; is_featured: boolean; tags: string[]; updated_at: string;
   images: { id: string; url: string }[];
   variants: {
     id: string; name: string; price: number; sale_price: number | null; sale_ends_at: string | null;
-    sku: string | null; barcode: string | null; batches: Batch[];
+    sku: string | null; barcode: string | null; is_available: boolean;
   }[];
 } | null;
-type Options = { categories: CategoryOption[]; brands: { id: string; name: string }[] };
+type Options = { categories: CategoryOption[] };
 
 const day = (d: string | null) => (d ? d.slice(0, 10) : "");
 
@@ -103,18 +101,15 @@ export function EditProductView() {
           reload();
         }}
         categories={options.data.categories}
-        brands={options.data.brands}
         initial={{
           id: p.id,
           name: p.name,
           slug: p.slug,
           description: p.description,
           categoryId: p.category_id,
-          brandId: p.brand_id ?? "",
           status: p.status,
           isFeatured: p.is_featured,
           tags: p.tags.join("، "),
-          lowStockThreshold: p.low_stock_threshold,
           variants: p.variants.map((v) => ({
             id: v.id,
             name: v.name,
@@ -123,28 +118,9 @@ export function EditProductView() {
             saleEndsAt: day(v.sale_ends_at),
             sku: v.sku ?? "",
             barcode: v.barcode ?? "",
-            stock: "",
-            expiresAt: "",
-            cost: "",
+            available: v.is_available ?? true,
           })),
         }}
-      />
-
-      <BatchManager
-        onChange={reload}
-        variants={p.variants.map((v) => ({
-          id: v.id,
-          name: v.name,
-          batches: v.batches.map((b) => ({
-            id: b.id,
-            quantity: b.quantity,
-            initialQty: b.initial_qty,
-            expiresAt: day(b.expires_at),
-            costPrice: b.cost_price == null ? "" : String(b.cost_price),
-            receivedAt: day(b.received_at),
-            note: b.note ?? "",
-          })),
-        }))}
       />
 
       <section className="card border-danger/30 p-4">

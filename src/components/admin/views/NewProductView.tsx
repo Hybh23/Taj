@@ -1,6 +1,6 @@
 "use client";
 
-// إضافة منتج جديد. بعد الحفظ يمشي لصفحة تعديله (باش نزيدوا دفعات أو صور)
+// إضافة منتج جديد. بعد الحفظ يمشي لصفحة تعديله (باش نرتبوا الصور)
 
 import { texts } from "@/texts";
 import { useRouter } from "next/navigation";
@@ -12,7 +12,7 @@ import { ProductForm, type CategoryOption } from "../ProductForm";
 import { saveProductFromForm } from "../save-product";
 import { ErrorBox, Loading } from "../../DataState";
 
-type Options = { categories: CategoryOption[]; brands: { id: string; name: string }[] };
+type Options = { categories: CategoryOption[] };
 
 export function NewProductView() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export function NewProductView() {
   return (
     <div className="max-w-4xl">
       <PageHeader title={texts.pageTitles.adminNewProduct} />
-      <ProductForm action={save} categories={data.categories} brands={data.brands} />
+      <ProductForm action={save} categories={data.categories} />
     </div>
   );
 }

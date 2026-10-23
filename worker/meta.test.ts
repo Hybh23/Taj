@@ -2,6 +2,7 @@
 // هذا اللي يشوفه واتساب وفيسبوك وGoogle لما حد يبعت رابط منتج.
 
 import { describe, expect, it } from "vitest";
+import { texts } from "../src/texts";
 import { categoryMeta, clip, esc, metaTags, productMeta, sitemapXml } from "./meta";
 
 const url = new URL("https://taj.example/product/?slug=rose");
@@ -9,21 +10,19 @@ const url = new URL("https://taj.example/product/?slug=rose");
 const product = {
   name: "عطر ورد",
   slug: "rose",
-  brand: "تاج",
   description: "عطر  خفيف\nللصيف",
   images: ["https://img/1.webp", "https://img/2.webp"],
   variants: [
     { price: "85.00", stock: 0 },
     { price: "45.5", stock: 3 },
   ],
-  rating: { avg: 4.5, count: 12 },
 };
 
 describe("productMeta", () => {
   const m = productMeta(product, url);
 
   it("العنوان فيه اسم المنتج واسم المحل", () => {
-    expect(m.title).toBe("عطر ورد | تاج");
+    expect(m.title).toBe(`عطر ورد | ${texts.site.name}`);
   });
 
   it("الوصف من وصف المنتج، والمسافات والأسطر تتنظف", () => {
@@ -44,9 +43,9 @@ describe("productMeta", () => {
     expect(out.ld.offers?.availability).toBe("https://schema.org/OutOfStock");
   });
 
-  it("التقييم يطلع بس لو فيه تقييمات", () => {
-    expect(m.ld.aggregateRating).toEqual({ "@type": "AggregateRating", ratingValue: 4.5, reviewCount: 12 });
-    expect(productMeta({ ...product, rating: { avg: 0, count: 0 } }, url).ld.aggregateRating).toBeUndefined();
+  it("ما فيهاش ماركة ولا تقييم (شلناهم من الموقع)", () => {
+    expect(m.ld).not.toHaveProperty("brand");
+    expect(m.ld).not.toHaveProperty("aggregateRating");
   });
 
   it("منتج من غير وصف ياخذ وصف جاهز فيه الاسم والسعر", () => {
@@ -73,7 +72,7 @@ describe("categoryMeta", () => {
       { category: { name: "عطور", slug: "perfume" }, products: [{ image: null }, { image: "https://img/p.webp" }] },
       new URL("https://taj.example/category/?slug=perfume"),
     );
-    expect(m.title).toBe("عطور | تاج");
+    expect(m.title).toBe(`عطور | ${texts.site.name}`);
     expect(m.image).toBe("https://img/p.webp");
     expect(m.url).toBe("https://taj.example/category/?slug=perfume");
     expect(m.description).toContain("عطور");

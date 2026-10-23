@@ -15,9 +15,8 @@ export type VariantRow = {
   saleEndsAt: string;
   sku: string;
   barcode: string;
-  stock: string;
-  expiresAt: string;
-  cost: string;
+  // خالي ما يحسبش الكميات: الخيار يا متوفر يا خالص
+  available: boolean;
 };
 
 export type ProductFormValues = {
@@ -26,33 +25,28 @@ export type ProductFormValues = {
   slug: string;
   description: string;
   categoryId: string;
-  brandId: string;
   status: "active" | "hidden";
   isFeatured: boolean;
   tags: string;
-  lowStockThreshold: number;
   variants: VariantRow[];
 };
 
 export type CategoryOption = { id: string; name: string; children: { id: string; name: string }[] };
 
-const emptyVariant = (): VariantRow => ({ name: "", price: "", salePrice: "", saleEndsAt: "", sku: "", barcode: "", stock: "", expiresAt: "", cost: "" });
+const emptyVariant = (): VariantRow => ({ name: "", price: "", salePrice: "", saleEndsAt: "", sku: "", barcode: "", available: true });
 
 export function ProductForm({
   action,
   initial,
   categories,
-  brands,
   onSaved,
 }: {
   action: (prev: ActionResult, form: FormData) => Promise<ActionResult>;
   onSaved?: () => void;
   initial?: ProductFormValues;
   categories: CategoryOption[];
-  brands: { id: string; name: string }[];
 }) {
   const [variants, setVariants] = useState<VariantRow[]>(initial?.variants.length ? initial.variants : [emptyVariant()]);
-  const [brandMode, setBrandMode] = useState<"pick" | "new">("pick");
   const multi = variants.length > 1 || variants.some((v) => v.name);
   const isNew = !initial?.id;
 
@@ -68,7 +62,7 @@ export function ProductForm({
           <label className="label">{texts.admin.productForm.name}</label>
           <input name="name" className="input" defaultValue={initial?.name} required maxLength={160} />
         </div>
-        <div>
+        <div className="md:col-span-2">
           <label className="label">{texts.admin.productForm.category}</label>
           <select name="categoryId" className="input" defaultValue={initial?.categoryId ?? ""} required>
             <option value="">{texts.admin.productForm.choose}</option>
@@ -85,24 +79,6 @@ export function ProductForm({
               ),
             )}
           </select>
-        </div>
-        <div>
-          <div className="flex items-center justify-between">
-            <label className="label">{texts.admin.productForm.brand}</label>
-            <button type="button" className="mb-1.5 text-xs font-bold text-brand" onClick={() => setBrandMode((m) => (m === "pick" ? "new" : "pick"))}>
-              {brandMode === "pick" ? texts.admin.productForm.newBrand : texts.admin.productForm.pickBrand}
-            </button>
-          </div>
-          {brandMode === "pick" ? (
-            <select name="brandId" className="input" defaultValue={initial?.brandId ?? ""}>
-              <option value="">{texts.admin.productForm.noBrand}</option>
-              {brands.map((b) => (
-                <option key={b.id} value={b.id}>{b.name}</option>
-              ))}
-            </select>
-          ) : (
-            <input name="newBrand" className="input" placeholder={texts.admin.productForm.brandPlaceholder} maxLength={60} autoFocus />
-          )}
         </div>
         <div className="md:col-span-2">
           <label className="label">{texts.admin.productForm.description}</label>
@@ -144,19 +120,10 @@ export function ProductForm({
                 <input className="input" dir="ltr" value={v.barcode} onChange={(e) => set(i, { barcode: e.target.value })} placeholder={texts.common.optional} />
               </Field>
             </div>
-            {!v.id && (
-              <div className="mt-3 grid grid-cols-3 gap-3 rounded-lg bg-surface p-3">
-                <Field label={texts.admin.productForm.stock}>
-                  <input className="input" inputMode="numeric" value={v.stock} onChange={(e) => set(i, { stock: e.target.value })} placeholder="0" />
-                </Field>
-                <Field label={texts.admin.productForm.expiresAt}>
-                  <input type="date" className="input" value={v.expiresAt} onChange={(e) => set(i, { expiresAt: e.target.value })} />
-                </Field>
-                <Field label={texts.admin.productForm.cost}>
-                  <input className="input" inputMode="decimal" value={v.cost} onChange={(e) => set(i, { cost: e.target.value })} placeholder={texts.admin.productForm.costPlaceholder} />
-                </Field>
-              </div>
-            )}
+            <label className="mt-3 flex items-center gap-2 text-sm font-bold">
+              <input type="checkbox" checked={v.available} onChange={(e) => set(i, { available: e.target.checked })} className="size-4 accent-[var(--brand)]" />
+              {texts.admin.productForm.available}
+            </label>
             {variants.length > 1 && (
               <button
                 type="button"
@@ -170,7 +137,6 @@ export function ProductForm({
             )}
           </div>
         ))}
-        {!isNew && <p className="text-xs text-muted">{texts.admin.productForm.existingStockNote}</p>}
       </section>
 
       <section className="card grid gap-4 p-4 md:grid-cols-2">
@@ -182,9 +148,6 @@ export function ProductForm({
         </Field>
         <Field label={texts.admin.productForm.slug}>
           <input name="slug" className="input" dir="ltr" defaultValue={initial?.slug} placeholder={texts.admin.productForm.slugPlaceholder} />
-        </Field>
-        <Field label={texts.admin.productForm.lowStock}>
-          <input name="lowStockThreshold" type="number" min={0} className="input" defaultValue={initial?.lowStockThreshold ?? 3} />
         </Field>
         <Field label={texts.admin.productForm.status}>
           <select name="status" className="input" defaultValue={initial?.status ?? "active"}>

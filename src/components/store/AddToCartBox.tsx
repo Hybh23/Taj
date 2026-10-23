@@ -2,13 +2,12 @@
 
 // في صفحة المنتج: السعر، اختيار الحجم أو الدرجة، الكمية، وزر «أضف للسلة».
 
-import { fill, texts } from "@/texts";
+import { texts } from "@/texts";
 import Link from "next/link";
 import { useState } from "react";
 import { formatLYD } from "@/lib/money";
 import { useCart } from "../cart/CartProvider";
 import { CheckIcon, MinusIcon, PlusIcon } from "../Icons";
-import { NotifyWhenAvailable } from "./NotifyWhenAvailable";
 
 export type VariantDTO = { id: string; name: string; price: number; compareAt: number | null; stock: number };
 
@@ -48,7 +47,7 @@ export function AddToCartBox({
                   setSelectedId(x.id);
                   setQty(1);
                 }}
-                // الخيار الخالص ينضغط عادي، باش الزبون يقدر يطلب «خبروني لما يتوفر» عليه
+                // الخيار الخالص ينضغط عادي، باش الزبون يشوف إنه خالص بلاش ما يحتار
                 className={`rounded-xl border-2 px-4 py-2 text-sm font-bold transition ${x.stock === 0 ? "border-dashed text-muted line-through" : ""} ${
                   x.id === v.id ? "border-brand bg-brand-soft text-brand-strong" : "border-line hover:border-brand"
                 }`}
@@ -62,7 +61,6 @@ export function AddToCartBox({
 
       {v.stock > 0 ? (
         <>
-          {v.stock <= 3 && <p className="text-sm font-bold text-warn">{fill(texts.productPage.onlyLeft, { count: v.stock })}</p>}
           <div className="flex gap-3">
             <div className="flex items-center rounded-xl border border-line">
               <button className="grid size-11 place-items-center" onClick={() => setQty((q) => Math.min(max, q + 1))} aria-label={texts.common.increase}>
@@ -90,7 +88,7 @@ export function AddToCartBox({
           )}
         </>
       ) : (
-        <NotifyWhenAvailable key={v.id} variantId={v.id} />
+        <p className="rounded-xl bg-surface p-3 text-center font-bold text-muted">{texts.productPage.outOfStock}</p>
       )}
     </div>
   );
