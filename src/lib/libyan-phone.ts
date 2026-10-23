@@ -6,7 +6,8 @@
 export function normalizeLibyanPhone(raw: string): string | null {
   const digits = raw.replace(/[^\d]/g, "").replace(/^00/, "");
   const local = digits.startsWith("218") ? digits.slice(3) : digits.replace(/^0/, "");
-  return /^9[1-5]\d{7}$/.test(local) ? `218${local}` : null;
+  // 091 لين 094 بس. ما فيش رقم موبايل ليبي يبدا بـ 095 (نفس القاعدة في كرستال)
+  return /^9[1-4]\d{7}$/.test(local) ? `218${local}` : null;
 }
 
 export function displayPhone(normalized: string): string {

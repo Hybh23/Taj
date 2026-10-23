@@ -88,7 +88,8 @@ begin
   d := regexp_replace(d, '^00', '');
   if d like '218%' then d := substr(d, 4); end if;
   d := regexp_replace(d, '^0', '');
-  if d ~ '^9[1-5][0-9]{7}$' then return '218' || d; end if;
+  -- 091 لين 094 بس، ما فيش موبايل ليبي يبدا بـ 095. نفس القاعدة في src/lib/libyan-phone.ts
+  if d ~ '^9[1-4][0-9]{7}$' then return '218' || d; end if;
   return null;
 end $$;
 
