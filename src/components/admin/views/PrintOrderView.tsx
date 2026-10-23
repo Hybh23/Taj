@@ -55,7 +55,6 @@ export function PrintOrderView() {
       <header className="flex items-start justify-between gap-4 border-b-2 border-black pb-3">
         <div className="min-w-0">
           <Logo compact />
-          <p className="mt-1 text-[11px]">{texts.site.tagline}</p>
           {(settings.phone || settings.whatsapp) && (
             <p className="text-[11px]" dir="ltr">{settings.phone || settings.whatsapp}</p>
           )}

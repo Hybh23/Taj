@@ -803,7 +803,7 @@ begin
   if v_id is null then
     insert into banners (title, subtitle, image, link, bg_color, sort_order, is_active)
     values (left(coalesce(p ->> 'title', ''), 80), left(coalesce(p ->> 'subtitle', ''), 140), nullif(p ->> 'image', ''),
-            v_link, coalesce(nullif(p ->> 'bgColor', ''), '#F6E7A6'), coalesce((p ->> 'sortOrder')::int, 0),
+            v_link, coalesce(nullif(p ->> 'bgColor', ''), '#F4ECE4'), coalesce((p ->> 'sortOrder')::int, 0),
             coalesce((p ->> 'isActive')::boolean, true));
   else
     update banners set title = left(coalesce(p ->> 'title', ''), 80), subtitle = left(coalesce(p ->> 'subtitle', ''), 140),

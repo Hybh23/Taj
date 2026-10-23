@@ -92,7 +92,7 @@ function BannerFields({ b, onSaved }: { b?: Banner; onSaved: () => void }) {
       <label><span className="label text-xs">{texts.admin.banners.bannerTitle}</span><input name="title" defaultValue={b?.title} className="input" placeholder={texts.admin.banners.titlePlaceholder} /></label>
       <label><span className="label text-xs">{texts.admin.banners.subtitle}</span><input name="subtitle" defaultValue={b?.subtitle} className="input" placeholder={texts.admin.banners.subtitlePlaceholder} /></label>
       <label><span className="label text-xs">{texts.admin.banners.link}</span><input name="link" defaultValue={b?.link ?? ""} dir="ltr" className="input" placeholder="/category/?slug=perfumes" /></label>
-      <label><span className="label text-xs">{texts.admin.banners.bgColor}</span><input name="bgColor" type="color" defaultValue={b?.bg_color ?? "#F6E7A6"} className="input h-11 p-1" /></label>
+      <label><span className="label text-xs">{texts.admin.banners.bgColor}</span><input name="bgColor" type="color" defaultValue={b?.bg_color ?? "#F4ECE4"} className="input h-11 p-1" /></label>
       <label><span className="label text-xs">{texts.admin.banners.sortOrder}</span><input name="sortOrder" type="number" defaultValue={b?.sort_order ?? 0} className="input" /></label>
       <label className="flex items-center gap-2 self-end pb-2.5 font-bold"><input type="checkbox" name="isActive" defaultChecked={b?.is_active ?? true} className="size-4 accent-[var(--brand)]" />{texts.common.visible}</label>
       <div className="sm:col-span-2"><Submit>{b ? texts.common.save : texts.common.add}</Submit></div>

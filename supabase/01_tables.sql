@@ -167,7 +167,7 @@ create table if not exists banners (
   subtitle text not null default '',
   image text,
   link text,
-  bg_color text not null default '#F6E7A6',
+  bg_color text not null default '#F4ECE4',
   sort_order int not null default 0,
   is_active boolean not null default true,
   created_at timestamptz not null default now()
@@ -205,6 +205,10 @@ create table if not exists stock_requests (
 );
 -- نفس الرقم على نفس الخيار مرة وحدة بس (لين نبلغوه)
 create unique index if not exists stock_requests_waiting_idx on stock_requests (variant_id, phone) where notified_at is null;
+
+-- ─── تبديل الهوية (تاج الذهبية) ────────────────
+-- لون خلفية الإعلان الجديد ولّا كريمي بدل الأصفر. الإعلانات القديمة تقعد بلونها، نبدلوه من لوحة التحكم
+alter table banners alter column bg_color set default '#F4ECE4';
 
 -- ─── القفل ──────────────────────────────────────
 -- RLS شغّال على كل جدول وما فيش ولا policy = المتصفح ما يوصل لحتى جدول.

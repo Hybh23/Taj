@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { ProductCardDTO } from "@/lib/types";
 import { productHref } from "@/lib/links";
 import { formatLYD } from "@/lib/money";
-import { Crown } from "../Logo";
+import { BrandMark } from "../BrandMark";
 import { QuickAddButton } from "./QuickAddButton";
 import { FavoriteButton } from "./FavoriteButton";
 
@@ -13,7 +13,7 @@ export function ProductImage({ src, alt, className = "" }: { src: string | null;
   if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
   return (
     <div className={`grid h-full w-full place-items-center bg-surface ${className}`}>
-      <Crown className="h-8 w-auto text-line" />
+      <BrandMark mono className="size-10 text-line" />
     </div>
   );
 }
