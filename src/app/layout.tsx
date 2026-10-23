@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Tajawal } from "next/font/google";
+import { Alexandria } from "next/font/google";
 import "./globals.css";
 import { texts } from "@/texts";
 import { SITE_URL } from "@/lib/site";
 
-const tajawal = Tajawal({
-  variable: "--font-tajawal",
+// خط الموقع كله. اخترته لأنه قريب من خط اسم الشعار في ملف الهوية (عريض وهندسي)
+const mainFont = Alexandria({
+  variable: "--font-main",
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "700", "800", "900"],
 });
@@ -34,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ar" dir="rtl" className={`${tajawal.variable} h-full antialiased`}>
+    <html lang="ar" dir="rtl" className={`${mainFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );
