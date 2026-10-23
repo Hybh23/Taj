@@ -1,0 +1,31 @@
+name: CI
+
+# النشر يصير من Cloudflare (مربوط بالريبو مباشرة). هذا بس يتأكد إن الكود سليم قبل ما ندمجوا:
+# الفحص، والأنواع، والاختبارات، والبناء، وإن الـ Worker يتجمّع.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# لو دفعنا مرتين ورا بعض على نفس الفرع، نوقفوا القديم
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # typegen يولّد أنواع الصفحات (LayoutProps...) اللي tsc يحتاجها في نسخة نظيفة
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # نفس التجميع اللي يديره Cloudflare وقت النشر، من غير ما ننشروا. لو import غلط في worker/ يطيح هني مش في النشر
+      - run: npx -y wrangler@4 deploy --dry-run --outdir .wrangler/dry-run
