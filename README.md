@@ -44,6 +44,8 @@
 
 ## ربط الدومين
 
+الدومين: **tajaldahbia.ly** (مكتوب في `src/lib/site.ts`).
+
 1. **نحط الدومين في Cloudflare:** Cloudflare ← Add a domain ← نكتب الدومين ← الخطة المجانية (Free).
    - Cloudflare يعطينا زوز nameservers.
    - نمشوا للمكان اللي شرينا منه الدومين، ونبدلوا الـ nameservers بتوعهم بالزوز هذوما.
@@ -51,7 +53,7 @@
 2. **نربطه بالموقع:** Workers & Pages ← taj ← Settings ← Domains & Routes ← Add ← Custom domain.
    - نزيدوا الدومين نفسه، ونزيدوا `www.` كمان.
    - Cloudflare يدير الشهادة (https) لوحده.
-3. **نبدل رابط الموقع في الكود:** `src/lib/site.ts` (سطر واحد). هذا اللي يطلع لـ Google وفي الـ sitemap.
+3. **رابط الموقع في الكود:** `src/lib/site.ts` (سطر واحد، متبدل خلاص). هذا اللي يطلع لـ Google وفي الـ sitemap.
 
 الرابط القديم `taj.hybh23.workers.dev` يقعد شغال حتى بعد الربط.
 
