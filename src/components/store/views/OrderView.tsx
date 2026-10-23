@@ -1,7 +1,7 @@
 "use client";
 
 // صفحة الطلب (/order/?token=...): الزبون يوصلها بعد ما يأكد، والرابط عشوائي ما يتخمنش.
-// الصفحة تحفظ الطلب في «طلباتي» على الموبايل هذا، ولما يتسلم يطلع فيها تقييم المنتجات.
+// الصفحة تحفظ الطلب في «طلباتي» على الموبايل هذا.
 
 import { fill, texts } from "@/texts";
 import Link from "next/link";
@@ -15,7 +15,6 @@ import { ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus, type PaymentMethod
 import { waLink } from "@/lib/libyan-phone";
 import { CheckIcon, WhatsAppIcon } from "../../Icons";
 import { ErrorBox, Loading, NotFound } from "../../DataState";
-import { ReviewItems, type ReviewableItem } from "../ReviewItems";
 
 type Order = {
   number: number;
@@ -24,7 +23,7 @@ type Order = {
   cityName: string;
   deliveryFee: number;
   total: number;
-  items: ({ productName: string; variantName: string; unitPrice: number; quantity: number } & Partial<ReviewableItem>)[];
+  items: { productName: string; variantName: string; unitPrice: number; quantity: number }[];
 } | null;
 
 export function OrderView() {
@@ -44,10 +43,6 @@ export function OrderView() {
   if (!order) return <NotFound text={texts.orderPage.notFound} />;
 
   const delivered = order.status === "delivered";
-  // نفس المنتج ممكن يجي بخيارين في نفس الطلب، نقيموه مرة وحدة
-  const reviewable = delivered
-    ? [...new Map(order.items.filter((i) => i.productId).map((i) => [i.productId, i as ReviewableItem])).values()]
-    : [];
 
   return (
     <div className="mx-auto max-w-lg space-y-5 py-6">
@@ -60,8 +55,6 @@ export function OrderView() {
           {texts.orderPage.orderNumber} <span className="font-black text-ink">#{order.number}</span> {!delivered && texts.orderPage.willCall}
         </p>
       </div>
-
-      {reviewable.length > 0 && <ReviewItems token={token} items={reviewable} onDone={reload} />}
 
       <div className="card divide-y divide-line">
         <div className="flex justify-between p-4 text-sm">

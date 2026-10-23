@@ -4,7 +4,6 @@ export type ProductCardDTO = {
   id: string;
   slug: string;
   name: string;
-  brand: string | null;
   image: string | null;
   price: number;
   compareAt: number | null;

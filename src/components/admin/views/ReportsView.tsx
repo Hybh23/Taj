@@ -1,6 +1,6 @@
 "use client";
 
-// التقارير: المبيعات، الربح، المبيعات اليومية، الأكثر مبيعاً، والطلبات حسب المدينة
+// التقارير: المبيعات، المبيعات اليومية، الأكثر مبيعاً، والطلبات حسب المدينة
 
 import { fill, texts } from "@/texts";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import { PageHeader, Stat } from "../AdminUI";
 import { ErrorBox, Loading } from "../../DataState";
 
 type Reports = {
-  revenue: number; orders: number; cancelled: number; profit: number; costCoverage: number;
+  revenue: number; orders: number; cancelled: number;
   daily: { date: string; revenue: number; orders: number }[];
   top: { name: string; qty: number }[];
   byCity: { name: string; count: number }[];
@@ -53,17 +53,11 @@ function Body({ r, days }: { r: Reports; days: number }) {
   const maxRevenue = Math.max(1, ...r.daily.map((d) => d.revenue));
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <Stat label={texts.admin.reports.revenue} value={formatLYD(r.revenue)} />
-        <Stat label={texts.admin.reports.profit} value={formatLYD(r.profit)} />
         <Stat label={texts.admin.reports.orders} value={r.orders} />
         <Stat label={texts.admin.reports.cancelled} value={r.cancelled} tone={r.cancelled ? "warn" : "default"} />
       </div>
-      {r.costCoverage < 1 && (
-        <p className="rounded-xl bg-warn-soft p-3 text-sm text-warn">
-          {fill(texts.admin.reports.costCoverage, { percent: Math.round(r.costCoverage * 100) })}
-        </p>
-      )}
 
       <section className="card p-4">
         <h2 className="mb-4 font-black">{texts.admin.reports.daily} {days > 30 && <span className="text-xs font-normal text-muted">{texts.admin.reports.last30}</span>}</h2>

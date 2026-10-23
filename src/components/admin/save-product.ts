@@ -14,12 +14,9 @@ export async function saveProductFromForm(form: FormData): Promise<string> {
       slug: str(form, "slug"),
       description: str(form, "description"),
       categoryId: str(form, "categoryId"),
-      brandId: str(form, "brandId"),
-      newBrand: str(form, "newBrand"),
       status: str(form, "status") || "active",
       isFeatured: form.get("isFeatured") === "on",
       tags: str(form, "tags").split(/[,،]/).map((t) => t.trim()).filter(Boolean).slice(0, 20),
-      lowStockThreshold: Number(str(form, "lowStockThreshold") || 3),
       variants: variants.map((v) => ({
         id: v.id,
         name: v.name.trim(),
@@ -28,9 +25,7 @@ export async function saveProductFromForm(form: FormData): Promise<string> {
         saleEndsAt: v.saleEndsAt,
         sku: v.sku,
         barcode: v.barcode,
-        stock: v.stock,
-        expiresAt: v.expiresAt,
-        cost: v.cost,
+        isAvailable: v.available,
       })),
     },
   });

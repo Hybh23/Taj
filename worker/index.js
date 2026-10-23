@@ -65,7 +65,7 @@ function productMeta(p, url) {
   const image = (p.images || [])[0];
   const pageUrl = url.origin + url.pathname + "?slug=" + encodeURIComponent(p.slug);
 
-  // بيانات منظمة لـ Google (يقدر يطلع السعر والتقييم تحت اسم المنتج في البحث)
+  // بيانات منظمة لـ Google (يقدر يطلع السعر تحت اسم المنتج في البحث)
   const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -73,7 +73,6 @@ function productMeta(p, url) {
     description,
     image: p.images || [],
     url: pageUrl,
-    ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
     ...(price !== null
       ? {
           offers: {
@@ -84,9 +83,6 @@ function productMeta(p, url) {
             url: pageUrl,
           },
         }
-      : {}),
-    ...(p.rating && p.rating.count
-      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating.avg, reviewCount: p.rating.count } }
       : {}),
   };
 

@@ -1,6 +1,6 @@
 "use client";
 
-// قائمة المنتجات: بحث، تصفية بالقسم والحالة، والمخزون
+// قائمة المنتجات: بحث، تصفية بالقسم والحالة، ومتوفر ولا خالص
 
 import { fill, texts } from "@/texts";
 import Link from "next/link";
@@ -13,8 +13,8 @@ import { ProductImage } from "../../store/ProductCard";
 import { ErrorBox, Loading } from "../../DataState";
 
 type Row = {
-  id: string; name: string; brand: string | null; category: string; status: "active" | "hidden"; image: string | null;
-  variantCount: number; minPrice: number; maxPrice: number; stock: number; lowStockThreshold: number;
+  id: string; name: string; category: string; status: "active" | "hidden"; image: string | null;
+  variantCount: number; minPrice: number; maxPrice: number; availableCount: number;
 };
 type Options = { categories: { id: string; name: string }[] };
 
@@ -65,13 +65,17 @@ export function ProductsView() {
                       </span>
                       <span>
                         <span className="block font-bold">{p.name}</span>
-                        <span className="text-xs text-muted">{p.brand ?? "—"}{p.variantCount > 1 && fill(texts.admin.products.variantCount, { count: p.variantCount })}</span>
+                        {p.variantCount > 1 && <span className="text-xs text-muted">{fill(texts.admin.products.variantCount, { count: p.variantCount })}</span>}
                       </span>
                     </Link>
                   </td>
                   <td className="p-3 text-muted">{p.category}</td>
                   <td className="p-3 font-bold">{p.minPrice === p.maxPrice ? formatLYD(p.minPrice) : `${formatLYD(p.minPrice)} – ${formatLYD(p.maxPrice)}`}</td>
-                  <td className="p-3"><Badge tone={p.stock === 0 ? "danger" : p.stock <= p.lowStockThreshold ? "warn" : "default"}>{p.stock}</Badge></td>
+                  <td className="p-3">
+                    <Badge tone={p.availableCount === 0 ? "danger" : p.availableCount < p.variantCount ? "warn" : "default"}>
+                      {p.availableCount === 0 ? texts.admin.products.soldOut : p.availableCount < p.variantCount ? fill(texts.admin.products.partlyAvailable, { count: p.availableCount, total: p.variantCount }) : texts.admin.products.available}
+                    </Badge>
+                  </td>
                   <td className="p-3"><Badge tone={p.status === "active" ? "brand" : "default"}>{p.status === "active" ? texts.common.visible : texts.common.hidden}</Badge></td>
                 </tr>
               ))}

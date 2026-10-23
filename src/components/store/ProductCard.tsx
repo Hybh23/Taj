@@ -36,7 +36,6 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
         )}
       </Link>
       <div className="mt-2 flex flex-1 flex-col px-0.5">
-        {p.brand && <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{p.brand}</p>}
         <Link href={productHref(p.slug)} className="line-clamp-2 text-sm font-medium leading-snug">
           {p.name}
         </Link>

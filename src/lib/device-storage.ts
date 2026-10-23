@@ -1,7 +1,7 @@
 "use client";
 
 // حاجات الزبون اللي نحفظوها في موبايله هو (localStorage)، من غير حساب ولا تسجيل:
-// المفضلة، الطلبات اللي داره، رقمه واسمه (باش ما يعاودش يكتبهم)، والمنتجات اللي طلب نخبروه عليها.
+// المفضلة، الطلبات اللي داره، ورقمه واسمه (باش ما يعاودش يكتبهم).
 // لو مسح بيانات المتصفح، تمشي. هذا عادي: ما فيهاش حاجة مهمة ما تتعوضش.
 
 import { useCallback, useSyncExternalStore } from "react";
@@ -10,7 +10,6 @@ export const KEYS = {
   favorites: "taj.favorites.v1",
   orders: "taj.orders.v1",
   customer: "taj.customer.v1",
-  stockAlerts: "taj.stock-alerts.v1",
 } as const;
 
 // localStorage ما يبلغش الصفحة نفسها لما تكتب فيه، فنبعث حدث خاص بينا

@@ -10,13 +10,9 @@ const links = [
   { href: "/admin/", label: texts.admin.nav.dashboard },
   { href: "/admin/orders/", label: texts.admin.nav.orders },
   { href: "/admin/products/", label: texts.admin.nav.products },
-  { href: "/admin/inventory/", label: texts.admin.nav.inventory },
   { href: "/admin/categories/", label: texts.admin.nav.categories },
-  { href: "/admin/brands/", label: texts.admin.nav.brands },
   { href: "/admin/banners/", label: texts.admin.nav.banners },
   { href: "/admin/cities/", label: texts.admin.nav.cities },
-  { href: "/admin/waiting/", label: texts.admin.nav.waiting },
-  { href: "/admin/reviews/", label: texts.admin.nav.reviews },
   { href: "/admin/reports/", label: texts.admin.nav.reports },
   { href: "/admin/settings/", label: texts.admin.nav.settings },
 ];
