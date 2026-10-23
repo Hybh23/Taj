@@ -100,6 +100,7 @@ export function clip(s, n = 160) {
   return t.length > n ? t.slice(0, n - 1) + "…" : t;
 }
 
+// نفس شكل formatLYD في src/lib/money.ts: 1250 و12.5، من غير فاصل آلاف ولا صفر زايد
 function formatPrice(n) {
-  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+  return String(Number(n.toFixed(2)));
 }

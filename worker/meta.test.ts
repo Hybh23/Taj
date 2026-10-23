@@ -52,7 +52,12 @@ describe("productMeta", () => {
   it("منتج من غير وصف ياخذ وصف جاهز فيه الاسم والسعر", () => {
     const d = productMeta({ ...product, description: "" }, url).description;
     expect(d).toContain("عطر ورد");
-    expect(d).toContain("45.50 د.ل");
+    expect(d).toContain("45.5 د.ل");
+  });
+
+  it("السعر في الوصف بنفس شكل الموقع: من غير فاصل آلاف", () => {
+    const d = productMeta({ ...product, description: "", variants: [{ price: "1250.00", stock: 1 }] }, url).description;
+    expect(d).toContain("1250 د.ل");
   });
 
   it("منتج من غير أسعار ما يطيحش وما يحطش offers", () => {
