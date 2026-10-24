@@ -205,6 +205,11 @@ export const texts = {
     outOfStock: "نفذت الكمية",
     description: "الوصف",
     related: "ممكن يعجبك!",
+    photo: "صورة {n} من {total}",
+    prevPhoto: "الصورة اللي قبل",
+    nextPhoto: "الصورة اللي بعد",
+    openPhoto: "كبّر الصورة",
+    closePhoto: "سكّر",
   },
 
   searchPage: {

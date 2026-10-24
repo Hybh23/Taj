@@ -41,6 +41,11 @@ export const ChevronLeft = ({ className = "size-4" }: P) => (
     <path d="m15 18-6-6 6-6" />
   </svg>
 );
+export const CloseIcon = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
 export const CheckIcon = ({ className = "size-5" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base}>
     <path d="m5 12 5 5L20 7" />
