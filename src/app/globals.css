@@ -21,7 +21,14 @@
   /* ألوان الشعار نفسه (من ملف الهوية). ما نستعملوهمش لكلام صغير، تباينهم ضعيف */
   --gold: #b77f4b;
   --gold-light: #c99d78;
-  --logo-bg: #f4ece4;      /* كريمي خلفية الشريحة الأولى */
+
+  /* ألوان هادية لمربعات الأقسام في الرئيسية. كل قسم ياخذ واحد بالدور، والأيقونة فوقهم بلون --brand-strong */
+  --tint-sand: #f3e6d8;
+  --tint-rose: #f6e3e1;
+  --tint-sage: #e5ede3;
+  --tint-lilac: #ebe6f1;
+  --tint-sky: #e3ecf1;
+  --tint-honey: #f5ecd6;
 
   --danger: #bf2b24;       /* الأخطاء والتنبيهات (أغمق شوية باش يعدّي 4.5 على --danger-soft) */
   --danger-soft: #fdecea;
@@ -45,7 +52,12 @@
   --color-brand-strong: var(--brand-strong);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
-  --color-logo-bg: var(--logo-bg);
+  --color-tint-sand: var(--tint-sand);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-lilac: var(--tint-lilac);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-honey: var(--tint-honey);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);

@@ -1,13 +1,13 @@
 "use client";
 
-// الصفحة الرئيسية: الشرائح، البحث، الأقسام، العروض، مختارات تاج، ووصل جديد
+// الصفحة الرئيسية: الإعلان، البحث، «شن تبي اليوم؟» (الأقسام)، العروض، مختارات تاج، ووصل جديد
 
 import { texts } from "@/texts";
 import Link from "next/link";
 import { useRpc } from "@/lib/use-rpc";
 import type { BannerDTO, CategoryDTO, ProductCardDTO } from "@/lib/types";
 import { HeroCarousel } from "../HeroCarousel";
-import { CategoryTile } from "../CategoryTile";
+import { CategoryCards } from "../CategoryCards";
 import { ProductGrid } from "../ProductCard";
 import { SearchIcon } from "../../Icons";
 import { ErrorBox, Loading } from "../../DataState";
@@ -34,13 +34,7 @@ export function HomeView() {
         <>
           <section>
             <SectionTitle title={texts.home.browseCategories} href="/categories/" />
-            <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:overflow-visible sm:px-0 lg:grid-cols-7">
-              {data.categories.map((c) => (
-                <div key={c.id} className="w-[22%] shrink-0 sm:w-auto">
-                  <CategoryTile name={c.name} slug={c.slug} image={c.image} />
-                </div>
-              ))}
-            </div>
+            <CategoryCards categories={data.categories} />
           </section>
 
           {!!data.offers?.length && (

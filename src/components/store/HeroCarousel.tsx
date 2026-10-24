@@ -3,7 +3,7 @@
 import { fill, texts } from "@/texts";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LogoHero } from "../Logo";
+import { BannerSlide, WelcomeSlide } from "./HeroSlides";
 
 import type { BannerDTO } from "@/lib/types";
 
@@ -11,13 +11,14 @@ const INTERVAL = 5000;
 
 /**
  * الشرائح اللي فوق في الصفحة الرئيسية. تتحرك يمين ويسار بروحها أو باليد.
- * الأولى دايماً الشعار، والباقي إعلانات نضيفها من «الإعلانات» في لوحة التحكم.
+ * هي الإعلانات اللي نضيفوها من «الإعلانات» في لوحة التحكم. لو ما فيش ولا واحد تطلع شريحة ترحيب.
+ * الشعار مش هني: موجود فوق في الهيدر، والمساحة هذي للبيع.
  */
 export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const total = banners.length + 1;
+  const total = Math.max(banners.length, 1);
 
   useEffect(() => {
     const el = track.current;
@@ -56,33 +57,24 @@ export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
       aria-roledescription="carousel"
     >
       <div ref={track} className="no-scrollbar flex aspect-[16/9] snap-x snap-mandatory overflow-x-auto sm:aspect-[21/8]">
-        <div data-index={0} className="w-full shrink-0 snap-start">
-          <LogoHero />
-        </div>
-        {banners.map((b, i) => {
-          const body = (
-            <div className="relative h-full w-full" style={{ backgroundColor: b.bgColor }}>
-              {b.image && <img src={b.image} alt={b.title} className="absolute inset-0 h-full w-full object-cover" />}
-              {(b.title || b.subtitle) && (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-5 text-white sm:p-8">
-                  {b.title && <p className="text-xl font-black sm:text-3xl">{b.title}</p>}
-                  {b.subtitle && <p className="mt-1 text-sm font-medium opacity-90 sm:text-base">{b.subtitle}</p>}
-                </div>
-              )}
-            </div>
-          );
-          return (
-            <div key={b.id} data-index={i + 1} className="w-full shrink-0 snap-start">
-              {b.link ? (
-                <Link href={b.link} className="block h-full">
-                  {body}
-                </Link>
-              ) : (
-                body
-              )}
-            </div>
-          );
-        })}
+        {banners.length === 0 && (
+          <div data-index={0} className="w-full shrink-0 snap-start">
+            <Link href="/categories/" className="block h-full">
+              <WelcomeSlide />
+            </Link>
+          </div>
+        )}
+        {banners.map((b, i) => (
+          <div key={b.id} data-index={i} className="w-full shrink-0 snap-start">
+            {b.link ? (
+              <Link href={b.link} className="block h-full" aria-label={b.title || undefined}>
+                <BannerSlide banner={b} />
+              </Link>
+            ) : (
+              <BannerSlide banner={b} />
+            )}
+          </div>
+        ))}
       </div>
       {total > 1 && (
         <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
@@ -92,7 +84,7 @@ export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
               onClick={() => go(i)}
               aria-label={fill(texts.carousel.slide, { n: i + 1 })}
               // النقطة صغيرة في الشكل، والـ after يكبّر مساحة اللمس لفوق ولتحت
-              className={`relative h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out after:absolute after:-inset-x-1 after:-inset-y-5 after:content-[''] ${i === active ? "w-6 bg-white" : "w-1.5 bg-white/60"} shadow`}
+              className={`relative h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out after:absolute after:-inset-x-1 after:-inset-y-5 after:content-[''] ${i === active ? "w-6 bg-ink" : "w-1.5 bg-ink/25"}`}
             />
           ))}
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-// إعلانات الصفحة الرئيسية. الشريحة الأولى دايماً الشعار، والإعلانات بعدها بالترتيب
+// إعلانات الصفحة الرئيسية بالترتيب. لو ما فيش ولا واحد ظاهر، المتجر يورّي شريحة الترحيب
 
 import { texts } from "@/texts";
 import { useState } from "react";
@@ -10,7 +10,7 @@ import { deleteImages, filesFrom, uploadImage } from "@/lib/image-upload";
 import { ActionForm, Submit, attempt, str } from "../ActionForm";
 import { ConfirmButton } from "../ConfirmButton";
 import { Badge, PageHeader } from "../AdminUI";
-import { LogoHero } from "../../Logo";
+import { BannerSlide, WelcomeSlide } from "../../store/HeroSlides";
 import { ErrorBox, Loading } from "../../DataState";
 
 type Banner = { id: string; title: string; subtitle: string; image: string | null; link: string | null; bg_color: string; sort_order: number; is_active: boolean };
@@ -26,22 +26,21 @@ export function BannersAdminView() {
     <div className="max-w-4xl space-y-5">
       <PageHeader title={texts.admin.banners.title} />
       <p className="text-sm text-muted">{texts.admin.banners.help}</p>
-      <div className="card overflow-hidden">
-        <div className="aspect-[21/8] max-h-40"><LogoHero /></div>
-        <p className="p-3 text-xs text-muted">{texts.admin.banners.fixedSlide}</p>
-      </div>
+      {!data.some((b) => b.is_active) && (
+        <div className="card overflow-hidden">
+          <p className="p-3 text-xs text-muted">{texts.admin.banners.fallbackSlide}</p>
+          <div className="aspect-[16/9] sm:aspect-[21/8]"><WelcomeSlide /></div>
+        </div>
+      )}
       <details className="card p-4" open={adding ?? data.length === 0} onToggle={(e) => setAdding(e.currentTarget.open)}>
         <summary className="cursor-pointer font-black text-brand">{texts.admin.banners.new}</summary>
         <BannerFields onSaved={reload} />
       </details>
       {data.map((b) => (
         <div key={b.id} className="card overflow-hidden">
-          <div className="relative aspect-[21/8] max-h-48" style={{ backgroundColor: b.bg_color }}>
-            {b.image && <img src={b.image} alt="" className="h-full w-full object-cover" />}
-            <div className="absolute bottom-2 right-3 text-white drop-shadow">
-              <p className="font-black">{b.title}</p>
-              <p className="text-sm">{b.subtitle}</p>
-            </div>
+          {/* نفس الشكل اللي يشوفه الزبون */}
+          <div className="relative aspect-[16/9] sm:aspect-[21/8]">
+            <BannerSlide banner={{ title: b.title, subtitle: b.subtitle, image: b.image, link: b.link, bgColor: b.bg_color }} />
             {!b.is_active && <span className="absolute top-2 left-2"><Badge tone="danger">{texts.common.hidden}</Badge></span>}
           </div>
           <details className="p-4">
