@@ -18,7 +18,7 @@ export function FavoriteButton({ productId, className = "" }: { productId: strin
       }}
       aria-pressed={on}
       aria-label={on ? texts.favoritesPage.remove : texts.favoritesPage.add}
-      className={`grid size-11 place-items-center rounded-full transition active:scale-90 ${on ? "text-danger" : "text-ink/70 hover:text-danger"} ${className}`}
+      className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${on ? "text-danger" : "text-ink/70 hover:text-danger"} ${className}`}
     >
       <HeartIcon filled={on} className="size-[22px]" />
     </button>

@@ -25,7 +25,7 @@ export function BottomNav() {
         {items.map(({ href, label, Icon }) => {
           const on = href === "/" ? path === "/" : path.startsWith(href.slice(0, -1));
           return (
-            <Link key={href} href={href} className={`relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold ${on ? "text-brand" : "text-muted"}`}>
+            <Link key={href} href={href} className={`relative flex flex-col items-center gap-0.5 py-2 text-xs font-bold ${on ? "text-brand" : "text-muted"}`}>
               <Icon className="size-6" />
               {label}
               {href === "/cart/" && ready && count > 0 && (

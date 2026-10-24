@@ -91,7 +91,7 @@ export function CartView() {
                     <span className="font-black">{formatLYD(l.price * l.quantity)}</span>
                   </div>
                 </div>
-                <button onClick={() => remove(l.variantId)} className="self-start p-1 text-muted hover:text-danger" aria-label={texts.cart.remove}><TrashIcon /></button>
+                <button onClick={() => remove(l.variantId)} className="-m-2.5 grid size-11 shrink-0 place-items-center self-start text-muted hover:text-danger" aria-label={texts.cart.remove}><TrashIcon /></button>
               </li>
             );
           })}

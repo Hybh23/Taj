@@ -48,7 +48,7 @@ export function AddToCartBox({
                   setQty(1);
                 }}
                 // الخيار الخالص ينضغط عادي، باش الزبون يشوف إنه خالص بلاش ما يحتار
-                className={`rounded-xl border-2 px-4 py-2 text-sm font-bold transition ${x.stock === 0 ? "border-dashed text-muted line-through" : ""} ${
+                className={`min-h-11 rounded-xl border-2 px-4 text-sm font-bold transition ${x.stock === 0 ? "border-dashed text-muted line-through" : ""} ${
                   x.id === v.id ? "border-brand bg-brand-soft text-brand-strong" : "border-line hover:border-brand"
                 }`}
               >

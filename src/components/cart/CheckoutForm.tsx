@@ -134,7 +134,7 @@ export function CheckoutForm() {
               key={p.method}
               className={`flex items-center gap-3 rounded-xl border p-3 ${p.enabled ? "cursor-pointer border-line has-[:checked]:border-brand has-[:checked]:bg-brand-soft" : "border-dashed border-line opacity-55"}`}
             >
-              <input type="radio" name="paymentMethod" value={p.method} disabled={!p.enabled} defaultChecked={p.method === "cod"} className="accent-[var(--brand)]" />
+              <input type="radio" name="paymentMethod" value={p.method} disabled={!p.enabled} defaultChecked={p.method === "cod"} className="size-5 accent-[var(--brand)]" />
               <span className="font-bold">{p.label}</span>
               <span className="ms-auto text-xs text-muted">{p.hint}</span>
             </label>

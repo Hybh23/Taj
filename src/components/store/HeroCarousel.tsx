@@ -91,7 +91,8 @@ export function HeroCarousel({ banners }: { banners: BannerDTO[] }) {
               key={i}
               onClick={() => go(i)}
               aria-label={fill(texts.carousel.slide, { n: i + 1 })}
-              className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-white" : "w-1.5 bg-white/60"} shadow`}
+              // النقطة صغيرة في الشكل، والـ after يكبّر مساحة اللمس لفوق ولتحت
+              className={`relative h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out after:absolute after:-inset-x-1 after:-inset-y-5 after:content-[''] ${i === active ? "w-6 bg-white" : "w-1.5 bg-white/60"} shadow`}
             />
           ))}
         </div>

@@ -18,7 +18,8 @@ export function QuickAddButton({ line }: { line: Omit<CartLine, "quantity"> }) {
         setDone(true);
         setTimeout(() => setDone(false), 1200);
       }}
-      className={`grid size-9 shrink-0 place-items-center rounded-full transition ${done ? "bg-brand text-white" : "bg-brand-soft text-brand hover:bg-brand hover:text-white"}`}
+      // الشكل 36 بكسل، والـ after يكبّر مساحة اللمس لـ 44 من غير ما يكبر في البطاقة
+      className={`relative grid size-9 shrink-0 place-items-center rounded-full transition after:absolute after:-inset-1 after:content-[''] ${done ? "bg-brand text-white" : "bg-brand-soft text-brand hover:bg-brand hover:text-white"}`}
       aria-label={texts.productCard.addToCart}
     >
       {done ? <CheckIcon className="size-4" /> : <PlusIcon />}

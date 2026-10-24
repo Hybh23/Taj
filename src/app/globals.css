@@ -26,6 +26,10 @@
   --danger: #bf2b24;       /* الأخطاء والتنبيهات (أغمق شوية باش يعدّي 4.5 على --danger-soft) */
   --danger-soft: #fdecea;
   --warn: #946016;
+
+  /* أخضر واتساب الأصلي #25D366 تباينه مع الأبيض 2 بس، فالكلام الأبيض عليه ما يتقراش.
+     هذا أغمق ويعدّي 4.5، وكمان الزر العايم يبان على الخلفية الفاتحة */
+  --whatsapp: #0e7a5f;
   --warn-soft: #fdf3e1;
 }
 
@@ -46,6 +50,7 @@
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
+  --color-whatsapp: var(--whatsapp);
   --font-sans: var(--font-main), system-ui, sans-serif;
 }
 

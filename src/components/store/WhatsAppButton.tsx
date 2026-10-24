@@ -1,9 +1,9 @@
 "use client";
 
 // زر واتساب ثابت في ركن الصفحة. يفتح محادثة مع رقم المحل (من «الإعدادات»).
-// في صفحة المنتج، الرسالة تجي فيها اسم المنتج ورابطه، باش خالي يعرف الزبون على شنو يسأل.
+// في صفحة المنتج ما يطلعش: هناك فيه «اسأل على واتساب» تحت زر السلة (AskOnWhatsApp.tsx).
 
-import { fill, texts } from "@/texts";
+import { texts } from "@/texts";
 import { usePathname } from "next/navigation";
 import { useStoreSettings } from "@/lib/store-settings";
 import { waLink } from "@/lib/libyan-phone";
@@ -12,27 +12,20 @@ import { WhatsAppIcon } from "../Icons";
 export function WhatsAppButton() {
   const path = usePathname();
   const { whatsapp } = useStoreSettings();
-  // في إتمام الطلب يلهي، وصفحة الطلب فيها زر واتساب كبير متاعها
-  if (!whatsapp || path.startsWith("/checkout") || path.startsWith("/order")) return null;
-
-  function open(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (!path.startsWith("/product")) return;
-    // اسم المنتج من عنوان الصفحة (ProductView يحطه)، والرابط هو الصفحة الحالية
-    const name = document.title.split(" | ")[0];
-    e.currentTarget.href = waLink(whatsapp!, fill(texts.whatsappButton.productMessage, { name, link: window.location.href }));
-  }
+  // في إتمام الطلب يلهي، وصفحة الطلب فيها زر واتساب كبير متاعها.
+  // وفي صفحة المنتج كان يغطي الخيارات والمفضلة، فنحطوا رابط واتساب جنب زر السلة بداله (AskOnWhatsApp)
+  if (!whatsapp || path.startsWith("/checkout") || path.startsWith("/order") || path.startsWith("/product")) return null;
 
   return (
     <a
       href={waLink(whatsapp, texts.whatsappButton.message)}
-      onClick={open}
       target="_blank"
       rel="noreferrer"
       aria-label={texts.whatsappButton.label}
       title={texts.whatsappButton.label}
-      className="fixed bottom-20 left-4 z-30 grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/15 transition hover:scale-105 active:scale-95 sm:bottom-6 sm:left-6"
+      className="fixed bottom-20 left-3 z-30 grid size-11 place-items-center rounded-full bg-whatsapp text-white shadow-md shadow-black/15 transition-transform duration-150 ease-out hover:scale-105 active:scale-95 sm:bottom-6 sm:left-6"
     >
-      <WhatsAppIcon className="size-6" />
+      <WhatsAppIcon className="size-5" />
     </a>
   );
 }

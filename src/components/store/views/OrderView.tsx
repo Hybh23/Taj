@@ -84,7 +84,7 @@ export function OrderView() {
           href={waLink(settings.whatsapp, fill(texts.orderPage.whatsappMessage, { number: order.number }))}
           target="_blank"
           rel="noreferrer"
-          className="btn w-full bg-[#25D366] py-3 text-white hover:brightness-95"
+          className="btn w-full bg-whatsapp py-3 text-white hover:brightness-95"
         >
           <WhatsAppIcon /> {texts.orderPage.contactWhatsapp}
         </a>

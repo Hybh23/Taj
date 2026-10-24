@@ -72,7 +72,7 @@ function SectionTitle({ title, href }: { title: string; href?: string }) {
     <div className="mb-3 flex items-end justify-between">
       <h2 className="text-xl font-black">{title}</h2>
       {href && (
-        <Link href={href} className="text-sm font-bold text-brand">
+        <Link href={href} className="-my-3 inline-flex min-h-11 items-center px-1 text-sm font-bold text-brand">
           {texts.home.seeAll}
         </Link>
       )}
