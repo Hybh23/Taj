@@ -114,7 +114,7 @@ export function OrderDetailView() {
             <p className="text-muted">{o.city_name} — {o.address}</p>
             {o.notes && <p className="rounded-lg bg-warn-soft p-2 text-warn">{fill(texts.admin.order.customerNote, { note: o.notes })}</p>}
             <div className="flex gap-2 pt-1">
-              <a href={waLink(o.phone, confirmText)} target="_blank" rel="noreferrer" className="btn flex-1 bg-[#25D366] text-white"><WhatsAppIcon /> {texts.admin.order.confirmWhatsapp}</a>
+              <a href={waLink(o.phone, confirmText)} target="_blank" rel="noreferrer" className="btn flex-1 bg-whatsapp text-white"><WhatsAppIcon /> {texts.admin.order.confirmWhatsapp}</a>
               <a href={`tel:+${o.phone}`} className="btn-ghost">{texts.admin.order.call}</a>
             </div>
           </section>
@@ -122,7 +122,7 @@ export function OrderDetailView() {
           <section className="card space-y-2 p-4 text-sm">
             <h2 className="font-black">{texts.admin.order.messages}</h2>
             {messages.map((m) => (
-              <a key={m.label} href={waLink(o.phone, m.text)} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 font-bold hover:border-[#25D366] hover:bg-[#25D366]/5">
+              <a key={m.label} href={waLink(o.phone, m.text)} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 font-bold hover:border-whatsapp hover:bg-whatsapp/5">
                 <WhatsAppIcon className="size-5 text-[#1DA851]" /> {m.label}
               </a>
             ))}

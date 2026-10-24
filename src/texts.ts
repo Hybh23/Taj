@@ -100,6 +100,8 @@ export const texts = {
   // زر الواتساب اللي فوق الصفحة في الركن
   whatsappButton: {
     label: "كلمنا على واتساب",
+    // تحت زر السلة في صفحة المنتج
+    askProduct: "اسأل على المنتج في واتساب",
     message: "السلام عليكم، عندي سؤال",
     // في صفحة المنتج الرسالة فيها اسم المنتج ورابطه
     productMessage: "السلام عليكم، نبي نسأل على: {name}\n{link}",
@@ -119,8 +121,8 @@ export const texts = {
     instagram: "إنستغرام",
     facebook: "فيسبوك",
     // السطر اللي في آخر كل صفحة (المتجر ولوحة التحكم). {year} يتحط مكانها السنة
-    copyright: "© {year} Taj Al-Dhahabiya. All rights reserved.",
-    madeBy: "Made by Haybara",
+    copyright: "© {year} تاج الذهبية. كل الحقوق محفوظة.",
+    madeBy: "صُنع بواسطة HYBARA",
     // زر يطلع في المتصفحات اللي تدعم تثبيت الموقع كتطبيق
     installApp: "ثبّت تطبيق تاج الذهبية على موبايلك",
   },
@@ -138,7 +140,7 @@ export const texts = {
   home: {
     searchPlaceholder: "بحث",
     browseCategories: "تصفح حسب القسم",
-    featured: "مختارات تاج الذهبية ✨",
+    featured: "مختارات تاج الذهبية",
     offers: "عروض وتخفيضات",
     latest: "وصل جديد",
     seeAll: "عرض الكل",

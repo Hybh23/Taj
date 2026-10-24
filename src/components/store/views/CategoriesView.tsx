@@ -29,7 +29,7 @@ export function CategoriesView() {
           {c.children.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {c.children.map((s) => (
-                <Link key={s.id} href={categoryHref(s.slug)} className="rounded-full bg-surface px-3 py-1.5 text-sm font-medium hover:bg-brand-soft hover:text-brand">
+                <Link key={s.id} href={categoryHref(s.slug)} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-sm font-medium hover:bg-brand-soft hover:text-brand">
                   {s.name}
                 </Link>
               ))}

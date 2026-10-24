@@ -20,29 +20,29 @@ export function StoreFooter() {
           <p className="mt-3 text-muted">{texts.footer.about}</p>
           <InstallAppButton />
         </div>
-        <div className="space-y-2">
-          <p className="font-bold">{texts.footer.contact}</p>
+        <div>
+          <p className="mb-1 font-bold">{texts.footer.contact}</p>
           {settings.whatsapp && (
-            <a href={waLink(settings.whatsapp)} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">
+            <a href={waLink(settings.whatsapp)} className="block py-3 text-muted hover:text-brand" target="_blank" rel="noreferrer">
               {texts.footer.whatsapp} <span dir="ltr">{settings.whatsapp}</span>
             </a>
           )}
           {settings.phone && (
-            <a href={`tel:${settings.phone}`} className="block text-muted hover:text-brand">
+            <a href={`tel:${settings.phone}`} className="block py-3 text-muted hover:text-brand">
               {texts.footer.phone} <span dir="ltr">{settings.phone}</span>
             </a>
           )}
           {settings.address && <p className="text-muted">{settings.address}</p>}
         </div>
-        <div className="space-y-2">
-          <p className="font-bold">{texts.footer.links}</p>
-          <Link href="/categories/" className="block text-muted hover:text-brand">{texts.footer.allCategories}</Link>
-          <Link href="/offers/" className="block text-muted hover:text-brand">{texts.footer.offers}</Link>
-          <Link href="/favorites/" className="block text-muted hover:text-brand">{texts.footer.favorites}</Link>
-          <Link href="/my-orders/" className="block text-muted hover:text-brand">{texts.footer.myOrders}</Link>
-          <Link href="/delivery/" className="block text-muted hover:text-brand">{texts.footer.deliveryPrices}</Link>
-          {settings.instagram && <a href={settings.instagram} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.instagram}</a>}
-          {settings.facebook && <a href={settings.facebook} className="block text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.facebook}</a>}
+        <div>
+          <p className="mb-1 font-bold">{texts.footer.links}</p>
+          <Link href="/categories/" className="block py-3 text-muted hover:text-brand">{texts.footer.allCategories}</Link>
+          <Link href="/offers/" className="block py-3 text-muted hover:text-brand">{texts.footer.offers}</Link>
+          <Link href="/favorites/" className="block py-3 text-muted hover:text-brand">{texts.footer.favorites}</Link>
+          <Link href="/my-orders/" className="block py-3 text-muted hover:text-brand">{texts.footer.myOrders}</Link>
+          <Link href="/delivery/" className="block py-3 text-muted hover:text-brand">{texts.footer.deliveryPrices}</Link>
+          {settings.instagram && <a href={settings.instagram} className="block py-3 text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.instagram}</a>}
+          {settings.facebook && <a href={settings.facebook} className="block py-3 text-muted hover:text-brand" target="_blank" rel="noreferrer">{texts.footer.facebook}</a>}
         </div>
       </div>
       <Copyright />

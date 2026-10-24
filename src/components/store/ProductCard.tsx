@@ -26,7 +26,8 @@ export function ProductCard({ p }: { p: ProductCardDTO }) {
       <Link href={productHref(p.slug)} className="relative block aspect-square overflow-hidden rounded-2xl border border-line">
         <ProductImage src={p.image} alt={p.name} className="transition duration-300 group-hover:scale-[1.03]" />
         <div className="absolute top-2 right-2 flex flex-col items-start gap-1">
-          {discount > 0 && <span className="rounded-full bg-danger px-2 py-0.5 text-[11px] font-bold text-white">-{discount}%</span>}
+          {/* dir="ltr" باش الإشارة تقعد قبل الرقم (-57%) ما تنقلبش */}
+          {discount > 0 && <span dir="ltr" className="rounded-full bg-danger px-2 py-0.5 text-[11px] font-bold text-white">-{discount}%</span>}
           {p.isNew && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{texts.productCard.new}</span>}
         </div>
         {!p.inStock && (

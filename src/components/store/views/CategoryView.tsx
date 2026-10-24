@@ -41,12 +41,13 @@ export function CategoryView() {
 
   return (
     <div className="space-y-4">
-      <nav className="text-sm text-muted">
-        <Link href="/" className="hover:text-brand">{texts.categoryPage.home}</Link>
+      {/* روابط الطريق صغيرة، فنكبّروا مساحة اللمس لفوق ولتحت من غير ما يكبر السطر */}
+          <nav className="text-sm text-muted">
+        <Link href="/" className="-my-3 inline-block py-3 hover:text-brand">{texts.categoryPage.home}</Link>
         <span className="mx-1.5">/</span>
         {parent && (
           <>
-            <Link href={categoryHref(parent.slug)} className="hover:text-brand">{parent.name}</Link>
+            <Link href={categoryHref(parent.slug)} className="-my-3 inline-block py-3 hover:text-brand">{parent.name}</Link>
             <span className="mx-1.5">/</span>
           </>
         )}
@@ -72,7 +73,7 @@ export function CategoryView() {
             <Link
               key={k}
               href={`${categoryHref(category.slug)}&sort=${k}`}
-              className={`rounded-lg px-2.5 py-1 font-bold ${k === sort ? "bg-ink text-white" : "text-muted hover:bg-surface"}`}
+              className={`inline-flex min-h-11 items-center rounded-lg px-3 font-bold ${k === sort ? "bg-ink text-white" : "text-muted hover:bg-surface"}`}
             >
               {label}
             </Link>
@@ -89,7 +90,7 @@ function Chip({ href, on, children }: { href: string; on: boolean; children: Rea
   return (
     <Link
       href={href}
-      className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-bold transition ${on ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}
+      className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-bold transition ${on ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}
     >
       {children}
     </Link>
