@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const SCAN = ["src", "worker", "public", "wrangler.jsonc", "next.config.ts"];
+const SCAN = ["src", "worker", "public", "supabase/functions", "wrangler.jsonc", "next.config.ts"];
 const SKIP = /\.(png|jpe?g|webp|ico|gif)$|\.test\.ts$/;
 
 function files(path: string): string[] {

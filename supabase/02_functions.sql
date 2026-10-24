@@ -289,6 +289,8 @@ begin
   end loop;
 
   update orders set subtotal = v_subtotal, total = v_subtotal + delivery_fee where id = v_order_id;
+  -- إشعار لموبايل خالي. pg_net يبعته بعد ما الطلب يتحفظ، فلو فشل ما يأثرش على الطلب
+  perform push_notify(jsonb_build_object('orderId', v_order_id));
   return jsonb_build_object('token', v_token, 'number', v_number);
 end $$;
 
@@ -787,6 +789,121 @@ drop function if exists admin_reviews(boolean);
 drop function if exists admin_set_review(uuid, boolean);
 drop function if exists admin_delete_review(uuid);
 
+-- ════════════════ إشعارات الطلبات الجديدة (Web Push) ════════════════
+-- الطريق: place_order ← push_notify ينادي الدالة notify-new-order (Supabase Edge Function)
+-- ← الدالة تاخذ بيانات الطلب والمفاتيح من push_claim ← تبعت لكل موبايل مفعّل.
+
+-- داخلية: تنادي الدالة لو الإشعارات متفعلة. أي غلطة نبلعوها باش الطلب ديما يمشي
+create or replace function push_notify(p_body jsonb) returns boolean
+language plpgsql volatile security definer set search_path = public as $$
+declare v_url text;
+begin
+  select notify_url into v_url from push_keys where id = 1;
+  if coalesce(v_url, '') = '' or not exists (select 1 from push_subscriptions) then return false; end if;
+  perform net.http_post(
+    url := v_url,
+    body := p_body,
+    headers := '{"Content-Type": "application/json"}'::jsonb,
+    timeout_milliseconds := 10000
+  );
+  return true;
+exception when others then
+  return false;
+end $$;
+
+create or replace function admin_push_status() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform require_admin();
+  return jsonb_build_object(
+    'publicKey', (select public_key from push_keys where id = 1),
+    'notifyUrl', (select notify_url from push_keys where id = 1),
+    'devices', (select count(*) from push_subscriptions));
+end $$;
+
+-- أول مرة: المتصفح يولّد المفاتيح ويبعتهم. لو فيه مفاتيح قبل، نقعدوا عليهم (باش الموبايلات المفعلة ما تتلخبطش)
+-- ونرجعوا المفتاح العام المحفوظ
+create or replace function admin_push_setup(p_public_key text, p_private_key text, p_notify_url text) returns text
+language plpgsql volatile security definer set search_path = public as $$
+declare v_key text;
+begin
+  perform require_admin();
+  if coalesce(p_notify_url, '') !~ '^https?://[^ ]+$' then raise exception 'push_setup_invalid'; end if;
+  if coalesce(p_public_key, '') !~ '^[A-Za-z0-9_-]{80,100}$' or coalesce(p_private_key, '') !~ '^[A-Za-z0-9_-]{40,50}$' then
+    raise exception 'push_setup_invalid';
+  end if;
+  insert into push_keys (id, public_key, private_key, notify_url) values (1, p_public_key, p_private_key, p_notify_url)
+  on conflict (id) do update set notify_url = excluded.notify_url
+  returning public_key into v_key;
+  return v_key;
+end $$;
+
+create or replace function admin_push_subscribe(p_endpoint text, p_p256dh text, p_auth text, p_label text) returns void
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  perform require_admin();
+  if coalesce(p_endpoint, '') !~ '^https://' or coalesce(p_p256dh, '') = '' or coalesce(p_auth, '') = '' then
+    raise exception 'push_setup_invalid';
+  end if;
+  insert into push_subscriptions (endpoint, p256dh, auth, user_id, label)
+  values (left(p_endpoint, 1000), left(p_p256dh, 200), left(p_auth, 100), auth.uid(), left(coalesce(p_label, ''), 100))
+  on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth,
+    user_id = excluded.user_id, label = excluded.label;
+end $$;
+
+create or replace function admin_push_unsubscribe(p_endpoint text) returns void
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  perform require_admin();
+  delete from push_subscriptions where endpoint = p_endpoint;
+end $$;
+
+-- «جرّب»: نفتحوا باب التجربة دقيقة، والمتصفح ينادي الدالة بنفسه باش يعرف النتيجة
+create or replace function admin_push_test() returns text
+language plpgsql volatile security definer set search_path = public as $$
+declare v_url text;
+begin
+  perform require_admin();
+  update push_keys set test_requested_at = now() where id = 1 returning notify_url into v_url;
+  if v_url is null then raise exception 'push_not_setup'; end if;
+  return v_url;
+end $$;
+
+-- للدالة notify-new-order بس (service_role). كل طلب يتاخذ مرة وحدة، وخلال ربع ساعة من تسجيله،
+-- فلو حد نادى الدالة من برا بنفس الرقم ما يقدرش يكرر الإشعار ولا يقرا طلب قديم
+create or replace function push_claim(p_order_id uuid default null, p_test boolean default false) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare v_order jsonb; v_keys push_keys;
+begin
+  if p_test then
+    update push_keys set test_requested_at = null
+    where id = 1 and test_requested_at > now() - interval '1 minute';
+    if not found then return null; end if;
+  else
+    update orders set push_sent_at = now()
+    where id = p_order_id and push_sent_at is null and created_at > now() - interval '15 minutes'
+    returning jsonb_build_object('id', id, 'number', number, 'total', total, 'city', city_name,
+      'name', customer_name, 'items', (select coalesce(sum(quantity), 0) from order_items where order_id = orders.id))
+    into v_order;
+    if v_order is null then return null; end if;
+  end if;
+
+  select * into v_keys from push_keys where id = 1;
+  if not found then return null; end if;
+  return jsonb_build_object(
+    'publicKey', v_keys.public_key,
+    'privateKey', v_keys.private_key,
+    'order', v_order,
+    'subscriptions', (select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]')
+                      from push_subscriptions));
+end $$;
+
+-- موبايل مسح الإشعارات ولا مسح التطبيق: خدمة الإشعارات ترد 404/410، فنمسحوه
+create or replace function push_forget(p_endpoints text[]) returns void
+language sql volatile security definer set search_path = public as $$
+  delete from push_subscriptions where endpoint = any(p_endpoints);
+$$;
+
 -- ════════════════ مين يقدر ينادي شن ════════════════
 
 revoke all on v_variant_stock, v_cards from anon, authenticated;
@@ -810,8 +927,18 @@ grant execute on function
   admin_banners(), admin_save_banner(jsonb), admin_delete_banner(uuid),
   admin_cities(), admin_save_city(jsonb), admin_delete_city(uuid), admin_add_region(text),
   admin_reports(int), admin_save_settings(jsonb), admin_list_admins(), admin_add_admin(text, text, text),
-  admin_remove_admin(uuid), admin_backup()
+  admin_remove_admin(uuid), admin_backup(),
+  admin_push_status(), admin_push_setup(text, text, text), admin_push_subscribe(text, text, text, text),
+  admin_push_unsubscribe(text), admin_push_test()
 to authenticated;
+
+-- الدالة notify-new-order تدخل بمفتاح service_role (Supabase يعطيهولها بروحه، ما نحطوهش في أي مكان)
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function push_claim(uuid, boolean), push_forget(text[]) to service_role;
+  end if;
+end $$;
 
 -- ════════════════ الصور (Supabase Storage) ════════════════
 -- bucket اسمه images: أي حد يشوف الصور، والأدمن بس يرفع ويحذف

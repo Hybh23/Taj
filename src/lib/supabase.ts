@@ -12,6 +12,8 @@ const TAJ_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ByLZdv85O27GaUcDnYxivA_q3zy
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL || TAJ_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || TAJ_SUPABASE_PUBLISHABLE_KEY;
 
+export const supabaseUrl = url;
+
 export const supabase = createClient(url, key, {
   auth: { persistSession: true, autoRefreshToken: true },
 });

@@ -215,6 +215,42 @@ alter table product_variants add column if not exists is_available boolean not n
 -- لون خلفية الإعلان الجديد ولّا كريمي بدل الأصفر. الإعلانات القديمة تقعد بلونها، نبدلوه من لوحة التحكم
 alter table banners alter column bg_color set default '#F4ECE4';
 
+-- ─── إشعارات الطلبات الجديدة (Web Push) ─────────
+-- مفاتيح الإشعارات (VAPID): يتولدوا في متصفح الأدمن أول مرة يفعّل الإشعارات، ويتحفظوا هني.
+-- السري ما يطلعش من قاعدة البيانات إلا للدالة notify-new-order (اللي تبعت الإشعار).
+create table if not exists push_keys (
+  id int primary key default 1 check (id = 1),
+  public_key text not null,
+  private_key text not null,
+  -- عنوان الدالة notify-new-order. يتحفظ من المتصفح باش ما نكتبوش عنوان المشروع في الملف هذا
+  notify_url text not null default '',
+  -- لما الأدمن يدوس «جرّب»: الدالة تقبل التجربة دقيقة وحدة بس بعدها
+  test_requested_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+-- كل موبايل فعّل الإشعارات: العنوان اللي نبعتوله عليه
+create table if not exists push_subscriptions (
+  endpoint text primary key,
+  p256dh text not null,
+  auth text not null,
+  user_id uuid references auth.users (id) on delete cascade,
+  label text not null default '',
+  created_at timestamptz not null default now()
+);
+
+-- باش كل طلب يتبعت عليه إشعار مرة وحدة بس
+alter table orders add column if not exists push_sent_at timestamptz;
+
+-- pg_net: قاعدة البيانات تنادي الدالة notify-new-order أول ما يتسجل طلب.
+-- لو مش موجودة (مثلاً قاعدة تجربة على الجهاز) نكملوا عادي، الطلبات تخدم بس من غير إشعار.
+do $$
+begin
+  create extension if not exists pg_net;
+exception when others then
+  raise notice 'pg_net مش متوفرة، الإشعارات ما تخدمش: %', sqlerrm;
+end $$;
+
 -- ─── القفل ──────────────────────────────────────
 -- RLS شغّال على كل جدول وما فيش ولا policy = المتصفح ما يوصل لحتى جدول.
 do $$
@@ -222,7 +258,7 @@ declare t text;
 begin
   foreach t in array array['admins','categories','brands','products','product_images','product_variants',
     'stock_batches','regions','cities','orders','order_items','order_allocations','banners','settings',
-    'reviews','stock_requests']
+    'reviews','stock_requests','push_keys','push_subscriptions']
   loop
     execute format('alter table %I enable row level security', t);
     execute format('revoke all on table %I from anon, authenticated', t);

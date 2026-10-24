@@ -1,6 +1,6 @@
 "use client";
 
-// الإعدادات: بيانات المحل، النسخة الاحتياطية، كلمة السر، وحسابات الإدارة
+// الإعدادات: إشعارات الطلبات، بيانات المحل، النسخة الاحتياطية، كلمة السر، وحسابات الإدارة
 
 import { fill, texts } from "@/texts";
 import { rpc, supabase } from "@/lib/supabase";
@@ -10,6 +10,7 @@ import { ActionForm, Submit, attempt, str } from "../ActionForm";
 import { ConfirmButton } from "../ConfirmButton";
 import { Badge, PageHeader } from "../AdminUI";
 import { useAdmin } from "../AdminGate";
+import { PushNotifications } from "../PushNotifications";
 import { ErrorBox, Loading } from "../../DataState";
 
 type AdminRow = { userId: string; name: string; role: "owner" | "staff"; email: string; isMe: boolean };
@@ -59,6 +60,9 @@ export function SettingsView() {
   return (
     <div className="max-w-3xl space-y-6">
       <PageHeader title={texts.admin.settings.title} />
+
+      {/* فوق الكل: أول حاجة خالي يحتاجها من الموبايل */}
+      <PushNotifications />
 
       {owner && (
         <ActionForm action={saveSettings} onSuccess={settings.reload} className="card grid gap-3 p-4 sm:grid-cols-2">
