@@ -49,6 +49,7 @@ export function fmtDate(d: string | Date | null | undefined, withTime = false) {
 
 export function statusTone(s: OrderStatus) {
   if (s === "new") return "warn" as const;
+  if (s === "awaiting_payment") return "default" as const;
   if (s === "cancelled" || s === "returned") return "danger" as const;
   if (s === "delivered") return "default" as const;
   return "brand" as const;

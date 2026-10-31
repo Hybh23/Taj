@@ -24,7 +24,7 @@ type Order = {
   id: string; number: number; customer_name: string; phone: string; city_name: string; address: string; notes: string;
   subtotal: number; delivery_fee: number; discount: number; total: number;
   payment_method: PaymentMethod; payment_status: PaymentStatus; status: OrderStatus; admin_note: string; created_at: string;
-  public_token: string;
+  public_token: string; payment_ref: string;
   items: { id: string; productName: string; variantName: string; unitPrice: number; quantity: number; productId: string | null }[];
 } | null;
 
@@ -141,6 +141,7 @@ export function OrderDetailView() {
               <select name="paymentStatus" defaultValue={o.payment_status} className="input">
                 {Object.entries(PAYMENT_STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
+              {o.payment_ref && <p className="mt-1 text-xs text-muted" dir="auto">{fill(texts.admin.payments.ref, { ref: o.payment_ref })}</p>}
             </div>
             <div>
               <label className="label">{texts.admin.order.adminNote}</label>

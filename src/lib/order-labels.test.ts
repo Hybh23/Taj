@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ORDER_STATUS_LABEL, PAYMENT_LABEL, PAYMENT_STATUS_LABEL } from "./order-labels";
-import { PAYMENT_OPTIONS } from "./payment-methods";
+import { paymentOptions } from "./payment-methods";
 
 const tables = readFileSync(new URL("../../supabase/01_tables.sql", import.meta.url), "utf8");
 
@@ -34,18 +34,21 @@ describe("مطابقة قاعدة البيانات", () => {
 });
 
 describe("طرق الدفع اللي تظهر للزبون", () => {
+  const all = paymentOptions({ pay_sadad: "1", pay_edfali: "1", pay_local_card: "1" });
+
   it("كل طريقة عندها اسم وشرح", () => {
-    for (const o of PAYMENT_OPTIONS) {
+    for (const o of all) {
       expect(o.label, o.method).toBeTruthy();
       expect(o.hint, o.method).toBeTruthy();
     }
+    expect(all.map((o) => o.method)).toEqual(["cod", "sadad", "edfali", "local_card"]);
   });
 
-  it("الدفع عند الاستلام مفعّل ديما، باش الزبون يقدر يطلب حتى لو الدفع الإلكتروني واقف", () => {
-    expect(PAYMENT_OPTIONS.find((o) => o.method === "cod")?.enabled).toBe(true);
+  it("الدفع عند الاستلام ديما موجود، حتى لو الدفع الإلكتروني واقف", () => {
+    expect(paymentOptions({}).map((o) => o.method)).toEqual(["cod"]);
   });
 
-  it("فيه طريقة وحدة مفعّلة على الأقل", () => {
-    expect(PAYMENT_OPTIONS.some((o) => o.enabled)).toBe(true);
+  it("تبان بس الطرق اللي خالي شغّلها من الإعدادات", () => {
+    expect(paymentOptions({ pay_sadad: "1", pay_edfali: "", pay_local_card: "0" }).map((o) => o.method)).toEqual(["cod", "sadad"]);
   });
 });

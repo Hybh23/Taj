@@ -11,7 +11,8 @@ import { useRpc } from "@/lib/use-rpc";
 import { useStoreSettings } from "@/lib/store-settings";
 import { rememberOrder } from "@/lib/device-storage";
 import { formatLYD } from "@/lib/money";
-import { ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus, type PaymentMethod } from "@/lib/order-labels";
+import { ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus, type PaymentMethod, type PaymentStatus } from "@/lib/order-labels";
+import { PaymentBox } from "../PaymentBox";
 import { waLink } from "@/lib/libyan-phone";
 import { CheckIcon, WhatsAppIcon } from "../../Icons";
 import { ErrorBox, Loading, NotFound } from "../../DataState";
@@ -20,6 +21,7 @@ type Order = {
   number: number;
   status: OrderStatus;
   paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
   cityName: string;
   deliveryFee: number;
   total: number;
@@ -27,7 +29,10 @@ type Order = {
 } | null;
 
 export function OrderView() {
-  const token = useSearchParams().get("token") ?? "";
+  const params = useSearchParams();
+  const token = params.get("token") ?? "";
+  // راجع من صفحة البطاقة متاع Plutu
+  const payResult = params.get("pay");
   const valid = /^[0-9a-f-]{36}$/i.test(token);
   const { data: order, error, loading, reload } = useRpc<Order>(valid ? "get_order" : null, { p_token: token });
   const settings = useStoreSettings();
@@ -43,6 +48,12 @@ export function OrderView() {
   if (!order) return <NotFound text={texts.orderPage.notFound} />;
 
   const delivered = order.status === "delivered";
+  const awaiting = order.status === "awaiting_payment";
+  const payMessage =
+    order.paymentStatus === "paid" && payResult === "ok" ? texts.pay.paid
+    : awaiting && payResult === "cancel" ? texts.pay.cancelled
+    : awaiting && payResult === "fail" ? texts.pay.failed
+    : null;
 
   return (
     <div className="mx-auto max-w-lg space-y-5 py-6">
@@ -52,9 +63,17 @@ export function OrderView() {
         </div>
         <h1 className="text-2xl font-black">{delivered ? texts.orderPage.delivered : texts.orderPage.received}</h1>
         <p className="mt-1 text-muted">
-          {texts.orderPage.orderNumber} <span className="font-black text-ink">#{order.number}</span> {!delivered && texts.orderPage.willCall}
+          {texts.orderPage.orderNumber} <span className="font-black text-ink">#{order.number}</span> {!delivered && !awaiting && texts.orderPage.willCall}
         </p>
       </div>
+
+      {payMessage && (
+        <p role="status" className={`rounded-xl p-3 text-center text-sm font-bold ${order.paymentStatus === "paid" ? "bg-brand-soft text-brand-strong" : "bg-danger-soft text-danger"}`}>
+          {payMessage}
+        </p>
+      )}
+
+      {awaiting && <PaymentBox token={token} total={order.total} method={order.paymentMethod} onPaid={reload} />}
 
       <div className="card divide-y divide-line">
         <div className="flex justify-between p-4 text-sm">
@@ -74,7 +93,7 @@ export function OrderView() {
         </ul>
         <div className="space-y-1.5 p-4 text-sm">
           <div className="flex justify-between"><span className="text-muted">{fill(texts.orderPage.deliveryTo, { city: order.cityName })}</span><span>{formatLYD(order.deliveryFee)}</span></div>
-          <div className="flex justify-between"><span className="text-muted">{texts.orderPage.paymentMethod}</span><span>{PAYMENT_LABEL[order.paymentMethod]}</span></div>
+          <div className="flex justify-between"><span className="text-muted">{texts.orderPage.paymentMethod}</span><span>{PAYMENT_LABEL[order.paymentMethod]}{order.paymentStatus === "paid" && ` · ${texts.paymentStatus.paid}`}</span></div>
           <div className="flex justify-between pt-1 text-base font-black"><span>{texts.orderPage.total}</span><span>{formatLYD(order.total)}</span></div>
         </div>
       </div>
