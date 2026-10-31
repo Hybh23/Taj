@@ -130,7 +130,7 @@ create table if not exists orders (
   total numeric(10, 2) not null,
   payment_method text not null default 'cod' check (payment_method in ('cod', 'sadad', 'edfali', 'local_card')),
   payment_status text not null default 'pending' check (payment_status in ('pending', 'paid', 'failed', 'refunded')),
-  status text not null default 'new' check (status in ('new', 'confirmed', 'preparing', 'shipped', 'delivered', 'cancelled', 'returned')),
+  status text not null default 'new' check (status in ('awaiting_payment', 'new', 'confirmed', 'preparing', 'shipped', 'delivered', 'cancelled', 'returned')),
   admin_note text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -250,6 +250,21 @@ begin
 exception when others then
   raise notice 'pg_net مش متوفرة، الإشعارات ما تخدمش: %', sqlerrm;
 end $$;
+
+-- ─── الدفع الإلكتروني (Plutu: سداد، ادفعلي، البطاقات المحلية) ─────
+-- الطلب اللي ينتظر الدفع حالته awaiting_payment، وما يولّيش «جديد» (ولا يجي عليه إشعار) لين يندفع.
+alter table orders drop constraint if exists orders_status_check;
+alter table orders add constraint orders_status_check
+  check (status in ('awaiting_payment', 'new', 'confirmed', 'preparing', 'shipped', 'delivered', 'cancelled', 'returned'));
+-- رقم العملية عند Plutu (نرجعوله لو صار مشكل في الدفع)
+alter table orders add column if not exists payment_ref text not null default '';
+-- رقم الفاتورة اللي بعتناه لـ Plutu. يتبدل كل محاولة، لأن Plutu ما يقبلش نفس الرقم مرتين
+alter table orders add column if not exists payment_invoice text;
+create unique index if not exists orders_payment_invoice_idx on orders (payment_invoice) where payment_invoice is not null;
+-- سداد وادفعلي: الرقم اللي يرجعه Plutu بعد ما يبعت الكود، ونحتاجوه في التأكيد
+alter table orders add column if not exists payment_process_id text;
+-- كم مرة حاول يدفع. نوقفوه بعد شوية باش محد يستعمل الموقع يبعت أكواد لأرقام الناس
+alter table orders add column if not exists payment_attempts int not null default 0;
 
 -- ─── القفل ──────────────────────────────────────
 -- RLS شغّال على كل جدول وما فيش ولا policy = المتصفح ما يوصل لحتى جدول.

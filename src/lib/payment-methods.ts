@@ -1,13 +1,39 @@
 import { texts } from "@/texts";
+import { supabaseUrl } from "./supabase";
 import type { PaymentMethod } from "./order-labels";
+import type { StoreSettings } from "./types";
 
 // طرق الدفع اللي تظهر للزبون في صفحة إتمام الطلب. الكلام في src/texts.ts (paymentOptions).
-// سداد وادفعلي والبطاقات المحلية نفعّلهم (enabled: true) لما يتفتح حساب Plutu،
-// ونزيدوا ليهم Supabase Edge Function تخبي مفاتيح Plutu.
-const ENABLED: Record<PaymentMethod, boolean> = { cod: true, sadad: false, edfali: false, local_card: false };
+// الدفع عند الاستلام ديما شغّال. سداد وادفعلي والبطاقات يشغّلهم خالي من الإعدادات (pay_sadad...)
+// بعد ما يتفعّلوا في حسابه على Plutu، والدفع نفسه يصير في الدالة plutu-pay.
 
-export const PAYMENT_OPTIONS = (Object.keys(ENABLED) as PaymentMethod[]).map((method) => ({
-  method,
-  ...texts.paymentOptions[method],
-  enabled: ENABLED[method],
-}));
+export const ONLINE_METHODS = ["sadad", "edfali", "local_card"] as const;
+export type OnlineMethod = (typeof ONLINE_METHODS)[number];
+
+export function isOnline(m: PaymentMethod): m is OnlineMethod {
+  return (ONLINE_METHODS as readonly string[]).includes(m);
+}
+
+/** الطرق الشغالة توا، الدفع عند الاستلام أولهم */
+export function paymentOptions(settings: StoreSettings) {
+  const methods: PaymentMethod[] = ["cod", ...ONLINE_METHODS.filter((m) => settings[`pay_${m}`] === "1")];
+  return methods.map((method) => ({ method, ...texts.paymentOptions[method] }));
+}
+
+export const PLUTU_URL = `${supabaseUrl}/functions/v1/plutu-pay`;
+
+type PayResult = { sent?: boolean; mobile?: string; paid?: boolean; redirectUrl?: string; configured?: boolean };
+
+/** ينادي الدالة plutu-pay. لو فيه خطأ يرميه بالكلام العربي من texts.payErrors */
+export async function callPlutu(body: Record<string, unknown>): Promise<PayResult> {
+  let res: Response;
+  try {
+    res = await fetch(PLUTU_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch {
+    throw new Error(texts.common.noConnection);
+  }
+  const data = await res.json().catch(() => ({}));
+  if (res.ok && !data.error) return data;
+  const known = (texts.payErrors as Record<string, string>)[data.error];
+  throw new Error(known ?? texts.payErrors.generic.replace("{detail}", data.detail || data.error || res.status));
+}

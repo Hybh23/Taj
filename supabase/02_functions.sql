@@ -256,15 +256,17 @@ begin
   if length(trim(coalesce(p_customer_name, ''))) < 2 then raise exception 'name_required'; end if;
   if v_phone is null then raise exception 'phone_invalid'; end if;
   if length(trim(coalesce(p_address, ''))) < 4 then raise exception 'address_required'; end if;
-  if p_payment_method is distinct from 'cod' then raise exception 'payment_unavailable'; end if;
+  if not payment_enabled(p_payment_method) then raise exception 'payment_unavailable'; end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then raise exception 'cart_empty'; end if;
 
   select * into v_city from cities where id = p_city_id and is_active;
   if not found then raise exception 'city_required'; end if;
 
-  insert into orders (customer_name, phone, city_id, city_name, address, notes, payment_method, subtotal, delivery_fee, total)
+  -- الدفع الإلكتروني: الطلب يستنى الدفع، وما يولّيش «جديد» لين يندفع (pay_mark_paid)
+  insert into orders (customer_name, phone, city_id, city_name, address, notes, payment_method, status, subtotal, delivery_fee, total)
   values (left(trim(p_customer_name), 80), v_phone, v_city.id, v_city.name, left(trim(p_address), 300),
-          left(trim(coalesce(p_notes, '')), 500), 'cod', 0, v_city.delivery_fee, 0)
+          left(trim(coalesce(p_notes, '')), 500), p_payment_method,
+          case when p_payment_method = 'cod' then 'new' else 'awaiting_payment' end, 0, v_city.delivery_fee, 0)
   returning id, number, public_token into v_order_id, v_number, v_token;
 
   for v_line in
@@ -289,16 +291,19 @@ begin
   end loop;
 
   update orders set subtotal = v_subtotal, total = v_subtotal + delivery_fee where id = v_order_id;
-  -- إشعار لموبايل خالي. pg_net يبعته بعد ما الطلب يتحفظ، فلو فشل ما يأثرش على الطلب
-  perform push_notify(jsonb_build_object('orderId', v_order_id));
+  -- إشعار لموبايل خالي. pg_net يبعته بعد ما الطلب يتحفظ، فلو فشل ما يأثرش على الطلب.
+  -- الدفع الإلكتروني: الإشعار يجي لما يندفع، مش توا
+  if p_payment_method = 'cod' then
+    perform push_notify(jsonb_build_object('orderId', v_order_id));
+  end if;
   return jsonb_build_object('token', v_token, 'number', v_number);
 end $$;
 
 create or replace function get_order(p_token uuid) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'number', o.number, 'status', o.status, 'paymentMethod', o.payment_method, 'createdAt', o.created_at,
-    'cityName', o.city_name, 'deliveryFee', o.delivery_fee, 'total', o.total,
+    'number', o.number, 'status', o.status, 'paymentMethod', o.payment_method, 'paymentStatus', o.payment_status,
+    'createdAt', o.created_at, 'cityName', o.city_name, 'deliveryFee', o.delivery_fee, 'total', o.total,
     'items', (select jsonb_agg(jsonb_build_object('productName', i.product_name, 'variantName', i.variant_name,
                 'unitPrice', i.unit_price, 'quantity', i.quantity,
                 'productId', p.id, 'slug', p.slug, 'image',
@@ -994,7 +999,9 @@ begin
     if not found then return null; end if;
   else
     update orders set push_sent_at = now()
-    where id = p_order_id and push_sent_at is null and created_at > now() - interval '15 minutes'
+    -- updated_at: الطلب المدفوع إلكترونياً يولّي «جديد» وقت ما يندفع، مش وقت ما تسجل
+    where id = p_order_id and push_sent_at is null and status = 'new'
+      and greatest(created_at, updated_at) > now() - interval '15 minutes'
     returning jsonb_build_object('id', id, 'number', number, 'total', total, 'city', city_name,
       'name', customer_name, 'items', (select coalesce(sum(quantity), 0) from order_items where order_id = orders.id))
     into v_order;
@@ -1017,6 +1024,92 @@ language sql volatile security definer set search_path = public as $$
   delete from push_subscriptions where endpoint = any(p_endpoints);
 $$;
 
+-- ════════════════ الدفع الإلكتروني (Plutu) ════════════════
+-- الطريق: place_order (الطلب awaiting_payment) ← صفحة الطلب ← الدالة plutu-pay (Supabase Edge Function)
+-- ← Plutu ← pay_mark_paid (الطلب يولّي «جديد» ويجي الإشعار).
+-- مفاتيح Plutu في أسرار الدالة (Supabase ← Edge Functions ← Secrets)، مش هني ولا في الموقع.
+
+-- خالي يشغّل كل طريقة دفع من الإعدادات (pay_sadad...) بعد ما يتفعّل عنده في Plutu
+create or replace function payment_enabled(p_method text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select p_method = 'cod'
+      or (p_method in ('sadad', 'edfali', 'local_card')
+          and exists (select 1 from settings where key = 'pay_' || p_method and value = '1'));
+$$;
+
+create or replace function admin_save_payments(p jsonb) returns void
+language plpgsql volatile security definer set search_path = public as $$
+declare k text;
+begin
+  perform require_admin(true);
+  foreach k in array array['sadad', 'edfali', 'local_card'] loop
+    insert into settings (key, value) values ('pay_' || k, case when (p ->> k)::boolean then '1' else '' end)
+    on conflict (key) do update set value = excluded.value;
+  end loop;
+end $$;
+
+-- الزبون ما قدرش يدفع: يكمّل بالدفع عند الاستلام، والطلب يولّي «جديد» طول
+create or replace function order_pay_cod(p_token uuid) returns void
+language plpgsql volatile security definer set search_path = public as $$
+declare v_id uuid;
+begin
+  update orders set payment_method = 'cod', status = 'new', payment_process_id = null, updated_at = now()
+  where public_token = p_token and status = 'awaiting_payment' and payment_status <> 'paid'
+  returning id into v_id;
+  if v_id is null then raise exception 'pay_not_awaiting'; end if;
+  perform push_notify(jsonb_build_object('orderId', v_id));
+end $$;
+
+-- ─── للدالة plutu-pay بس (service_role) ───
+
+-- الطلب اللي يستنى الدفع، بالمبلغ من قاعدة البيانات (مش من المتصفح)
+create or replace function pay_order(p_token uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('id', id, 'number', number, 'total', total, 'method', payment_method,
+           'processId', payment_process_id, 'attempts', payment_attempts,
+           -- Plutu يبي الرقم 09xxxxxxxx، واحنا نحفظوه 2189xxxxxxxx
+           'phone', '0' || substr(phone, 4))
+  from orders where public_token = p_token and status = 'awaiting_payment' and payment_status <> 'paid';
+$$;
+
+-- قبل كل نداء لـ Plutu: نسجلوا الطريقة ورقم العملية/الفاتورة، ونحسبوا المحاولة
+create or replace function pay_begin(p_order_id uuid, p_method text, p_process_id text, p_invoice text) returns void
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not payment_enabled(p_method) or p_method = 'cod' then raise exception 'payment_unavailable'; end if;
+  update orders set payment_method = p_method,
+    payment_process_id = coalesce(p_process_id, payment_process_id),
+    payment_invoice = coalesce(p_invoice, payment_invoice),
+    -- محاولة جديدة = كود جديد (سداد/ادفعلي) ولا مرة جديدة في صفحة البطاقة. التأكيد بالكود مش محاولة جديدة
+    payment_attempts = payment_attempts + case when p_invoice is null or p_method = 'local_card' then 1 else 0 end,
+    updated_at = now()
+  where id = p_order_id and status = 'awaiting_payment';
+  if not found then raise exception 'pay_not_awaiting'; end if;
+end $$;
+
+-- Plutu قال «تم». نتأكدوا من المبلغ، والطلب يولّي «جديد» ويجي الإشعار. مرتين = عادي (يرجع نفس الشي)
+create or replace function pay_mark_paid(p_invoice text, p_transaction text, p_amount numeric) returns uuid
+language plpgsql volatile security definer set search_path = public as $$
+declare o orders;
+begin
+  select * into o from orders where payment_invoice = p_invoice for update;
+  if not found then raise exception 'pay_not_found'; end if;
+  if o.payment_status = 'paid' then return o.public_token; end if;
+  if abs(o.total - p_amount) > 0.01 then raise exception 'pay_amount_mismatch'; end if;
+  update orders set payment_status = 'paid', payment_ref = left(coalesce(p_transaction, ''), 100),
+    payment_process_id = null,
+    status = case when status = 'awaiting_payment' then 'new' else status end, updated_at = now()
+  where id = o.id;
+  perform push_notify(jsonb_build_object('orderId', o.id));
+  return o.public_token;
+end $$;
+
+-- البطاقة رجعت من Plutu من غير دفع (لغاه ولا ما تمش): نحتاجوا الطلب باش نرجعوا الزبون لصفحته
+create or replace function pay_token_by_invoice(p_invoice text) returns uuid
+language sql stable security definer set search_path = public as $$
+  select public_token from orders where payment_invoice = p_invoice;
+$$;
+
 -- ════════════════ مين يقدر ينادي شن ════════════════
 
 revoke all on v_variant_stock, v_cards from anon, authenticated;
@@ -1026,7 +1119,7 @@ revoke execute on all functions in schema public from public, anon, authenticate
 grant execute on function
   get_settings(), get_home(), get_categories_tree(), get_category(text, text), get_product(text),
   search_products(text), get_cart(uuid[]), get_delivery(),
-  place_order(text, text, uuid, text, text, text, jsonb), get_order(uuid),
+  place_order(text, text, uuid, text, text, text, jsonb), get_order(uuid), order_pay_cod(uuid),
   get_offers(), get_cards(uuid[]), get_sitemap(), get_my_orders(uuid[]),
   is_admin(), admin_me()
 to anon, authenticated;
@@ -1042,7 +1135,7 @@ grant execute on function
   admin_reports(int), admin_save_settings(jsonb), admin_list_admins(), admin_add_admin(text, text, text),
   admin_remove_admin(uuid), admin_backup(),
   admin_push_status(), admin_push_setup(text, text, text), admin_push_subscribe(text, text, text, text),
-  admin_push_unsubscribe(text), admin_push_test()
+  admin_push_unsubscribe(text), admin_push_test(), admin_save_payments(jsonb)
 to authenticated;
 
 -- الدالة notify-new-order تدخل بمفتاح service_role (Supabase يعطيهولها بروحه، ما نحطوهش في أي مكان)
@@ -1050,6 +1143,8 @@ do $$
 begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
     grant execute on function push_claim(uuid, boolean), push_forget(text[]) to service_role;
+    grant execute on function pay_order(uuid), pay_begin(uuid, text, text, text), pay_mark_paid(text, text, numeric),
+      pay_token_by_invoice(text) to service_role;
   end if;
 end $$;
 

@@ -12,7 +12,10 @@ export type ProductCardDTO = {
   isNew: boolean;
 };
 
-export type StoreSettings = Partial<Record<"whatsapp" | "phone" | "address" | "instagram" | "facebook", string>>;
+// pay_sadad وpay_edfali وpay_local_card: "1" لو الطريقة شغالة (من الإعدادات)
+export type StoreSettings = Partial<
+  Record<"whatsapp" | "phone" | "address" | "instagram" | "facebook" | "pay_sadad" | "pay_edfali" | "pay_local_card", string>
+>;
 
 export type BannerDTO = { id: string; title: string; subtitle: string; image: string | null; link: string | null; bgColor: string };
 

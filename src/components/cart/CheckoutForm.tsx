@@ -12,7 +12,8 @@ import { useRpc } from "@/lib/use-rpc";
 import { formatLYD } from "@/lib/money";
 import { displayPhone, normalizeLibyanPhone } from "@/lib/libyan-phone";
 import { orderHref } from "@/lib/links";
-import { PAYMENT_OPTIONS } from "@/lib/payment-methods";
+import { paymentOptions } from "@/lib/payment-methods";
+import { useStoreSettings } from "@/lib/store-settings";
 import { KEYS, rememberOrder, useStored, writeStored, type SavedCustomer } from "@/lib/device-storage";
 import { useCart } from "./CartProvider";
 import { ErrorBox, Loading } from "../DataState";
@@ -32,6 +33,7 @@ export function CheckoutForm() {
   const [done, setDone] = useState(false);
   // الاسم والرقم من آخر طلب، باش الزبون ما يعاودش يكتبهم
   const [saved, , savedReady] = useStored<SavedCustomer>(KEYS.customer, NO_CUSTOMER);
+  const options = paymentOptions(useStoreSettings());
 
   if (!ready || !savedReady || (!regions.data && !regions.error)) return <Loading />;
   if (regions.error) return <ErrorBox message={regions.error} onRetry={regions.reload} />;
@@ -129,12 +131,12 @@ export function CheckoutForm() {
 
         <fieldset className="card space-y-2 p-4">
           <legend className="px-1 font-black">{texts.checkout.paymentMethod}</legend>
-          {PAYMENT_OPTIONS.map((p) => (
+          {options.map((p) => (
             <label
               key={p.method}
-              className={`flex items-center gap-3 rounded-xl border p-3 ${p.enabled ? "cursor-pointer border-line has-[:checked]:border-brand has-[:checked]:bg-brand-soft" : "border-dashed border-line opacity-55"}`}
+              className="flex cursor-pointer items-center gap-3 rounded-xl border border-line p-3 has-[:checked]:border-brand has-[:checked]:bg-brand-soft"
             >
-              <input type="radio" name="paymentMethod" value={p.method} disabled={!p.enabled} defaultChecked={p.method === "cod"} className="size-5 accent-[var(--brand)]" />
+              <input type="radio" name="paymentMethod" value={p.method} defaultChecked={p.method === "cod"} className="size-5 accent-[var(--brand)]" />
               <span className="font-bold">{p.label}</span>
               <span className="ms-auto text-xs text-muted">{p.hint}</span>
             </label>
