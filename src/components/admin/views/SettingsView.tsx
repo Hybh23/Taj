@@ -1,6 +1,6 @@
 "use client";
 
-// الإعدادات: إشعارات الطلبات، بيانات المحل، النسخة الاحتياطية، كلمة السر، وحسابات الإدارة
+// الإعدادات: إشعارات الطلبات، إضافة منتجات من إكسل، بيانات المحل، النسخة الاحتياطية، كلمة السر، وحسابات الإدارة
 
 import { fill, texts } from "@/texts";
 import { rpc, supabase } from "@/lib/supabase";
@@ -11,6 +11,7 @@ import { ConfirmButton } from "../ConfirmButton";
 import { Badge, PageHeader } from "../AdminUI";
 import { useAdmin } from "../AdminGate";
 import { PushNotifications } from "../PushNotifications";
+import { ProductImport } from "../ProductImport";
 import { ErrorBox, Loading } from "../../DataState";
 
 type AdminRow = { userId: string; name: string; role: "owner" | "staff"; email: string; isMe: boolean };
@@ -63,6 +64,7 @@ export function SettingsView() {
 
       {/* فوق الكل: أول حاجة خالي يحتاجها من الموبايل */}
       <PushNotifications />
+      <ProductImport />
 
       {owner && (
         <ActionForm action={saveSettings} onSuccess={settings.reload} className="card grid gap-3 p-4 sm:grid-cols-2">

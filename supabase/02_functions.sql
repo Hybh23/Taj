@@ -544,6 +544,119 @@ begin
   where id = p_id;
 end $$;
 
+-- ─── استيراد منتجات من ملف إكسل ───
+-- المتصفح يقرا الملف ويجمّع السطور (كل سطر = خيار، والسطور بنفس الاسم = منتج واحد)، ويبعتهم هني دفعات.
+
+-- القسم في الملف: slug، ولا «الأب / الابن» (زي «العناية بالوجه / مرطب»)، ولا الاسم بروحه لو مش مكرر
+create or replace function import_find_category(p text) returns uuid
+language plpgsql stable security definer set search_path = public as $$
+declare v text := trim(coalesce(p, '')); r uuid[];
+begin
+  if v = '' then return null; end if;
+  select array_agg(id) into r from categories where slug = lower(v);
+  if r is not null then return r[1]; end if;
+  if position('/' in v) > 0 then
+    select array_agg(c.id) into r from categories c join categories pr on pr.id = c.parent_id
+    where pr.name = trim(split_part(v, '/', 1)) and c.name = trim(substr(v, position('/' in v) + 1));
+    if r is not null then return r[1]; end if;
+  end if;
+  -- «مرطب» فيه اثنين (وجه وجسم)، فالاسم بروحه يصلح بس لو مش مكرر
+  select array_agg(id) into r from categories where name = v;
+  return case when array_length(r, 1) = 1 then r[1] end;
+end $$;
+
+-- كل منتج في block بروحه: لو واحد فيه غلطة يتسجل في errors والباقي يكمّلوا.
+-- p_update = false: المنتج اللي اسمه موجود قبل نتخطوه. true: نحدّثوا سعره وتوفره ونزيدوا الخيارات الجديدة
+create or replace function admin_import_products(p_items jsonb, p_update boolean default false) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  it jsonb; v jsonb; v_cat uuid; v_pid uuid; v_vid uuid; v_base text; v_slug text; n int; v_order int;
+  v_img text; v_new boolean;
+  v_created int := 0; v_updated int := 0; v_skipped jsonb := '[]'; v_errors jsonb := '[]';
+begin
+  perform require_admin();
+  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 500 then raise exception 'import_invalid'; end if;
+
+  for it in select * from jsonb_array_elements(p_items) loop
+    begin
+      if length(trim(coalesce(it ->> 'name', ''))) < 2 then raise exception 'product_name_required'; end if;
+      if jsonb_typeof(it -> 'variants') <> 'array' or jsonb_array_length(it -> 'variants') = 0 then raise exception 'variant_required'; end if;
+      if (select count(distinct lower(trim(coalesce(x ->> 'name', '')))) <> count(*) from jsonb_array_elements(it -> 'variants') x) then
+        raise exception 'variant_duplicate';
+      end if;
+      for v in select * from jsonb_array_elements(it -> 'variants') loop
+        if (v ->> 'price') is null or (v ->> 'price')::numeric < 0 then raise exception 'price_invalid'; end if;
+        if nullif(v ->> 'salePrice', '') is not null and (v ->> 'salePrice')::numeric >= (v ->> 'price')::numeric then
+          raise exception 'sale_price_invalid';
+        end if;
+      end loop;
+
+      v_cat := import_find_category(it ->> 'category');
+      if v_cat is null and trim(coalesce(it ->> 'category', '')) <> '' then raise exception 'import_category'; end if;
+
+      select id into v_pid from products where lower(trim(name)) = lower(trim(it ->> 'name')) order by created_at limit 1;
+      v_new := v_pid is null;
+      if not v_new and not p_update then
+        v_skipped := v_skipped || to_jsonb(trim(it ->> 'name'));
+        continue;
+      end if;
+
+      if v_new then
+        if v_cat is null then raise exception 'import_category'; end if;
+        v_base := slugify(it ->> 'name'); v_slug := v_base; n := 1;
+        while exists (select 1 from products where slug = v_slug) loop n := n + 1; v_slug := v_base || '-' || n; end loop;
+        insert into products (name, slug, description, category_id, is_featured)
+        values (left(trim(it ->> 'name'), 200), v_slug, left(coalesce(it ->> 'description', ''), 5000), v_cat,
+                coalesce((it ->> 'featured')::boolean, false))
+        returning id into v_pid;
+      else
+        -- الخانات الفاضية في الملف ما تمسحش اللي موجود
+        update products set
+          description = coalesce(nullif(left(it ->> 'description', 5000), ''), description),
+          category_id = coalesce(v_cat, category_id),
+          is_featured = coalesce((it ->> 'featured')::boolean, is_featured),
+          updated_at = now()
+        where id = v_pid;
+      end if;
+
+      select coalesce(max(sort_order) + 1, 0) into v_order from product_variants where product_id = v_pid;
+      for v in select * from jsonb_array_elements(it -> 'variants') loop
+        select id into v_vid from product_variants
+        where product_id = v_pid and lower(trim(name)) = lower(trim(coalesce(v ->> 'name', '')));
+        if v_vid is null then
+          insert into product_variants (product_id, name, price, sale_price, barcode, sort_order, is_available)
+          values (v_pid, left(trim(coalesce(v ->> 'name', '')), 100), (v ->> 'price')::numeric, nullif(v ->> 'salePrice', '')::numeric,
+                  nullif(trim(v ->> 'barcode'), ''), v_order, coalesce((v ->> 'isAvailable')::boolean, true));
+          v_order := v_order + 1;
+        else
+          update product_variants set price = (v ->> 'price')::numeric, sale_price = nullif(v ->> 'salePrice', '')::numeric,
+            sale_ends_at = null, barcode = coalesce(nullif(trim(v ->> 'barcode'), ''), barcode),
+            is_available = coalesce((v ->> 'isAvailable')::boolean, is_available)
+          where id = v_vid;
+        end if;
+      end loop;
+
+      -- الصور (روابط) نحطوها بس لو المنتج ما عندهش صور، باش ما نخربوش صور رفعها خالي بيده
+      if not exists (select 1 from product_images where product_id = v_pid) then
+        n := 0;
+        for v_img in select jsonb_array_elements_text(coalesce(it -> 'images', '[]')) loop
+          if v_img ~ '^https://[^ ]+$' and n < 10 then
+            insert into product_images (product_id, url, sort_order) values (v_pid, left(v_img, 1000), n);
+            n := n + 1;
+          end if;
+        end loop;
+      end if;
+
+      -- العدادات في الآخر: لو صار خطأ فوق، الـ block يرجّع كل شي، فما نحسبوهش
+      if v_new then v_created := v_created + 1; else v_updated := v_updated + 1; end if;
+    exception when others then
+      v_errors := v_errors || jsonb_build_object('row', it -> 'row', 'name', it ->> 'name', 'error', sqlerrm);
+    end;
+  end loop;
+
+  return jsonb_build_object('created', v_created, 'updated', v_updated, 'skipped', v_skipped, 'errors', v_errors);
+end $$;
+
 -- ─── الأقسام ───
 create or replace function admin_categories() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
@@ -921,7 +1034,7 @@ to anon, authenticated;
 -- لوحة التحكم (كل دالة تتأكد بروحها إن اللي داخل أدمن)
 grant execute on function
   admin_dashboard(), admin_orders(text, text), admin_order(uuid), admin_update_order(uuid, text, text, text),
-  admin_form_options(), admin_products(text, uuid, text), admin_product(uuid), admin_save_product(jsonb),
+  admin_form_options(), admin_products(text, uuid, text), admin_product(uuid), admin_save_product(jsonb), admin_import_products(jsonb, boolean),
   admin_delete_product(uuid), admin_add_images(uuid, text[]), admin_delete_image(uuid), admin_cover_image(uuid),
   admin_categories(), admin_save_category(jsonb), admin_delete_category(uuid),
   admin_banners(), admin_save_banner(jsonb), admin_delete_banner(uuid),
