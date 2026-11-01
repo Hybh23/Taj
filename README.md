@@ -153,7 +153,7 @@ npm run lint
 | `src/lib/site.ts` | رابط الموقع (نبدله هني لو ربطنا دومين خاص) |
 | `src/lib/device-storage.ts` | اللي نحفظوه في موبايل الزبون: المفضلة، طلباته، اسمه ورقمه |
 | `worker/index.js` | الـ Worker متاع صفحة المنتج والـ sitemap |
-| `public/` | أيقونات التطبيق وصورة المشاركة (`og.png`)، و`sw.js` اللي يستقبل الإشعارات |
+| `public/` | أيقونات التطبيق وصورة المشاركة (`share.jpg`)، و`sw.js` اللي يستقبل الإشعارات |
 | `supabase/functions/notify-new-order/` | الدالة اللي تبعت إشعار الطلب الجديد |
 | `supabase/functions/plutu-pay/` | الدفع الإلكتروني (Plutu) |
 | `src/lib/push.ts` | تفعيل الإشعارات من لوحة التحكم |
