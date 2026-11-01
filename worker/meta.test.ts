@@ -88,9 +88,9 @@ describe("metaTags", () => {
     expect(html.match(/<\/script>/g)).toHaveLength(1);
   });
 
-  it("من غير صورة ياخذ og.png الافتراضية", () => {
+  it("من غير صورة ياخذ صورة المشاركة الافتراضية", () => {
     const html = metaTags({ ...categoryMeta({ category: { name: "a", slug: "a" } }, url), image: undefined });
-    expect(html).toContain('<meta property="og:image" content="https://taj.example/og.png">');
+    expect(html).toContain('<meta property="og:image" content="https://taj.example/share.jpg">');
   });
 });
 

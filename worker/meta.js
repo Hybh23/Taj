@@ -6,6 +6,7 @@
 // فنختبروها بروحها في worker/meta.test.ts. اللي يجيب البيانات ويركّبها في الصفحة هو worker/index.js.
 
 import { fill, texts } from "../src/texts";
+import { SHARE_IMAGE } from "../src/lib/site";
 
 export function productMeta(p, url) {
   const variants = p.variants || [];
@@ -65,7 +66,7 @@ export function metaTags(m) {
     `<meta property="og:title" content="${esc(m.title)}">`,
     `<meta property="og:description" content="${esc(m.description)}">`,
     `<meta property="og:url" content="${esc(m.url)}">`,
-    m.image ? `<meta property="og:image" content="${esc(m.image)}">` : `<meta property="og:image" content="${esc(new URL("/og.png", m.url).href)}">`,
+    m.image ? `<meta property="og:image" content="${esc(m.image)}">` : `<meta property="og:image" content="${esc(new URL(SHARE_IMAGE, m.url).href)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     // < داخل JSON يتحول لـ \u003c، وإلا اسم منتج فيه </script> يقفل السكربت ويفتح باب لكود غريب
     m.ld ? `<script type="application/ld+json">${JSON.stringify(m.ld).replace(/</g, "\\u003c")}</script>` : "",
