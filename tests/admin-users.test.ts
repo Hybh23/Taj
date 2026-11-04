@@ -1,22 +1,25 @@
-// الدالة admin-users: المدير بس يزيد حسابات، واسم المستخدم يتحول لنفس الإيميل الداخلي اللي يدخل بيه
+// الدالة admin-users: الدخول بالاسم، وكلمة سر جديدة (المدير بس، ومدير النظام ما يتلمسش)
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { handle, usernameEmail } from "../supabase/functions/admin-users/index";
-import { loginEmail } from "../src/lib/admin-username";
+import { handle } from "../supabase/functions/admin-users/index";
 
 const env = { get: (k: string) => ({ SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_ROLE_KEY: "service" })[k] };
 const OWNER = "11111111-1111-1111-1111-111111111111";
+const STAFF = "33333333-3333-3333-3333-333333333333";
+const SYSTEM = "44444444-4444-4444-4444-444444444444";
 type Call = { url: string; method: string; body: string };
 
-function fake(role: string | null, opts: { taken?: boolean } = {}) {
+function fake(role: string | null) {
   const calls: Call[] = [];
   vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
     calls.push({ url, method: init.method ?? "GET", body: String(init.body ?? "") });
+    if (url.endsWith("/rpc/admin_login_email")) return Response.json(JSON.parse(String(init.body)).p_name === "خالد" ? "k@x.ly" : null);
+    if (url.includes("/auth/v1/token"))
+      return JSON.parse(String(init.body)).password === "good-pass" ? Response.json({ access_token: "a", refresh_token: "r" }) : new Response("{}", { status: 400 });
     if (url.endsWith("/auth/v1/user")) return (init.headers as Record<string, string>).Authorization === "Bearer good" ? Response.json({ id: OWNER }) : new Response("", { status: 401 });
     if (url.includes("/rest/v1/admins?user_id=eq." + OWNER)) return Response.json(role ? [{ role }] : []);
-    if (url.includes("/rest/v1/admins?user_id=eq.")) return Response.json([{ user_id: "x" }]);
-    if (url.endsWith("/auth/v1/admin/users") && init.method === "POST")
-      return opts.taken ? new Response('{"msg":"A user with this email address has already been registered"}', { status: 422 }) : Response.json({ id: "22222222-2222-2222-2222-222222222222" });
-    return new Response(null, { status: 201 });
+    if (url.includes("/rest/v1/admins?user_id=eq." + SYSTEM)) return Response.json([{ is_system: true }]);
+    if (url.includes("/rest/v1/admins?user_id=eq.")) return Response.json([{ is_system: false }]);
+    return new Response("{}", { status: 200 });
   });
   return calls;
 }
@@ -26,40 +29,38 @@ const post = (body: object, token = "good") =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe("admin-users", () => {
-  it("نفس الإيميل الداخلي اللي تستعمله صفحة الدخول", () => {
-    for (const u of ["khaled", "Khaled", "خالد", "محمد علي"]) expect(usernameEmail(u)).toBe(loginEmail(u));
-    expect(usernameEmail("a b@c")).toBeNull();
+  it("الدخول بالاسم يرجع جلسة، والإيميل ما يطلعش", async () => {
+    const calls = fake(null);
+    const r = await post({ action: "login", name: "خالد", password: "good-pass" }, "");
+    const out = await r.json();
+    expect(out).toEqual({ access_token: "a", refresh_token: "r" });
+    expect(JSON.stringify(out)).not.toContain("k@x.ly");
+    expect(JSON.parse(calls.find((c) => c.url.includes("/token"))!.body)).toEqual({ email: "k@x.ly", password: "good-pass" });
   });
 
-  it("المدير يزيد حساب باسم مستخدم، ويتسجل أدمن", async () => {
+  it("اسم غلط ولا كلمة سر غلط: نفس الرد", async () => {
+    fake(null);
+    const a = await post({ action: "login", name: "مش موجود", password: "good-pass" }, "");
+    const b = await post({ action: "login", name: "خالد", password: "bad" }, "");
+    expect([a.status, b.status]).toEqual([401, 401]);
+    expect(await a.json()).toEqual(await b.json());
+  });
+
+  it("كلمة سر جديدة: المدير بس", async () => {
     const calls = fake("owner");
-    const r = await post({ action: "create", name: "خالد", username: "خالد", password: "12345678", role: "owner" });
-    expect(await r.json()).toEqual({ ok: true });
-    const created = JSON.parse(calls.find((c) => c.url.endsWith("/auth/v1/admin/users"))!.body);
-    expect(created).toMatchObject({ email: loginEmail("خالد"), password: "12345678", email_confirm: true });
-    const admin = JSON.parse(calls.find((c) => c.url.endsWith("/rest/v1/admins") && c.method === "POST")!.body);
-    expect(admin).toMatchObject({ user_id: "22222222-2222-2222-2222-222222222222", name: "خالد", role: "owner" });
-  });
-
-  it("الموظف ولا اللي مش داخل ما يقدروش", async () => {
-    fake("staff");
-    expect((await post({ action: "create", username: "x1", password: "12345678" })).status).toBe(403);
-    fake("owner");
-    expect((await post({ action: "create", username: "x1", password: "12345678" }, "bad")).status).toBe(401);
-  });
-
-  it("اسم مستعمل، وكلمة سر قصيرة", async () => {
-    fake("owner", { taken: true });
-    expect(await (await post({ action: "create", username: "khaled", password: "12345678" })).json()).toEqual({ error: "admin_username_taken" });
-    expect(await (await post({ action: "create", username: "khaled", password: "123" })).json()).toEqual({ error: "admin_password_short" });
-  });
-
-  it("كلمة سر جديدة لحساب أدمن", async () => {
-    const calls = fake("owner");
-    const r = await post({ action: "password", userId: "33333333-3333-3333-3333-333333333333", password: "newpass99" });
-    expect(await r.json()).toEqual({ ok: true });
+    expect(await (await post({ action: "password", userId: STAFF, password: "newpass99" })).json()).toEqual({ ok: true });
     const put = calls.find((c) => c.method === "PUT")!;
-    expect(put.url).toBe("https://db.test/auth/v1/admin/users/33333333-3333-3333-3333-333333333333");
-    expect(JSON.parse(put.body)).toEqual({ password: "newpass99" });
+    expect(put.url).toBe(`https://db.test/auth/v1/admin/users/${STAFF}`);
+    fake("staff");
+    expect((await post({ action: "password", userId: STAFF, password: "newpass99" })).status).toBe(403);
+    fake("owner");
+    expect((await post({ action: "password", userId: STAFF, password: "newpass99" }, "bad")).status).toBe(401);
+  });
+
+  it("مدير النظام ما تتبدلش كلمة سره، وكلمة السر القصيرة لا", async () => {
+    const calls = fake("owner");
+    expect((await post({ action: "password", userId: SYSTEM, password: "newpass99" })).status).toBe(403);
+    expect(calls.some((c) => c.method === "PUT")).toBe(false);
+    expect(await (await post({ action: "password", userId: STAFF, password: "123" })).json()).toEqual({ error: "admin_password_short" });
   });
 });

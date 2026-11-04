@@ -1,12 +1,12 @@
 "use client";
 
 // دخول لوحة التحكم بحساب Supabase Auth. بعد الدخول نتأكد إن الحساب مسجل كأدمن.
-// الخانة تقبل اسم المستخدم (نحولوه للإيميل الداخلي في admin-username.ts) ولا الإيميل للحسابات القديمة.
+// الخانة تاخذ الاسم (الدالة admin-users تلقى الإيميل)، ولو فيها @ ندخلوا بالإيميل طول.
 
 import { texts } from "@/texts";
 import { useRouter } from "next/navigation";
 import { rpc, supabase } from "@/lib/supabase";
-import { loginEmail } from "@/lib/admin-username";
+import { loginByName } from "@/lib/admin-users";
 import { Logo } from "../Logo";
 import { Copyright } from "../Copyright";
 import { ActionForm, Submit, attempt, str } from "./ActionForm";
@@ -16,8 +16,14 @@ export function LoginForm() {
 
   const login = async (_prev: unknown, form: FormData) =>
     attempt(async () => {
-      const { error } = await supabase.auth.signInWithPassword({ email: loginEmail(str(form, "email")), password: String(form.get("password") ?? "") });
-      if (error) throw new Error(texts.admin.login.wrong);
+      const login = str(form, "email");
+      const password = String(form.get("password") ?? "");
+      if (login.includes("@")) {
+        const { error } = await supabase.auth.signInWithPassword({ email: login, password });
+        if (error) throw new Error(texts.admin.login.wrong);
+      } else {
+        await loginByName(login, password);
+      }
       const me = await rpc("admin_me");
       if (!me) {
         await supabase.auth.signOut();

@@ -18,8 +18,16 @@ create table if not exists admins (
   user_id uuid primary key references auth.users (id) on delete cascade,
   name text not null default 'المدير',
   role text not null default 'owner' check (role in ('owner', 'staff')),
+  -- مدير النظام: حسابي أنا، ما يتحذفش وما يتبدلش من اللوحة حتى من مدير ثاني
+  is_system boolean not null default false,
   created_at timestamptz not null default now()
 );
+alter table admins add column if not exists is_system boolean not null default false;
+
+-- الدخول بالاسم، فالاسم لازم ما يتكررش (من غير فرق بين كبير وصغير ولا فراغات زايدة)
+create or replace function admin_name_key(p text) returns text
+language sql immutable as $$ select lower(regexp_replace(btrim(p), '\s+', ' ', 'g')) $$;
+create unique index if not exists admins_name_key on admins (admin_name_key(name));
 
 -- ─── المنتجات والأقسام ──────────────────────────
 create table if not exists categories (
