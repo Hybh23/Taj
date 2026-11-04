@@ -14,10 +14,9 @@ import { PushNotifications } from "../PushNotifications";
 import { ProductImport } from "../ProductImport";
 import { PaymentSettings } from "../PaymentSettings";
 import { callAdminUsers } from "@/lib/admin-users";
-import { usernameOf } from "@/lib/admin-username";
 import { ErrorBox, Loading } from "../../DataState";
 
-type AdminRow = { userId: string; name: string; role: "owner" | "staff"; email: string; isMe: boolean };
+type AdminRow = { userId: string; name: string; role: "owner" | "staff"; isSystem: boolean; isMe: boolean };
 
 const saveSettings = (_: unknown, form: FormData) =>
   attempt(async () => {
@@ -36,11 +35,10 @@ const changePassword = (_: unknown, form: FormData) =>
     return texts.admin.settings.passwordChanged;
   });
 
-// حساب جديد: الاسم هو نفسه اللي يدخل بيه، باش ما يكتبش حاجتين
+// الحساب يتعمل في Supabase (إيميل وكلمة سر)، وهني نربطوه باسم يدخل بيه
 const addAdmin = (_: unknown, form: FormData) =>
   attempt(async () => {
-    const name = str(form, "name");
-    await callAdminUsers({ action: "create", name, username: name, password: String(form.get("password") ?? ""), role: str(form, "role") });
+    await rpc("admin_add_admin", { p_email: str(form, "email"), p_name: str(form, "name"), p_role: str(form, "role") });
     return texts.admin.settings.adminAdded;
   });
 
@@ -116,12 +114,15 @@ export function SettingsView() {
           <ul className="mb-4 divide-y divide-line text-sm">
             {admins.data?.map((a) => (
               <li key={a.userId} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
-                <span className="font-bold">{a.name}</span>
-                {/* الحسابات الجديدة الاسم هو الدخول، فما نوريوش الإيميل الداخلي. القديمة نوريوا إيميلها */}
-                {!usernameOf(a.email) && <span dir="ltr" className="min-w-0 truncate text-muted">{a.email}</span>}
-                <Badge tone={a.role === "owner" ? "brand" : "default"}>{a.role === "owner" ? texts.admin.settings.owner : texts.admin.settings.staff}</Badge>
-                <button onClick={() => resetPassword(a)} className="ms-auto text-xs font-bold text-brand">{texts.admin.settings.resetPassword}</button>
-                {!a.isMe && (
+                <span className="font-bold" dir="auto">{a.name}</span>
+                <Badge tone={a.role === "owner" ? "brand" : "default"}>
+                  {a.isSystem ? texts.admin.settings.system : a.role === "owner" ? texts.admin.settings.owner : texts.admin.settings.staff}
+                </Badge>
+                {/* حساب مدير النظام ما يتلمسش من هني */}
+                {!a.isSystem && !a.isMe && (
+                  <button onClick={() => resetPassword(a)} className="ms-auto text-xs font-bold text-brand">{texts.admin.settings.resetPassword}</button>
+                )}
+                {!a.isSystem && !a.isMe && (
                   <ConfirmButton
                     action={async () => {
                       await rpc("admin_remove_admin", { p_user_id: a.userId });
@@ -136,10 +137,9 @@ export function SettingsView() {
               </li>
             ))}
           </ul>
-          <p className="mb-2 text-xs text-muted">{texts.admin.settings.addHelp}</p>
           <ActionForm action={addAdmin} onSuccess={admins.reload} resetOnSuccess className="grid gap-3 rounded-xl bg-surface p-3 sm:grid-cols-2">
-            <label><span className="label text-xs">{texts.admin.settings.loginName}</span><input name="name" dir="auto" className="input" placeholder={texts.admin.settings.usernamePlaceholder} maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" required /></label>
-            <label className="sm:col-span-2"><span className="label text-xs">{texts.admin.settings.newAdminPassword}</span><input name="password" type="text" dir="ltr" className="input" minLength={8} autoComplete="new-password" /></label>
+            <label><span className="label text-xs">{texts.admin.settings.name}</span><input name="name" dir="auto" className="input" maxLength={40} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" required /></label>
+            <label><span className="label text-xs">{texts.admin.settings.email}</span><input name="email" type="email" dir="ltr" className="input" autoComplete="off" required /></label>
             <label className="sm:col-span-2">
               <span className="label text-xs">{texts.admin.settings.role}</span>
               <select name="role" className="input">

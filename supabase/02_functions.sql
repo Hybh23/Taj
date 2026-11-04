@@ -841,7 +841,7 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   perform require_admin(true);
   return (select coalesce(jsonb_agg(jsonb_build_object('userId', a.user_id, 'name', a.name, 'role', a.role,
-            'email', u.email, 'isMe', a.user_id = auth.uid()) order by a.created_at), '[]')
+            'isSystem', a.is_system, 'isMe', a.user_id = auth.uid()) order by a.created_at), '[]')
           from admins a join auth.users u on u.id = a.user_id);
 end $$;
 
@@ -853,16 +853,28 @@ begin
   perform require_admin(true);
   select id into uid from auth.users where lower(email) = lower(trim(p_email));
   if uid is null then raise exception 'admin_user_not_found'; end if;
-  insert into admins (user_id, name, role) values (uid, coalesce(nullif(trim(p_name), ''), 'موظف'),
+  if exists (select 1 from admins where user_id = uid and is_system) then raise exception 'cannot_edit_system'; end if;
+  if nullif(trim(p_name), '') is null then raise exception 'name_required'; end if;
+  insert into admins (user_id, name, role) values (uid, regexp_replace(btrim(p_name), '\s+', ' ', 'g'),
     case when p_role = 'owner' then 'owner' else 'staff' end)
   on conflict (user_id) do update set name = excluded.name, role = excluded.role;
+exception when unique_violation then raise exception 'admin_name_taken';
 end $$;
+
+-- الدخول بالاسم: الدالة admin-users بس (service_role) تجيب الإيميل، باش الإيميلات ما تطلعش لحد
+create or replace function admin_login_email(p_name text) returns text
+language sql stable security definer set search_path = public as $$
+  select u.email from admins a join auth.users u on u.id = a.user_id
+  where admin_name_key(a.name) = admin_name_key(p_name)
+$$;
+revoke execute on function admin_login_email(text) from public, anon, authenticated;
 
 create or replace function admin_remove_admin(p_user_id uuid) returns void
 language plpgsql volatile security definer set search_path = public as $$
 begin
   perform require_admin(true);
   if p_user_id = auth.uid() then raise exception 'cannot_remove_self'; end if;
+  if exists (select 1 from admins where user_id = p_user_id and is_system) then raise exception 'cannot_edit_system'; end if;
   delete from admins where user_id = p_user_id;
 end $$;
 
@@ -1145,6 +1157,7 @@ begin
     grant execute on function push_claim(uuid, boolean), push_forget(text[]) to service_role;
     grant execute on function pay_order(uuid), pay_begin(uuid, text, text, text), pay_mark_paid(text, text, numeric),
       pay_token_by_invoice(text) to service_role;
+    grant execute on function admin_login_email(text) to service_role;
   end if;
 end $$;
 
