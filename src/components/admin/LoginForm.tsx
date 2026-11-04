@@ -1,10 +1,12 @@
 "use client";
 
 // دخول لوحة التحكم بحساب Supabase Auth. بعد الدخول نتأكد إن الحساب مسجل كأدمن.
+// الخانة تقبل اسم المستخدم (نحولوه للإيميل الداخلي في admin-username.ts) ولا الإيميل للحسابات القديمة.
 
 import { texts } from "@/texts";
 import { useRouter } from "next/navigation";
 import { rpc, supabase } from "@/lib/supabase";
+import { loginEmail } from "@/lib/admin-username";
 import { Logo } from "../Logo";
 import { Copyright } from "../Copyright";
 import { ActionForm, Submit, attempt, str } from "./ActionForm";
@@ -14,7 +16,7 @@ export function LoginForm() {
 
   const login = async (_prev: unknown, form: FormData) =>
     attempt(async () => {
-      const { error } = await supabase.auth.signInWithPassword({ email: str(form, "email"), password: String(form.get("password") ?? "") });
+      const { error } = await supabase.auth.signInWithPassword({ email: loginEmail(str(form, "email")), password: String(form.get("password") ?? "") });
       if (error) throw new Error(texts.admin.login.wrong);
       const me = await rpc("admin_me");
       if (!me) {
@@ -35,7 +37,7 @@ export function LoginForm() {
         <ActionForm action={login} className="space-y-4">
           <div>
             <label className="label" htmlFor="email">{texts.admin.login.email}</label>
-            <input id="email" name="email" type="email" className="input" dir="ltr" autoComplete="username" required />
+            <input id="email" name="email" type="text" className="input" dir="auto" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required />
           </div>
           <div>
             <label className="label" htmlFor="password">{texts.admin.login.password}</label>
