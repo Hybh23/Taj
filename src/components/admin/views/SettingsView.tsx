@@ -36,15 +36,11 @@ const changePassword = (_: unknown, form: FormData) =>
     return texts.admin.settings.passwordChanged;
   });
 
-// حساب جديد باسم مستخدم وكلمة سر. لو كتب إيميل، يعني حساب موجود قبل في Supabase، فنعطيوه صلاحية بس
+// حساب جديد: الاسم هو نفسه اللي يدخل بيه، باش ما يكتبش حاجتين
 const addAdmin = (_: unknown, form: FormData) =>
   attempt(async () => {
-    const login = str(form, "username");
-    if (login.includes("@")) {
-      await rpc("admin_add_admin", { p_email: login, p_name: str(form, "name"), p_role: str(form, "role") });
-    } else {
-      await callAdminUsers({ action: "create", name: str(form, "name"), username: login, password: String(form.get("password") ?? ""), role: str(form, "role") });
-    }
+    const name = str(form, "name");
+    await callAdminUsers({ action: "create", name, username: name, password: String(form.get("password") ?? ""), role: str(form, "role") });
     return texts.admin.settings.adminAdded;
   });
 
@@ -121,8 +117,8 @@ export function SettingsView() {
             {admins.data?.map((a) => (
               <li key={a.userId} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
                 <span className="font-bold">{a.name}</span>
-                {/* الحسابات الجديدة نوريوا اسم المستخدم، مش الإيميل الداخلي */}
-                <span dir="auto" className="min-w-0 truncate text-muted">{usernameOf(a.email) ?? a.email}</span>
+                {/* الحسابات الجديدة الاسم هو الدخول، فما نوريوش الإيميل الداخلي. القديمة نوريوا إيميلها */}
+                {!usernameOf(a.email) && <span dir="ltr" className="min-w-0 truncate text-muted">{a.email}</span>}
                 <Badge tone={a.role === "owner" ? "brand" : "default"}>{a.role === "owner" ? texts.admin.settings.owner : texts.admin.settings.staff}</Badge>
                 <button onClick={() => resetPassword(a)} className="ms-auto text-xs font-bold text-brand">{texts.admin.settings.resetPassword}</button>
                 {!a.isMe && (
@@ -142,8 +138,7 @@ export function SettingsView() {
           </ul>
           <p className="mb-2 text-xs text-muted">{texts.admin.settings.addHelp}</p>
           <ActionForm action={addAdmin} onSuccess={admins.reload} resetOnSuccess className="grid gap-3 rounded-xl bg-surface p-3 sm:grid-cols-2">
-            <label><span className="label text-xs">{texts.admin.settings.name}</span><input name="name" className="input" required /></label>
-            <label><span className="label text-xs">{texts.admin.settings.username}</span><input name="username" dir="auto" className="input" placeholder={texts.admin.settings.usernamePlaceholder} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" required /></label>
+            <label><span className="label text-xs">{texts.admin.settings.loginName}</span><input name="name" dir="auto" className="input" placeholder={texts.admin.settings.usernamePlaceholder} maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" required /></label>
             <label className="sm:col-span-2"><span className="label text-xs">{texts.admin.settings.newAdminPassword}</span><input name="password" type="text" dir="ltr" className="input" minLength={8} autoComplete="new-password" /></label>
             <label className="sm:col-span-2">
               <span className="label text-xs">{texts.admin.settings.role}</span>
