@@ -13,6 +13,8 @@ import { useAdmin } from "../AdminGate";
 import { PushNotifications } from "../PushNotifications";
 import { ProductImport } from "../ProductImport";
 import { PaymentSettings } from "../PaymentSettings";
+import { callAdminUsers } from "@/lib/admin-users";
+import { usernameOf } from "@/lib/admin-username";
 import { ErrorBox, Loading } from "../../DataState";
 
 type AdminRow = { userId: string; name: string; role: "owner" | "staff"; email: string; isMe: boolean };
@@ -34,11 +36,28 @@ const changePassword = (_: unknown, form: FormData) =>
     return texts.admin.settings.passwordChanged;
   });
 
+// حساب جديد باسم مستخدم وكلمة سر. لو كتب إيميل، يعني حساب موجود قبل في Supabase، فنعطيوه صلاحية بس
 const addAdmin = (_: unknown, form: FormData) =>
   attempt(async () => {
-    await rpc("admin_add_admin", { p_email: str(form, "email"), p_name: str(form, "name"), p_role: str(form, "role") });
+    const login = str(form, "username");
+    if (login.includes("@")) {
+      await rpc("admin_add_admin", { p_email: login, p_name: str(form, "name"), p_role: str(form, "role") });
+    } else {
+      await callAdminUsers({ action: "create", name: str(form, "name"), username: login, password: String(form.get("password") ?? ""), role: str(form, "role") });
+    }
     return texts.admin.settings.adminAdded;
   });
+
+async function resetPassword(a: AdminRow) {
+  const next = window.prompt(fill(texts.admin.settings.resetPrompt, { name: a.name }));
+  if (next == null) return;
+  try {
+    await callAdminUsers({ action: "password", userId: a.userId, password: next });
+    alert(texts.admin.settings.passwordReset);
+  } catch (e) {
+    alert(e instanceof Error ? e.message : String(e));
+  }
+}
 
 async function downloadBackup() {
   const data = await rpc<unknown>("admin_backup");
@@ -100,10 +119,12 @@ export function SettingsView() {
           <h2 className="mb-3 font-black">{texts.admin.settings.admins}</h2>
           <ul className="mb-4 divide-y divide-line text-sm">
             {admins.data?.map((a) => (
-              <li key={a.userId} className="flex items-center gap-3 py-2.5">
+              <li key={a.userId} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
                 <span className="font-bold">{a.name}</span>
-                <span dir="ltr" className="text-muted">{a.email}</span>
+                {/* الحسابات الجديدة نوريوا اسم المستخدم، مش الإيميل الداخلي */}
+                <span dir="auto" className="min-w-0 truncate text-muted">{usernameOf(a.email) ?? a.email}</span>
                 <Badge tone={a.role === "owner" ? "brand" : "default"}>{a.role === "owner" ? texts.admin.settings.owner : texts.admin.settings.staff}</Badge>
+                <button onClick={() => resetPassword(a)} className="ms-auto text-xs font-bold text-brand">{texts.admin.settings.resetPassword}</button>
                 {!a.isMe && (
                   <ConfirmButton
                     action={async () => {
@@ -111,7 +132,7 @@ export function SettingsView() {
                       admins.reload();
                     }}
                     message={fill(texts.admin.settings.removeConfirm, { name: a.name })}
-                    className="ms-auto text-xs font-bold text-danger"
+                    className="text-xs font-bold text-danger"
                   >
                     {texts.common.delete}
                   </ConfirmButton>
@@ -122,7 +143,8 @@ export function SettingsView() {
           <p className="mb-2 text-xs text-muted">{texts.admin.settings.addHelp}</p>
           <ActionForm action={addAdmin} onSuccess={admins.reload} resetOnSuccess className="grid gap-3 rounded-xl bg-surface p-3 sm:grid-cols-2">
             <label><span className="label text-xs">{texts.admin.settings.name}</span><input name="name" className="input" required /></label>
-            <label><span className="label text-xs">{texts.admin.settings.email}</span><input name="email" type="email" dir="ltr" className="input" required /></label>
+            <label><span className="label text-xs">{texts.admin.settings.username}</span><input name="username" dir="auto" className="input" placeholder={texts.admin.settings.usernamePlaceholder} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" required /></label>
+            <label className="sm:col-span-2"><span className="label text-xs">{texts.admin.settings.newAdminPassword}</span><input name="password" type="text" dir="ltr" className="input" minLength={8} autoComplete="new-password" /></label>
             <label className="sm:col-span-2">
               <span className="label text-xs">{texts.admin.settings.role}</span>
               <select name="role" className="input">
