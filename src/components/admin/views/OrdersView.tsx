@@ -51,7 +51,32 @@ export function OrdersView() {
       ) : data.orders.length === 0 ? (
         <Empty>{texts.admin.orders.empty}</Empty>
       ) : (
-        <div className="card overflow-x-auto">
+        <>
+        {/* على الموبايل الجدول ما يقعدش، فكل طلب كرت بروحه */}
+        <ul className="space-y-2 md:hidden">
+          {data.orders.map((o) => (
+            <li key={o.id}>
+              <Link href={adminOrderHref(o.id)} className="card block p-3.5 active:bg-surface">
+                <div className="flex items-center gap-2">
+                  <span className="font-black">#{o.number}</span>
+                  <span className="min-w-0 truncate font-bold">{o.customerName}</span>
+                  <span className="ms-auto shrink-0"><Badge tone={statusTone(o.status)}>{ORDER_STATUS_LABEL[o.status]}</Badge></span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 text-xs text-muted">
+                  <span>{o.cityName}</span>
+                  <span aria-hidden>·</span>
+                  <span>{PAYMENT_LABEL[o.paymentMethod]}</span>
+                  <span className="ms-auto">{fmtDate(o.createdAt, true)}</span>
+                </div>
+                <div className="mt-1 flex items-baseline justify-between">
+                  <span dir="ltr" className="text-xs text-muted">{displayPhone(o.phone)}</span>
+                  <span className="font-black">{formatLYD(o.total)} <span className="text-xs font-normal text-muted">· {fill(texts.admin.orders.itemCount, { count: o.itemCount })}</span></span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="card hidden overflow-x-auto md:block">
           <table className="w-full min-w-[720px] text-sm">
             <thead className="bg-surface text-right text-xs text-muted">
               <tr>
@@ -77,6 +102,7 @@ export function OrdersView() {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

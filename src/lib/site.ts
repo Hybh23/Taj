@@ -1,7 +1,7 @@
 // رابط الموقع الأساسي. يتستعمل في روابط واتساب، وGoogle، ولما حد يبعت رابط المنتج.
 // الدومين متاع الشركة. لو تبدل، نبدله هني بس.
 // صورة المشاركة (1200×630). الـ Worker يستعملها كمان للقسم اللي ما فيهوش صور
-export const SHARE_IMAGE = "/share.jpg";
+export const SHARE_IMAGE = "/share-taj.jpg";
 
 export const SITE_URL = "https://tajaldahbia.ly";
 

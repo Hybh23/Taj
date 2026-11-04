@@ -11,7 +11,7 @@
 const TEXT = {
   newOrder: "طلب جديد #{number}",
   orderBody: "{name} · {city} · {total} د.ل",
-  testTitle: "تاج الذهبية",
+  testTitle: "تاج",
   testBody: "تمام! الإشعارات توصل للموبايل هذا",
 };
 // VAPID يطلب عنوان نتواصلوا عليه لو صار مشكل. حطينا الموقع بدل إيميل

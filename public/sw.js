@@ -11,7 +11,7 @@ self.addEventListener("push", (event) => {
     data = event.data ? event.data.json() : {};
   } catch {}
   event.waitUntil(
-    self.registration.showNotification(data.title || "تاج الذهبية", {
+    self.registration.showNotification(data.title || "تاج", {
       body: data.body || "",
       icon: "/icons/icon-192.png",
       // نفس الطلب ما يتكررش، وطلب جديد يرن حتى لو فيه إشعار قبله

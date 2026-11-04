@@ -15,8 +15,9 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
         <header className="sticky top-0 z-20 border-b border-line bg-bg">
           <div className="flex h-14 items-center gap-3 px-4">
             <Link href="/admin/"><Logo compact /></Link>
-            <span className="text-sm font-bold text-muted">{texts.admin.panel}</span>
-            <div className="ms-auto flex items-center gap-3 text-sm">
+            {/* على الموبايل ما فيش مكان، والقائمة تحت تكفي */}
+            <span className="hidden text-sm font-bold text-muted sm:inline">{texts.admin.panel}</span>
+            <div className="ms-auto flex items-center gap-3 text-sm whitespace-nowrap">
               <Link href="/" target="_blank" className="font-bold text-brand">{texts.admin.viewStore}</Link>
               <AdminUserMenu />
             </div>
