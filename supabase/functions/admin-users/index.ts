@@ -2,6 +2,7 @@
 // الحسابات نفسها (الإيميل وكلمة السر) تتعمل في Supabase، ومن الإعدادات نربطوها باسم.
 //
 // الدخول هني مش في المتصفح باش الإيميلات ما تطلعش لأي حد يكتب اسم.
+// الاسم نقارنوه من غير فرق بين ة وه، أ وا، ى وي، ولا كبير وصغير (نفس admin_name_key في القاعدة).
 // ملف واحد ومن غير مكتبات، و«Verify JWT» مطفي لأن الدخول يجي من غير جلسة، والباقي نتأكدوا منه بروحنا.
 // مفتاح service_role يحطه Supabase بروحه، ما نحطوهش في أي مكان.
 
@@ -14,6 +15,9 @@ const CORS = {
 };
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+export const nameKey = (s: string) =>
+  s.trim().replace(/\s+/g, " ").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 
 class Fail extends Error {
   status: number;
@@ -38,8 +42,13 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     if (input.action === "login") {
       const name = String(input.name ?? "").trim();
       if (!name || !password) throw new Fail("wrong", 401);
-      const found = await fetch(`${url}/rest/v1/rpc/admin_login_email`, { method: "POST", headers: service, body: JSON.stringify({ p_name: name }) });
-      const email = found.ok ? ((await found.json()) as string | null) : null;
+      // الأدمنية شوية، نجيبوهم كلهم ونقارنوا هني
+      const list = await fetch(`${url}/rest/v1/admins?select=user_id,name`, { headers: service });
+      const rows = list.ok ? ((await list.json()) as { user_id: string; name: string }[]) : [];
+      const hit = rows.find((r) => nameKey(r.name) === nameKey(name));
+      if (!hit) throw new Fail("wrong", 401);
+      const u = await fetch(`${url}/auth/v1/admin/users/${hit.user_id}`, { headers: service });
+      const email = u.ok ? ((await u.json()) as { email?: string }).email : undefined;
       if (!email) throw new Fail("wrong", 401);
       const session = await fetch(`${url}/auth/v1/token?grant_type=password`, { method: "POST", headers: service, body: JSON.stringify({ email, password }) });
       if (!session.ok) throw new Fail(session.status === 429 ? "too_many" : "wrong", session.status === 429 ? 429 : 401);
@@ -62,8 +71,8 @@ export async function handle(req: Request, env: Env): Promise<Response> {
       if (password.length < 8) throw new Fail("admin_password_short");
       const id = String(input.userId ?? "");
       if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Fail("bad_request");
-      const target = await fetch(`${url}/rest/v1/admins?user_id=eq.${id}&select=is_system`, { headers: service });
-      const [t] = target.ok ? ((await target.json()) as { is_system: boolean }[]) : [];
+      const target = await fetch(`${url}/rest/v1/admins?user_id=eq.${id}&select=*`, { headers: service });
+      const [t] = target.ok ? ((await target.json()) as { is_system?: boolean }[]) : [];
       if (!t || t.is_system) throw new Fail("no_permission", 403);
       const upd = await fetch(`${url}/auth/v1/admin/users/${id}`, { method: "PUT", headers: service, body: JSON.stringify({ password }) });
       if (!upd.ok) throw new Fail("server_error");

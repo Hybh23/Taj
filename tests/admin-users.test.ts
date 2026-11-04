@@ -1,6 +1,6 @@
 // الدالة admin-users: الدخول بالاسم، وكلمة سر جديدة (المدير بس، ومدير النظام ما يتلمسش)
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { handle } from "../supabase/functions/admin-users/index";
+import { handle, nameKey } from "../supabase/functions/admin-users/index";
 
 const env = { get: (k: string) => ({ SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_ROLE_KEY: "service" })[k] };
 const OWNER = "11111111-1111-1111-1111-111111111111";
@@ -12,7 +12,9 @@ function fake(role: string | null) {
   const calls: Call[] = [];
   vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
     calls.push({ url, method: init.method ?? "GET", body: String(init.body ?? "") });
-    if (url.endsWith("/rpc/admin_login_email")) return Response.json(JSON.parse(String(init.body)).p_name === "خالد" ? "k@x.ly" : null);
+    if (url.endsWith("/rest/v1/admins?select=user_id,name")) return Response.json([{ user_id: STAFF, name: "خالد" }, { user_id: SYSTEM, name: "هيبه" }]);
+    if (url.endsWith(`/auth/v1/admin/users/${STAFF}`) && !init.method) return Response.json({ email: "k@x.ly" });
+    if (url.endsWith(`/auth/v1/admin/users/${SYSTEM}`) && !init.method) return Response.json({ email: "h@x.ly" });
     if (url.includes("/auth/v1/token"))
       return JSON.parse(String(init.body)).password === "good-pass" ? Response.json({ access_token: "a", refresh_token: "r" }) : new Response("{}", { status: 400 });
     if (url.endsWith("/auth/v1/user")) return (init.headers as Record<string, string>).Authorization === "Bearer good" ? Response.json({ id: OWNER }) : new Response("", { status: 401 });
@@ -36,6 +38,13 @@ describe("admin-users", () => {
     expect(out).toEqual({ access_token: "a", refresh_token: "r" });
     expect(JSON.stringify(out)).not.toContain("k@x.ly");
     expect(JSON.parse(calls.find((c) => c.url.includes("/token"))!.body)).toEqual({ email: "k@x.ly", password: "good-pass" });
+  });
+
+  it("ة وه، وكبير وصغير، وفراغات زايدة: نفس الاسم", async () => {
+    const calls = fake(null);
+    expect((await post({ action: "login", name: "  هيبة ", password: "good-pass" }, "")).status).toBe(200);
+    expect(JSON.parse(calls.find((c) => c.url.includes("/token"))!.body).email).toBe("h@x.ly");
+    expect(nameKey("Hybh  Rhoma")).toBe(nameKey("hybh rhoma"));
   });
 
   it("اسم غلط ولا كلمة سر غلط: نفس الرد", async () => {

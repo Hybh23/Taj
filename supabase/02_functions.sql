@@ -841,8 +841,8 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   perform require_admin(true);
   return (select coalesce(jsonb_agg(jsonb_build_object('userId', a.user_id, 'name', a.name, 'role', a.role,
-            'isSystem', a.is_system, 'isMe', a.user_id = auth.uid()) order by a.created_at), '[]')
-          from admins a join auth.users u on u.id = a.user_id);
+            'isSystem', a.is_system, 'isMe', a.user_id = auth.uid()) order by a.is_system desc, a.created_at), '[]')
+          from admins a);
 end $$;
 
 -- الحساب لازم يكون معمول قبل في Supabase ← Authentication ← Users
@@ -861,13 +861,6 @@ begin
 exception when unique_violation then raise exception 'admin_name_taken';
 end $$;
 
--- الدخول بالاسم: الدالة admin-users بس (service_role) تجيب الإيميل، باش الإيميلات ما تطلعش لحد
-create or replace function admin_login_email(p_name text) returns text
-language sql stable security definer set search_path = public as $$
-  select u.email from admins a join auth.users u on u.id = a.user_id
-  where admin_name_key(a.name) = admin_name_key(p_name)
-$$;
-revoke execute on function admin_login_email(text) from public, anon, authenticated;
 
 create or replace function admin_remove_admin(p_user_id uuid) returns void
 language plpgsql volatile security definer set search_path = public as $$
@@ -1157,7 +1150,6 @@ begin
     grant execute on function push_claim(uuid, boolean), push_forget(text[]) to service_role;
     grant execute on function pay_order(uuid), pay_begin(uuid, text, text, text), pay_mark_paid(text, text, numeric),
       pay_token_by_invoice(text) to service_role;
-    grant execute on function admin_login_email(text) to service_role;
   end if;
 end $$;
 
