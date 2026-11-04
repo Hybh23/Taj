@@ -15,6 +15,15 @@
     // الروابط اللي تمر على الـ Worker أول
     "run_worker_first": ["/product/*", "/category/*", "/sitemap.xml"]
   },
+  // الدومين: Cloudflare يربطه بالـ Worker ويدير عنوانه وشهادته (https) بروحه مع كل نشر.
+  // كان مربوط من لوحة Cloudflare بـ www بس، فـ tajaldahbia.ly من غير www ما كانش يفتح.
+  // نكتبوهم هني باش ما يضيعش حتى واحد فيهم مرة ثانية
+  "routes": [
+    { "pattern": "tajaldahbia.ly", "custom_domain": true },
+    { "pattern": "www.tajaldahbia.ly", "custom_domain": true }
+  ],
+  // الرابط القديم taj.hybh23.workers.dev يقعد شغال
+  "workers_dev": true,
   // نفس رابط Supabase والمفتاح العام اللي في src/lib/supabase.ts (مش سريين)
   "vars": {
     "SUPABASE_URL": "https://rcpghunnlugypdubmgkz.supabase.co",
