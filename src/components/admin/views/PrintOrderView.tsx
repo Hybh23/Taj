@@ -104,6 +104,7 @@ export function PrintOrderView() {
       </div>
 
       <p className="mt-4 text-center text-[11px]">{t.thanks}</p>
+      <p className="mt-1 text-center text-[10px] text-muted">{t.legal}</p>
     </div>
   );
 }
