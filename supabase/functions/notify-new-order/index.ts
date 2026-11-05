@@ -12,7 +12,7 @@ const TEXT = {
   newOrder: "طلب جديد #{number}",
   orderBody: "{name} · {city} · {total} د.ل",
   testTitle: "تاج",
-  testBody: "تمام! الإشعارات توصل للموبايل هذا",
+  testBody: "تمام! الإشعارات توصل للتلفون هذا",
 };
 // VAPID يطلب عنوان نتواصلوا عليه لو صار مشكل. حطينا الموقع بدل إيميل
 const SUBJECT = "https://tajaldahbia.ly";
