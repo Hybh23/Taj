@@ -19,4 +19,10 @@ describe("درجات المنتج", () => {
     expect(p.shades).toEqual([]);
     expect(toVariants({ ...p, price: "60" })).toMatchObject([{ id: "x", name: "", price: "60" }]);
   });
+
+  it("الخانات الفاضية ما تتحسبش، وأول درجة تاخذ مكان الخيار القديم", () => {
+    const p = fromVariants([v("", "50", true, "x")]);
+    const out = toVariants({ ...p, shades: [{ ...p.single, id: undefined, name: " أحمر " }, { ...p.single, id: undefined, name: "" }] });
+    expect(out.map((o) => [o.id, o.name, o.price])).toEqual([["x", "أحمر", "50"]]);
+  });
 });

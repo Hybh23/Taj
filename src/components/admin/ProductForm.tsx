@@ -150,10 +150,12 @@ export function fromVariants(vs: VariantRow[]): Prices {
 }
 
 export function toVariants(p: Prices): VariantRow[] {
-  const rows = p.shades.length ? p.shades : [p.single];
+  // الخانات الفاضية ما نحسبوهمش. لو ما فيش ولا درجة باسم، المنتج خيار واحد من غير اسم
+  const named = p.shades.filter((s) => s.name.trim());
+  const rows = named.length ? named.map((s, i) => (i === 0 && !named.some((x) => x.id) && p.single.id ? { ...s, id: p.single.id } : s)) : [p.single];
   return rows.map((s) => ({
     id: s.id,
-    name: p.shades.length ? s.name : "",
+    name: named.length ? s.name.trim() : "",
     price: s.price || p.price,
     salePrice: p.salePrice,
     saleEndsAt: p.saleEndsAt,
@@ -165,28 +167,18 @@ export function toVariants(p: Prices): VariantRow[] {
 
 function PriceSection({ value: p, onChange }: { value: Prices; onChange: (p: Prices) => void }) {
   const F = texts.admin.productForm;
-  const [draft, setDraft] = useState("");
-  const [open, setOpen] = useState<number | null>(null);
   const [sale, setSale] = useState(Boolean(p.salePrice));
+  const [focus, setFocus] = useState(-1);
 
-  // «أحمر، بني، بينك» يتزادوا مرة وحدة
-  const add = () => {
-    const names = draft.split(/[,،\n]/).map((n) => n.trim()).filter(Boolean);
-    const fresh = names.filter((n) => !p.shades.some((s) => s.name === n));
-    if (!fresh.length) return setDraft("");
-    // أول درجة تاخذ مكان الخيار القديم اللي من غير اسم، باش الطلبات القديمة تقعد مربوطة
-    const shades = p.shades.length ? [...p.shades] : [];
-    for (const n of fresh) shades.push(shades.length === 0 && p.single.id ? { ...p.single, name: n } : blankShade(n));
-    onChange({ ...p, shades });
-    setDraft("");
-  };
   const setShade = (i: number, patch: Partial<Shade>) => onChange({ ...p, shades: p.shades.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
+  const add = () => {
+    setFocus(p.shades.length);
+    onChange({ ...p, shades: [...p.shades, blankShade()] });
+  };
   const remove = (i: number) => {
     const s = p.shades[i];
     if (s.id && !confirm(F.deleteVariantConfirm)) return;
-    setOpen(null);
-    const shades = p.shades.filter((_, j) => j !== i);
-    onChange({ ...p, shades, single: shades.length ? p.single : { ...blankShade(), id: s.id } });
+    onChange({ ...p, shades: p.shades.filter((_, j) => j !== i) });
   };
 
   return (
@@ -195,55 +187,18 @@ function PriceSection({ value: p, onChange }: { value: Prices; onChange: (p: Pri
         <input className="input" inputMode="decimal" value={p.price} onChange={(e) => onChange({ ...p, price: e.target.value })} required />
       </Field>
 
-      <div>
-        <span className="label text-xs">{F.shades}</span>
-        {p.shades.length > 0 && (
-          <div className="mb-2 flex flex-wrap gap-2">
-            {p.shades.map((s, i) => (
-              <button
-                key={s.id ?? s.name}
-                type="button"
-                onClick={() => setOpen(open === i ? null : i)}
-                className={`rounded-full border px-3 py-1.5 text-sm font-bold ${open === i ? "border-brand bg-brand-soft" : "border-line"} ${s.available ? "" : "text-muted line-through"}`}
-              >
-                {s.name}
-                {s.price && <span className="ms-1 text-xs font-normal text-muted">{s.price}</span>}
-              </button>
-            ))}
-          </div>
-        )}
-        {open !== null && p.shades[open] && (
-          <div className="mb-2 grid grid-cols-[1fr_auto] items-end gap-3 rounded-xl bg-surface p-3">
-            <Field label={F.otherPrice}>
-              <input className="input" inputMode="decimal" value={p.shades[open].price} onChange={(e) => setShade(open, { price: e.target.value })} placeholder={p.price} />
-            </Field>
-            <button type="button" onClick={() => remove(open)} className="grid size-11 place-items-center text-danger" aria-label={F.deleteVariant}>
-              <TrashIcon className="size-5" />
-            </button>
-            <label className="col-span-2 flex items-center gap-2 text-sm font-bold">
-              <input type="checkbox" checked={!p.shades[open].available} onChange={(e) => setShade(open, { available: !e.target.checked })} className="size-4 accent-[var(--brand)]" />
-              {F.soldOut}
-            </label>
-          </div>
-        )}
-        <div className="flex gap-2">
-          <input
-            className="input"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                add();
-              }
-            }}
-            placeholder={F.shadePlaceholder}
-          />
-          <button type="button" onClick={add} className="btn-ghost shrink-0">
-            <PlusIcon /> {F.addShade}
-          </button>
+      {p.shades.length > 0 && (
+        <div className="space-y-3">
+          <span className="label text-xs">{F.shades}</span>
+          {p.shades.map((s, i) => (
+            <ShadeRow key={s.id ?? `n${i}`} s={s} mainPrice={p.price} autoFocus={i === focus} onChange={(patch) => setShade(i, patch)} onRemove={() => remove(i)} />
+          ))}
         </div>
-      </div>
+      )}
+
+      <button type="button" onClick={add} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line py-3 text-sm font-bold text-brand">
+        <PlusIcon /> {p.shades.length ? F.addAnotherShade : F.addShade}
+      </button>
 
       {p.shades.length === 0 && (
         <label className="flex items-center gap-2 text-sm font-bold">
@@ -265,6 +220,38 @@ function PriceSection({ value: p, onChange }: { value: Prices; onChange: (p: Pri
         <button type="button" onClick={() => setSale(true)} className="text-sm font-bold text-brand">{F.addSale}</button>
       )}
     </section>
+  );
+}
+
+// درجة وحدة: خانة للاسم بس. السعر المختلف يطلع لما يضغط عليه
+function ShadeRow({ s, mainPrice, autoFocus, onChange, onRemove }: { s: Shade; mainPrice: string; autoFocus: boolean; onChange: (p: Partial<Shade>) => void; onRemove: () => void }) {
+  const F = texts.admin.productForm;
+  const [other, setOther] = useState(Boolean(s.price));
+  return (
+    <div className="rounded-xl border border-line p-3">
+      <div className="flex gap-2">
+        <input className="input" value={s.name} onChange={(e) => onChange({ name: e.target.value })} placeholder={F.shadePlaceholder} autoFocus={autoFocus} />
+        <button type="button" onClick={onRemove} className="grid size-11 shrink-0 place-items-center text-danger" aria-label={F.deleteVariant}>
+          <TrashIcon className="size-5" />
+        </button>
+      </div>
+      {other && (
+        <div className="mt-2">
+          <Field label={F.otherPrice}>
+            <input className="input" inputMode="decimal" value={s.price} onChange={(e) => onChange({ price: e.target.value })} placeholder={mainPrice} />
+          </Field>
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <label className="flex items-center gap-2 font-bold">
+          <input type="checkbox" checked={!s.available} onChange={(e) => onChange({ available: !e.target.checked })} className="size-4 accent-[var(--brand)]" />
+          {F.soldOut}
+        </label>
+        {!other && (
+          <button type="button" onClick={() => setOther(true)} className="font-bold text-brand">{F.otherPrice}</button>
+        )}
+      </div>
+    </div>
   );
 }
 
