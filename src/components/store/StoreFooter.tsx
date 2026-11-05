@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useStoreSettings } from "@/lib/store-settings";
 import { Logo } from "../Logo";
 import { Copyright } from "../Copyright";
-import { InstallAppButton } from "./InstallAppButton";
 import { waLink } from "@/lib/libyan-phone";
 
 export function StoreFooter() {
@@ -18,7 +17,6 @@ export function StoreFooter() {
         <div>
           <Logo />
           <p className="mt-3 text-muted">{texts.footer.about}</p>
-          <InstallAppButton />
         </div>
         <div>
           <p className="mb-1 font-bold">{texts.footer.contact}</p>
