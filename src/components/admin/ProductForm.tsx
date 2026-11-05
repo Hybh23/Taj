@@ -47,29 +47,33 @@ export function ProductForm({
   categories: CategoryOption[];
 }) {
   const [variants, setVariants] = useState<VariantRow[]>(initial?.variants.length ? initial.variants : [emptyVariant()]);
-  const multi = variants.length > 1 || variants.some((v) => v.name);
+  // خانة اسم الخيار ما تطلعش إلا لما يزيد لون ولا حجم، باش المنتج العادي يقعد اسم وسعر وبس
+  const [multi, setMulti] = useState(variants.length > 1 || variants.some((v) => v.name));
   const isNew = !initial?.id;
+  const F = texts.admin.productForm;
 
   const set = (i: number, patch: Partial<VariantRow>) => setVariants((vs) => vs.map((v, j) => (j === i ? { ...v, ...patch } : v)));
+  const addVariant = () => {
+    setMulti(true);
+    setVariants((vs) => [...vs, emptyVariant()]);
+  };
 
   return (
-    <ActionForm action={action} onSuccess={onSaved} className="space-y-5">
+    <ActionForm action={action} onSuccess={onSaved} className="space-y-4">
       {initial?.id && <input type="hidden" name="id" value={initial.id} />}
       <input type="hidden" name="variants" value={JSON.stringify(variants)} />
 
-      <section className="card grid gap-4 p-4 md:grid-cols-2">
-        <div className="md:col-span-2">
-          <label className="label">{texts.admin.productForm.name}</label>
+      <section className="card space-y-4 p-4">
+        <Field label={F.name}>
           <input name="name" className="input" defaultValue={initial?.name} required maxLength={160} />
-        </div>
-        <div className="md:col-span-2">
-          <label className="label">{texts.admin.productForm.category}</label>
+        </Field>
+        <Field label={F.category}>
           <select name="categoryId" className="input" defaultValue={initial?.categoryId ?? ""} required>
-            <option value="">{texts.admin.productForm.choose}</option>
+            <option value="">{F.choose}</option>
             {categories.map((c) =>
               c.children.length ? (
                 <optgroup key={c.id} label={c.name}>
-                  <option value={c.id}>{fill(texts.admin.productForm.categoryGeneral, { name: c.name })}</option>
+                  <option value={c.id}>{fill(F.categoryGeneral, { name: c.name })}</option>
                   {c.children.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
@@ -79,100 +83,127 @@ export function ProductForm({
               ),
             )}
           </select>
-        </div>
-        <div className="md:col-span-2">
-          <label className="label">{texts.admin.productForm.description}</label>
-          <textarea name="description" className="input min-h-32" defaultValue={initial?.description} maxLength={5000} placeholder={texts.admin.productForm.descriptionPlaceholder} />
-        </div>
+        </Field>
+        <Field label={isNew ? F.images : F.addImages}>
+          <input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple className="input file:me-3 file:rounded-lg file:border-0 file:bg-brand-soft file:px-3 file:py-1 file:font-bold file:text-brand" />
+        </Field>
       </section>
 
       <section className="card space-y-3 p-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-black">{texts.admin.productForm.pricesTitle}</h2>
-            <p className="text-xs text-muted">{texts.admin.productForm.pricesHelp}</p>
-          </div>
-          <button type="button" className="btn-ghost shrink-0" onClick={() => setVariants((vs) => [...vs, emptyVariant()])}>
-            <PlusIcon /> {texts.admin.productForm.addVariant}
-          </button>
-        </div>
+        <h2 className="font-black">{multi ? F.multiTitle : F.price}</h2>
         {variants.map((v, i) => (
-          <div key={v.id ?? `new-${i}`} className="rounded-xl border border-line p-3">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {multi && (
-                <Field label={texts.admin.productForm.variantName} className="col-span-2 md:col-span-1">
-                  <input className="input" value={v.name} onChange={(e) => set(i, { name: e.target.value })} placeholder={texts.admin.productForm.variantNamePlaceholder} />
-                </Field>
-              )}
-              <Field label={texts.admin.productForm.price}>
-                <input className="input" inputMode="decimal" value={v.price} onChange={(e) => set(i, { price: e.target.value })} required />
-              </Field>
-              <Field label={texts.admin.productForm.salePrice}>
-                <input className="input" inputMode="decimal" value={v.salePrice} onChange={(e) => set(i, { salePrice: e.target.value })} placeholder={texts.common.optional} />
-              </Field>
-              <Field label={texts.admin.productForm.saleEnds}>
-                <input type="date" className="input" value={v.saleEndsAt} onChange={(e) => set(i, { saleEndsAt: e.target.value })} />
-              </Field>
-              <Field label={texts.admin.productForm.sku}>
-                <input className="input" dir="ltr" value={v.sku} onChange={(e) => set(i, { sku: e.target.value })} placeholder={texts.common.optional} />
-              </Field>
-              <Field label={texts.admin.productForm.barcode}>
-                <input className="input" dir="ltr" value={v.barcode} onChange={(e) => set(i, { barcode: e.target.value })} placeholder={texts.common.optional} />
-              </Field>
-            </div>
-            <label className="mt-3 flex items-center gap-2 text-sm font-bold">
-              <input type="checkbox" checked={v.available} onChange={(e) => set(i, { available: e.target.checked })} className="size-4 accent-[var(--brand)]" />
-              {texts.admin.productForm.available}
-            </label>
-            {variants.length > 1 && (
-              <button
-                type="button"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-danger"
-                onClick={() => {
-                  if (!v.id || confirm(texts.admin.productForm.deleteVariantConfirm)) setVariants((vs) => vs.filter((_, j) => j !== i));
-                }}
-              >
-                <TrashIcon className="size-3.5" /> {texts.admin.productForm.deleteVariant}
-              </button>
-            )}
-          </div>
+          <VariantBox
+            key={v.id ?? `new-${i}`}
+            v={v}
+            multi={multi}
+            onChange={(patch) => set(i, patch)}
+            onDelete={
+              variants.length > 1
+                ? () => {
+                    if (!v.id || confirm(F.deleteVariantConfirm)) setVariants((vs) => vs.filter((_, j) => j !== i));
+                  }
+                : undefined
+            }
+          />
         ))}
+        <button type="button" onClick={addVariant} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line py-3 text-sm font-bold text-brand">
+          <PlusIcon /> {multi ? F.addAnother : F.addVariant}
+        </button>
       </section>
 
-      <section className="card grid gap-4 p-4 md:grid-cols-2">
-        <Field label={isNew ? texts.admin.productForm.images : texts.admin.productForm.addImages}>
-          <input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple className="input file:me-3 file:rounded-lg file:border-0 file:bg-brand-soft file:px-3 file:py-1 file:font-bold file:text-brand" />
+      <section className="card p-4">
+        <Field label={F.description}>
+          <textarea name="description" className="input min-h-24" defaultValue={initial?.description} maxLength={5000} placeholder={texts.common.optional} />
         </Field>
-        <Field label={texts.admin.productForm.tags}>
-          <input name="tags" className="input" defaultValue={initial?.tags} placeholder={texts.admin.productForm.tagsPlaceholder} />
-        </Field>
-        <Field label={texts.admin.productForm.slug}>
-          <input name="slug" className="input" dir="ltr" defaultValue={initial?.slug} placeholder={texts.admin.productForm.slugPlaceholder} />
-        </Field>
-        <Field label={texts.admin.productForm.status}>
-          <select name="status" className="input" defaultValue={initial?.status ?? "active"}>
-            <option value="active">{texts.admin.productForm.statusActive}</option>
-            <option value="hidden">{texts.admin.productForm.statusHidden}</option>
-          </select>
-        </Field>
-        <label className="flex items-center gap-2 self-end pb-2.5 font-bold">
-          <input type="checkbox" name="isFeatured" defaultChecked={initial?.isFeatured} className="size-4 accent-[var(--brand)]" />
-          {texts.admin.productForm.featured}
-        </label>
       </section>
+
+      {/* الحاجات اللي نادراً نحتاجوها مقفولة، تنفتح بس لما نضغطوا */}
+      <details className="card p-4" open={initial?.status === "hidden" || undefined}>
+        <summary className="cursor-pointer font-bold text-muted">{F.more}</summary>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Field label={F.status}>
+            <select name="status" className="input" defaultValue={initial?.status ?? "active"}>
+              <option value="active">{F.statusActive}</option>
+              <option value="hidden">{F.statusHidden}</option>
+            </select>
+          </Field>
+          <label className="flex items-center gap-2 self-end pb-2.5 font-bold">
+            <input type="checkbox" name="isFeatured" defaultChecked={initial?.isFeatured} className="size-4 accent-[var(--brand)]" />
+            {F.featured}
+          </label>
+          <Field label={F.tags}>
+            <input name="tags" className="input" defaultValue={initial?.tags} />
+          </Field>
+          <Field label={F.slug}>
+            <input name="slug" className="input" dir="ltr" defaultValue={initial?.slug} />
+          </Field>
+        </div>
+      </details>
 
       <div className="sticky bottom-0 -mx-4 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur lg:-mx-6 lg:px-6">
-        <Submit className="btn-primary w-full sm:w-auto sm:px-10">{isNew ? texts.admin.productForm.submitNew : texts.admin.productForm.submitEdit}</Submit>
+        <Submit className="btn-primary w-full sm:w-auto sm:px-10">{isNew ? F.submitNew : F.submitEdit}</Submit>
       </div>
     </ActionForm>
   );
 }
 
+// خيار واحد: الاسم (لو فيه أكثر من واحد) والسعر ومتوفر. التخفيض والباركود مقفولين لين يضغط
+function VariantBox({ v, multi, onChange, onDelete }: { v: VariantRow; multi: boolean; onChange: (p: Partial<VariantRow>) => void; onDelete?: () => void }) {
+  const F = texts.admin.productForm;
+  const [extra, setExtra] = useState(Boolean(v.salePrice || v.saleEndsAt || v.sku || v.barcode));
+  return (
+    <div className={multi ? "rounded-xl border border-line p-3" : ""}>
+      <div className={multi ? "grid grid-cols-[1fr_7rem] gap-2" : ""}>
+        {multi && (
+          <Field label={F.variantName}>
+            <input className="input" value={v.name} onChange={(e) => onChange({ name: e.target.value })} placeholder={F.variantNamePlaceholder} required />
+          </Field>
+        )}
+        <Field label={multi ? F.price : ""}>
+          <input className="input" inputMode="decimal" value={v.price} onChange={(e) => onChange({ price: e.target.value })} placeholder={multi ? "" : F.pricePlaceholder} required />
+        </Field>
+      </div>
+
+      {extra && (
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Field label={F.salePrice}>
+            <input className="input" inputMode="decimal" value={v.salePrice} onChange={(e) => onChange({ salePrice: e.target.value })} />
+          </Field>
+          <Field label={F.saleEnds}>
+            <input type="date" className="input" value={v.saleEndsAt} onChange={(e) => onChange({ saleEndsAt: e.target.value })} />
+          </Field>
+          <Field label={F.sku}>
+            <input className="input" dir="ltr" value={v.sku} onChange={(e) => onChange({ sku: e.target.value })} />
+          </Field>
+          <Field label={F.barcode}>
+            <input className="input" dir="ltr" value={v.barcode} onChange={(e) => onChange({ barcode: e.target.value })} />
+          </Field>
+        </div>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <label className="flex items-center gap-2 font-bold">
+          <input type="checkbox" checked={v.available} onChange={(e) => onChange({ available: e.target.checked })} className="size-4 accent-[var(--brand)]" />
+          {F.available}
+        </label>
+        {!extra && (
+          <button type="button" onClick={() => setExtra(true)} className="font-bold text-brand">{F.extra}</button>
+        )}
+        {onDelete && (
+          <button type="button" onClick={onDelete} className="ms-auto inline-flex items-center gap-1 font-bold text-danger" aria-label={F.deleteVariant}>
+            <TrashIcon className="size-4" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={className}>
-      <label className="label text-xs">{label}</label>
+    <label className={`block ${className}`}>
+      {label && <span className="label text-xs">{label}</span>}
       {children}
-    </div>
+    </label>
   );
 }
