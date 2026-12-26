@@ -111,7 +111,7 @@ export function ProductImport() {
       <p className="text-sm text-muted">{T.help}</p>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button onClick={() => downloadTemplate(cats).catch((e) => setFail(String(e)))} disabled={!options.data} className="btn-ghost">
+        <button onClick={() => downloadTemplate(cats).catch((e) => { console.error("Import template failed", e); setFail(texts.common.unexpectedError); })} disabled={!options.data} className="btn-ghost">
           {T.template}
         </button>
         <label className={`btn-primary cursor-pointer ${busy ? "pointer-events-none opacity-50" : ""}`}>

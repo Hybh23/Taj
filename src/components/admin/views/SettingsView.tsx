@@ -31,7 +31,10 @@ const changePassword = (_: unknown, form: FormData) =>
     const next = String(form.get("next") ?? "");
     if (next.length < 8) throw new Error(texts.admin.settings.passwordTooShort);
     const { error } = await supabase.auth.updateUser({ password: next });
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("Password change failed", error);
+      throw new Error(texts.common.unexpectedError);
+    }
     return texts.admin.settings.passwordChanged;
   });
 

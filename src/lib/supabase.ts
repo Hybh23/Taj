@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { fill, texts } from "@/texts";
+import { cleanError } from "./clean-error";
 
 // الاتصال بـ Supabase من المتصفح.
 // المفتاح هذا عام (publishable): يطلع لأي زائر في المتصفح، فعادي يكون في الكود.
@@ -18,20 +18,12 @@ export const supabase = createClient(url, key, {
   auth: { persistSession: true, autoRefreshToken: true },
 });
 
-/** ينادي دالة من دوال قاعدة البيانات. لو صار خطأ يرمي رسالته (مكتوبة بالعربي في الدالة نفسها) */
+/** ينادي دالة من دوال قاعدة البيانات. الخطأ الخام للكونسول بس، واللي يطلع في الواجهة عربي وآمن */
 export async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
-  if (error) throw new Error(cleanError(error.message));
+  if (error) {
+    console.error("Supabase RPC failed", fn, error);
+    throw new Error(cleanError(error.message));
+  }
   return data as T;
-}
-
-/** قاعدة البيانات ترجع مفتاح (زي phone_invalid أو not_enough_stock:اسم المنتج)، وهني نحوله للكلام اللي في texts.errors */
-function cleanError(msg: string): string {
-  if (/fetch|network/i.test(msg)) return texts.common.noConnection;
-  if (/permission denied/i.test(msg)) return texts.common.noPermission;
-  // دالة جديدة في الكود ومازال ما تشغلتش في Supabase (ننسى نعاود نشغل 02_functions.sql)
-  if (/could not find the function/i.test(msg)) return texts.common.notReady;
-  const [key, ...rest] = msg.split(":");
-  const text = (texts.errors as Record<string, string>)[key];
-  return text ? fill(text, { name: rest.join(":") }) : msg;
 }

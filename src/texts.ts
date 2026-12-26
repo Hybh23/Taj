@@ -34,6 +34,7 @@ export const texts = {
     pageNotFound: "الصفحة هذي مش موجودة",
     noConnection: "مافيش اتصال، تأكد من الإنترنت وعاود",
     noPermission: "ماعندكش صلاحية",
+    maintenance: "المتجر في صيانة قصيرة، نرجعولكم قريب 🤎",
     unexpectedError: "صار خطأ غير متوقع",
     notReady: "الجزء هذا مازال يتجهز، جرب بعد شوية",
     saved: "تم الحفظ",
@@ -325,7 +326,7 @@ export const texts = {
     INVALID_AMOUNT: "المبلغ مش مقبول",
     INVALID_PROCESS_ID: "الكود انتهى، ابعث كود جديد",
     plutu_down: "خدمة الدفع ما ردتش، جرّب بعد شوية",
-    generic: "الدفع ما تمش: {detail}",
+    generic: "الدفع ما تمش، جرّب مرة ثانية ولا اختار طريقة ثانية",
   },
 
   orderPage: {
@@ -421,7 +422,7 @@ export const texts = {
     cannot_remove_self: "ماتقدرش تحذف حسابك",
     image_type: "نوع الصورة لازم يكون JPG أو PNG أو WEBP",
     image_size: "حجم الصورة أكبر من 5 ميغا",
-    image_upload: "ماقدرتش نرفع الصورة: {reason}",
+    image_upload: "ماقدرتش نرفع الصورة، عاود جرّب",
   },
 
   // ════════════════ لوحة التحكم ════════════════

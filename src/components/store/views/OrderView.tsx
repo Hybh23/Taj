@@ -68,7 +68,7 @@ export function OrderView() {
       </div>
 
       {payMessage && (
-        <p role="status" className={`rounded-xl p-3 text-center text-sm font-bold ${order.paymentStatus === "paid" ? "bg-brand-soft text-brand-strong" : "bg-danger-soft text-danger"}`}>
+        <p role="status" className="rounded-xl bg-brand-soft p-3 text-center text-sm font-bold text-brand-strong">
           {payMessage}
         </p>
       )}

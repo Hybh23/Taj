@@ -165,7 +165,7 @@ export function PaymentBox({ token, total, method, onPaid }: { token: string; to
       )}
 
       {busy && <p role="status" className="text-sm font-bold text-brand">{busy}</p>}
-      {error && <p role="alert" className="rounded-lg bg-danger-soft p-2.5 text-sm font-bold text-danger">{error}</p>}
+      {error && <p role="alert" className="rounded-lg bg-brand-soft p-2.5 text-sm font-bold text-brand-strong">{error}</p>}
 
       <button onClick={cod} disabled={!!busy} className="w-full border-t border-line pt-3 text-sm font-bold text-muted underline-offset-4 hover:underline">
         {T.orCod}
