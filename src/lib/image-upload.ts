@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import { fill, texts } from "@/texts";
+import { texts } from "@/texts";
 
 // رفع الصور لـ Supabase Storage (bucket اسمه images). الأدمن بس يقدر يرفع ويحذف (القواعد في 02_functions.sql).
 
@@ -16,7 +16,10 @@ export async function uploadImage(file: File, folder: Folder): Promise<string> {
   if (file.size > MAX_BYTES) throw new Error(texts.errors.image_size);
   const path = `${folder}/${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type, cacheControl: "31536000" });
-  if (error) throw new Error(fill(texts.errors.image_upload, { reason: error.message }));
+  if (error) {
+    console.error("Supabase image upload failed", error);
+    throw new Error(texts.errors.image_upload);
+  }
   return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 

@@ -35,5 +35,6 @@ export async function callPlutu(body: Record<string, unknown>): Promise<PayResul
   const data = await res.json().catch(() => ({}));
   if (res.ok && !data.error) return data;
   const known = (texts.payErrors as Record<string, string>)[data.error];
-  throw new Error(known ?? texts.payErrors.generic.replace("{detail}", data.detail || data.error || res.status));
+  if (!known) console.error("Payment request failed", res.status, data);
+  throw new Error(known ?? texts.payErrors.generic);
 }

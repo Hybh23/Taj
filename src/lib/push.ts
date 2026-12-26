@@ -106,6 +106,9 @@ export async function testPush(): Promise<TestResult> {
   if (res.status === 401) throw new Error(T.jwtOn);
   if (res.status === 404) throw new Error(T.notDeployed);
   const data = await res.json().catch(() => null);
-  if (!res.ok || !data) throw new Error(data?.error ? String(data.error) : T.notDeployed);
+  if (!res.ok || !data) {
+    console.error("Push test failed", res.status, data);
+    throw new Error(T.notDeployed);
+  }
   return data as TestResult;
 }

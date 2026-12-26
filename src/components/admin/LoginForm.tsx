@@ -20,7 +20,10 @@ export function LoginForm() {
       const password = String(form.get("password") ?? "");
       if (login.includes("@")) {
         const { error } = await supabase.auth.signInWithPassword({ email: login, password });
-        if (error) throw new Error(texts.admin.login.wrong);
+        if (error) {
+          if ((error.status ?? 0) >= 500) console.error("Admin login failed", error);
+          throw new Error((error.status ?? 0) >= 500 ? texts.common.maintenance : texts.admin.login.wrong);
+        }
       } else {
         await loginByName(login, password);
       }

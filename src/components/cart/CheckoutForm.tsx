@@ -165,7 +165,7 @@ export function CheckoutForm() {
             <span>{formatLYD(subtotal + (city?.fee ?? 0))}</span>
           </div>
         </div>
-        {error && <p className="rounded-lg bg-danger-soft p-2.5 text-sm font-bold text-danger">{error}</p>}
+        {error && <p className="rounded-lg bg-brand-soft p-2.5 text-sm font-bold text-brand-strong">{error}</p>}
         <button disabled={pending} className="btn-primary w-full py-3 text-base">
           {pending ? texts.checkout.submitting : texts.checkout.submit}
         </button>

@@ -11,8 +11,8 @@ export function Loading({ className = "h-64" }: { className?: string }) {
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="mx-auto my-10 max-w-md rounded-2xl bg-danger-soft p-5 text-center">
-      <p className="font-bold text-danger">{message}</p>
+    <div role="status" className="mx-auto my-10 max-w-md rounded-2xl border border-line bg-brand-soft p-5 text-center">
+      <p className="font-bold text-brand-strong">{message}</p>
       {onRetry && (
         <button onClick={onRetry} className="btn-ghost mt-3">
           {texts.common.retry}
