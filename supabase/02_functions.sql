@@ -239,6 +239,59 @@ language sql stable security definer set search_path = public as $$
   from regions r where exists (select 1 from cities c where c.region_id = r.id and c.is_active);
 $$;
 
+-- الكتالوج كامل في رد واحد، باش سكربت المزامنة يولد public/catalog.json على Cloudflare.
+-- هذا للعرض بس: ما فيهش طلبات ولا زبائن ولا أسرار، والطلب يقعد يتحقق من السعر والمخزون في place_order.
+create or replace function get_catalog() returns jsonb
+language sql stable security definer set search_path = public as $$
+  with recursive relevant_categories as (
+    select c.* from categories c
+    where c.is_active
+       or c.id in (select category_id from products where status = 'active')
+    union
+    select parent.*
+    from categories parent
+    join relevant_categories child on child.parent_id = parent.id
+  )
+  select jsonb_build_object(
+    'version', 1,
+    'generatedAt', now(),
+    'source', 'get_catalog',
+    'settings', (select coalesce(jsonb_object_agg(key, value), '{}'::jsonb) from settings
+                 where key in ('whatsapp', 'phone', 'address', 'instagram', 'facebook',
+                               'pay_sadad', 'pay_edfali', 'pay_local_card')),
+    'banners', (select coalesce(jsonb_agg(jsonb_build_object(
+                  'id', id, 'title', title, 'subtitle', subtitle, 'image', image,
+                  'link', link, 'bgColor', bg_color, 'sortOrder', sort_order)
+                  order by sort_order, id), '[]')
+                from banners where is_active),
+    'categories', (select coalesce(jsonb_agg(jsonb_build_object(
+                     'id', id, 'name', name, 'slug', slug, 'image', image,
+                     'parentId', parent_id, 'sortOrder', sort_order, 'isActive', is_active)
+                     order by sort_order, name, id), '[]')
+                   from relevant_categories),
+    'products', (select coalesce(jsonb_agg(jsonb_build_object(
+                   'id', p.id, 'name', p.name, 'slug', p.slug, 'description', p.description,
+                   'categoryId', p.category_id, 'tags', to_jsonb(p.tags),
+                   'isFeatured', p.is_featured, 'createdAt', p.created_at, 'updatedAt', p.updated_at,
+                   'images', (select coalesce(jsonb_agg(i.url order by i.sort_order, i.id), '[]')
+                              from product_images i where i.product_id = p.id),
+                   'variants', (select coalesce(jsonb_agg(jsonb_build_object(
+                                  'id', v.id, 'name', v.name, 'sku', v.sku, 'barcode', v.barcode,
+                                  'basePrice', v.price, 'salePrice', v.sale_price,
+                                  'saleEndsAt', v.sale_ends_at,
+                                  'price', effective_price(v.price, v.sale_price, v.sale_ends_at),
+                                  'compareAt', case when effective_price(v.price, v.sale_price, v.sale_ends_at) < v.price then v.price end,
+                                  'stock', least(s.qty, 20), 'sortOrder', v.sort_order)
+                                  order by v.sort_order, v.id), '[]')
+                                from product_variants v
+                                join v_variant_stock s on s.variant_id = v.id
+                                where v.product_id = p.id))
+                   order by p.created_at desc, p.id), '[]')
+                 from products p where p.status = 'active'),
+    'delivery', get_delivery()
+  );
+$$;
+
 -- قلب المتجر: يسجل الطلب. لو فيه خيار خالص ولا أي حاجة فشلت، ولا شي يتسجل.
 -- الأسعار ناخذها من قاعدة البيانات، مش من المتصفح (المتصفح ممكن يتلاعب بيها).
 create or replace function place_order(
@@ -1125,7 +1178,7 @@ grant execute on function
   get_settings(), get_home(), get_categories_tree(), get_category(text, text), get_product(text),
   search_products(text), get_cart(uuid[]), get_delivery(),
   place_order(text, text, uuid, text, text, text, jsonb), get_order(uuid), order_pay_cod(uuid),
-  get_offers(), get_cards(uuid[]), get_sitemap(), get_my_orders(uuid[]),
+  get_offers(), get_cards(uuid[]), get_sitemap(), get_catalog(), get_my_orders(uuid[]),
   is_admin(), admin_me()
 to anon, authenticated;
 

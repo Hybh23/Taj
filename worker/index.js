@@ -10,10 +10,10 @@
 //   /category/?slug=...  نفس الشي للقسم (الاسم والوصف).
 //   /sitemap.xml         قائمة بكل المنتجات والأقسام، باش Google يلقاهم.
 //
-// البيانات من نفس دوال Supabase اللي يستعملها المتجر (بالمفتاح العام، زي أي زائر).
-// لو Supabase ما ردش لأي سبب، الصفحة توصل عادي من غير التعديل، وما يطيح شي.
+// البيانات من public/catalog.json على نفس الدومين، مش من Supabase. لو الكتالوج ما تقراش،
+// الصفحة توصل عادي من غير تعديل، والمتجر نفسه يطلع رسالة الصيانة بدل ما يرجع لـ Supabase.
 
-import { categoryMeta, metaTags, productMeta, sitemapXml } from "./meta";
+import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, metaTags, productMeta, sitemapXml } from "./meta";
 
 const worker = {
   async fetch(request, env) {
@@ -26,16 +26,17 @@ const worker = {
     if (!slug || !page.ok || !isHtml) return page;
 
     try {
+      const catalog = await loadCatalog(url, env);
       if (url.pathname === "/product/") {
-        const p = await rpc(env, "get_product", { p_slug: slug }, 300);
+        const p = catalogProductForMeta(catalog, slug);
         if (p) return withMeta(page, productMeta(p, url));
       }
       if (url.pathname === "/category/") {
-        const c = await rpc(env, "get_category", { p_slug: slug }, 300);
+        const c = catalogCategoryForMeta(catalog, slug);
         if (c) return withMeta(page, categoryMeta(c, url));
       }
     } catch {
-      // Supabase ما ردش: نرجعوا الصفحة كما هي
+      // الكتالوج ما تقراش: نرجعوا الصفحة كما هي
     }
     return page;
   },
@@ -43,16 +44,14 @@ const worker = {
 
 export default worker;
 
-// ─── Supabase ───
-// GET بدل POST باش Cloudflare يقدر يخزن الرد شوية (cacheTtl بالثواني) وما نضغطوش على Supabase
-async function rpc(env, fn, args, cacheTtl) {
-  const q = new URLSearchParams(args).toString();
-  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}?${q}`, {
-    headers: { apikey: env.SUPABASE_KEY, Accept: "application/json" },
-    cf: { cacheTtl, cacheEverything: true },
-  });
-  if (!res.ok) throw new Error(`${fn}: ${res.status}`);
-  return res.json();
+async function loadCatalog(url, env) {
+  const res = await env.ASSETS.fetch(new Request(new URL("/catalog.json", url.origin), { headers: { accept: "application/json" } }));
+  if (!res.ok) throw new Error(`catalog: ${res.status}`);
+  const catalog = await res.json();
+  if (catalog.version !== 1 || !Array.isArray(catalog.products) || !Array.isArray(catalog.categories)) throw new Error("catalog: shape");
+  // ملف التجربة يخدم على الجهاز بس، ما يطلعش في Preview ولا الإنتاج
+  if (catalog.fixture && url.hostname !== "localhost" && url.hostname !== "127.0.0.1") throw new Error("catalog: fixture");
+  return catalog;
 }
 
 // نشيلوا العنوان والوصف العامين اللي في الصفحة، ونحطوا متاع المنتج أو القسم
@@ -74,9 +73,9 @@ function withMeta(page, m) {
 async function sitemap(url, env) {
   let data = null;
   try {
-    data = await rpc(env, "get_sitemap", {}, 3600);
+    data = catalogSitemapData(await loadCatalog(url, env));
   } catch {
-    // من غير Supabase نرجعوا الصفحات الثابتة بس
+    // من غير كتالوج نرجعوا الصفحات الثابتة بس
   }
   return new Response(sitemapXml(url.origin, data), {
     headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" },

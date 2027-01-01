@@ -2,7 +2,7 @@
 // المعلومات اللي يحطها الـ Worker في صفحة المنتج والقسم، ونص sitemap.xml
 // ════════════════════════════════════════════════════════════════
 //
-// دوال عادية: تاخذ البيانات من Supabase وترجع نص. ما تكلمش النت ولا Cloudflare،
+// دوال عادية: تاخذ البيانات من الكتالوج الثابت وترجع نص. ما تكلمش النت ولا Cloudflare،
 // فنختبروها بروحها في worker/meta.test.ts. اللي يجيب البيانات ويركّبها في الصفحة هو worker/index.js.
 
 import { fill, texts } from "../src/texts";
@@ -14,7 +14,7 @@ export function productMeta(p, url) {
   const price = prices.length ? Math.min(...prices) : null;
   const priceText = price === null ? "" : `${formatPrice(price)} ${texts.site.currency}`;
   const description = clip(p.description) || fill(texts.seo.productDescription, { name: p.name, price: priceText });
-  const image = (p.images || [])[0];
+  const image = absoluteImage((p.images || [])[0], url);
   const pageUrl = url.origin + url.pathname + "?slug=" + encodeURIComponent(p.slug);
 
   // بيانات منظمة لـ Google (يقدر يطلع السعر تحت اسم المنتج في البحث)
@@ -23,7 +23,7 @@ export function productMeta(p, url) {
     "@type": "Product",
     name: p.name,
     description,
-    image: p.images || [],
+    image: (p.images || []).map((i) => absoluteImage(i, url)).filter(Boolean),
     url: pageUrl,
     ...(price !== null
       ? {
@@ -44,13 +44,68 @@ export function productMeta(p, url) {
 export function categoryMeta(c, url) {
   const name = c.category.name;
   const pageUrl = url.origin + url.pathname + "?slug=" + encodeURIComponent(c.category.slug);
-  const image = ((c.products || []).find((x) => x.image) || {}).image;
+  const image = absoluteImage(((c.products || []).find((x) => x.image) || {}).image, url);
   return {
     title: texts.site.titleTemplate.replace("%s", name),
     description: fill(texts.seo.categoryDescription, { name }),
     image,
     url: pageUrl,
     type: "website",
+  };
+}
+
+
+/** صورة الكتالوج على نفس الدومين؛ واتساب وGoogle يحتاجوا رابط كامل مش /catalog-images/... */
+export function absoluteImage(image, url) {
+  if (!image) return undefined;
+  try {
+    return new URL(image, url.origin).href;
+  } catch {
+    return undefined;
+  }
+}
+
+function catalogImage(image, thumb = false) {
+  if (!image) return null;
+  if (typeof image === "string") return image;
+  return thumb ? image.thumb || image.src : image.src;
+}
+
+function variantPrice(v, now = new Date()) {
+  const base = Number(v.basePrice ?? v.price ?? 0);
+  const sale = v.salePrice === null || v.salePrice === undefined ? null : Number(v.salePrice);
+  const saleActive = sale !== null && sale < base && (!v.saleEndsAt || Date.parse(v.saleEndsAt) > now.getTime());
+  return saleActive ? sale : base;
+}
+
+/** شكل المنتج اللي تحتاجه الميتا بس، من غير ما نعاودوا حسابات صفحة المنتج كلها */
+export function catalogProductForMeta(catalog, slug) {
+  const p = (catalog?.products || []).find((x) => x.slug === slug);
+  if (!p) return null;
+  return {
+    name: p.name,
+    slug: p.slug,
+    description: p.description,
+    images: (p.images || []).map((i) => catalogImage(i)).filter(Boolean),
+    variants: (p.variants || []).map((v) => ({ price: variantPrice(v), stock: Number(v.stock || 0) })),
+  };
+}
+
+export function catalogCategoryForMeta(catalog, slug) {
+  const category = (catalog?.categories || []).find((c) => c.slug === slug && c.isActive !== false);
+  if (!category) return null;
+  const parentById = new Map((catalog.categories || []).map((c) => [c.id, c.parentId]));
+  const products = (catalog.products || [])
+    .filter((p) => p.categoryId === category.id || parentById.get(p.categoryId) === category.id)
+    .map((p) => ({ image: catalogImage((p.images || [])[0], true) }));
+  return { category: { name: category.name, slug: category.slug }, products };
+}
+
+export function catalogSitemapData(catalog) {
+  if (!catalog) return null;
+  return {
+    categories: (catalog.categories || []).filter((c) => c.isActive !== false).map((c) => c.slug),
+    products: (catalog.products || []).map((p) => ({ slug: p.slug, updatedAt: p.updatedAt })),
   };
 }
 
@@ -73,7 +128,7 @@ export function metaTags(m) {
   ].join("");
 }
 
-/** نص sitemap.xml. data من get_sitemap، ولو null نرجعوا الصفحات الثابتة بس */
+/** نص sitemap.xml. data من الكتالوج الثابت، ولو null نرجعوا الصفحات الثابتة بس */
 export function sitemapXml(base, data) {
   const pages = ["/", "/categories/", "/offers/", "/delivery/"].map((p) => ({ loc: base + p }));
   for (const slug of (data && data.categories) || []) pages.push({ loc: `${base}/category/?slug=${encodeURIComponent(slug)}` });

@@ -1,0 +1,2804 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T23:15:55.914Z",
+  "source": "backup",
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "address": "",
+    "instagram": "",
+    "facebook": "",
+    "pay_sadad": "1",
+    "pay_edfali": "1",
+    "pay_local_card": "1"
+  },
+  "banners": [
+    {
+      "id": "8779a047-5de4-473f-a039-131ae3850a9e",
+      "title": "Versace Bright Crystal",
+      "subtitle": "عرض مميز · 552 د.ل",
+      "image": {
+        "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp",
+        "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp"
+      },
+      "link": "/product/?slug=versace-bright-crystal",
+      "bgColor": "#F6ECE9",
+      "sortOrder": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "name": "عطور",
+      "slug": "perfumes",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "name": "عطور نسائية",
+      "slug": "women-perfumes",
+      "image": null,
+      "parentId": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "aac38b1a-1782-46f9-bc8f-03364ff3f38d",
+      "name": "عطور رجالية",
+      "slug": "men-perfumes",
+      "image": null,
+      "parentId": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "27369777-bc2c-453a-ba31-fdc1977b71c2",
+      "name": "عطور أطفال",
+      "slug": "kids-perfumes",
+      "image": null,
+      "parentId": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "bd32cdd8-6cdf-40e5-a99b-bcccd0696b51",
+      "name": "بخاخات الجسم والشعر",
+      "slug": "body-hair-mists",
+      "image": null,
+      "parentId": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "7efc9e5e-c432-45f8-805c-6a46d78ce505",
+      "name": "بخور ومعطرات",
+      "slug": "incense",
+      "image": null,
+      "parentId": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "name": "مكياج",
+      "slug": "makeup",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cb58df61-a9e3-4efc-8573-6773c3579f90",
+      "name": "بودرة",
+      "slug": "powder",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "68230995-0a80-48bf-bf56-7da43665123d",
+      "name": "كريم أساس",
+      "slug": "foundation",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "3be26be1-8737-45d2-a493-22bc7a9dcab2",
+      "name": "كونسيلر",
+      "slug": "concealer",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "c55d84c6-7892-415f-b2ee-8a9ce624cd19",
+      "name": "برايمر ومثبت",
+      "slug": "primer-setting",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "91e5a0c5-9f1b-47d4-958f-59c21e6b5025",
+      "name": "أحمر خدود",
+      "slug": "blush",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "3638348f-0a85-4497-9900-0afd449ea4f9",
+      "name": "برونزر وهايلايتر",
+      "slug": "bronzer-highlighter",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "1749114d-c5c7-4120-98c7-2c1ca07c9dd5",
+      "name": "مكياج عيون",
+      "slug": "eye-makeup",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "41b0d5ad-0573-447f-954e-b9db25edf980",
+      "name": "آيلاينر وكحل",
+      "slug": "eyeliner",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 8,
+      "isActive": true
+    },
+    {
+      "id": "09ed2006-89d1-4305-8dec-8b5eb3a8696f",
+      "name": "رموش صناعية",
+      "slug": "lashes",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 9,
+      "isActive": true
+    },
+    {
+      "id": "cc8e03f3-88b6-4dc1-aaca-c4853dbfd064",
+      "name": "مزيل مكياج",
+      "slug": "makeup-remover",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 11,
+      "isActive": true
+    },
+    {
+      "id": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "name": "العناية بالشعر",
+      "slug": "hair-care",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "204df89c-6c61-409e-b1ba-41d8ed10e880",
+      "name": "شامبو",
+      "slug": "shampoo",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "9baa6b47-5199-496e-bfe5-ade996a81022",
+      "name": "بلسم",
+      "slug": "conditioner",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "8648cbb0-ab7b-4d9f-ab0a-f53ecaa37af6",
+      "name": "صبغة",
+      "slug": "hair-color",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "ad0a104f-9de9-45d3-9f6a-79bea6f67bad",
+      "name": "زيوت",
+      "slug": "hair-oils",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "62dba013-bcf5-4632-b574-834dbee3982f",
+      "name": "ماسكات",
+      "slug": "hair-masks",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "name": "العناية بالوجه",
+      "slug": "face-care",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "26b8dd94-551b-49c5-9c68-3e83b671af44",
+      "name": "غسول",
+      "slug": "cleanser",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "45c4ea74-e6ef-4e5e-8660-931a56e4e0c0",
+      "name": "مرطب",
+      "slug": "face-moisturizer",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "7d01a7be-6332-49b8-a40f-d6aa660eca83",
+      "name": "تونر",
+      "slug": "toner",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "ee7df558-1482-4b1d-8474-a6efd9ad1705",
+      "name": "سيروم",
+      "slug": "face-serum",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "954ee85a-3a02-4f5f-bbff-7398d9ef9b0b",
+      "name": "مقشر",
+      "slug": "face-scrub",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "421375f5-a764-4de6-aee8-bac44cf65710",
+      "name": "واقي شمس",
+      "slug": "sunscreen",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "9464b31b-8e98-4059-b6d8-ba297ac61774",
+      "name": "ماسكات وجه",
+      "slug": "face-masks",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "name": "العناية بالجسم",
+      "slug": "body-care",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "b5647418-1589-4cc9-ad47-3e7c64580ed7",
+      "name": "مرطب",
+      "slug": "body-moisturizer",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "8cd252fc-b6ab-4cca-8e5d-a5ef8222ce07",
+      "name": "ماسك",
+      "slug": "body-mask",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "7b928813-8b4f-46f0-91bd-4f87895248d4",
+      "name": "مقشر",
+      "slug": "body-scrub",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "2491060a-8733-4030-8ff9-a5ed835c4046",
+      "name": "زيوت جسم",
+      "slug": "body-oils",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "5a3181e2-f06b-45c3-b5b3-de2da25f10e2",
+      "name": "مزيل عرق",
+      "slug": "deodorant",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "13df0437-e74f-4fb5-9aa3-9e5f952ed6ba",
+      "name": "شاور جل وصابون",
+      "slug": "shower",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "5e7fd48f-3680-4ba2-9e68-c1857bc860d2",
+      "name": "إزالة الشعر",
+      "slug": "hair-removal",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "a1b7d0db-b164-4594-baa5-d407f042260e",
+      "name": "حقائب",
+      "slug": "bags",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 10,
+      "isActive": true
+    },
+    {
+      "id": "944c6cb6-bbcf-4b50-81f7-4d7193623a9c",
+      "name": "حقائب مكياج",
+      "slug": "makeup-bags",
+      "image": null,
+      "parentId": "a1b7d0db-b164-4594-baa5-d407f042260e",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "6edcfbb6-f99c-4e91-8890-0ee94c0470bd",
+      "name": "منظمات",
+      "slug": "organizers",
+      "image": null,
+      "parentId": "a1b7d0db-b164-4594-baa5-d407f042260e",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "name": "إكسسوارات",
+      "slug": "accessories",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 11,
+      "isActive": true
+    },
+    {
+      "id": "80afeac1-3691-4ffd-b8ee-41ac3e0b30a2",
+      "name": "سيروم",
+      "slug": "hair-serums",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "afb363eb-54b5-44b9-a374-ef82abef2cb0",
+      "name": "فرش شعر",
+      "slug": "hair-brushes",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "8fa72939-cac8-459f-9945-ce68ca2d77bf",
+      "name": "العدسات والاظافر",
+      "slug": "lenses",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "f045542d-e907-48c5-a825-50294f4fca87",
+      "name": "أقلام حواجب",
+      "slug": "brow-pencils",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 9,
+      "isActive": true
+    },
+    {
+      "id": "35686f31-fda8-4c42-bfa7-0f827c7dce1b",
+      "name": "جل وصبغة حواجب",
+      "slug": "brow-gel",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 10,
+      "isActive": true
+    },
+    {
+      "id": "52dd2725-2c37-49f2-b341-6cb9118b5d58",
+      "name": "مكياج شفايف",
+      "slug": "lips",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "e2ebfeab-67b5-449d-8d80-54c03428c638",
+      "name": "أظافر صناعية",
+      "slug": "press-on-nails",
+      "image": null,
+      "parentId": "8fa72939-cac8-459f-9945-ce68ca2d77bf",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "a297b52e-f43a-46a4-a587-6384ad0d9429",
+      "name": "فرش مكياج",
+      "slug": "makeup-brushes",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 12,
+      "isActive": true
+    },
+    {
+      "id": "226d16ae-d955-45c0-a6dd-9763979cd1e9",
+      "name": "إسفنج وبيوتي بلندر",
+      "slug": "sponges",
+      "image": null,
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 13,
+      "isActive": true
+    },
+    {
+      "id": "ec08f77c-8962-4ed2-bca1-4fcc91d70f5d",
+      "name": "طلاء أظافر",
+      "slug": "nail-polish",
+      "image": null,
+      "parentId": "8fa72939-cac8-459f-9945-ce68ca2d77bf",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "6cae9424-e55d-4326-a837-05159d47c256",
+      "name": "مزيل طلاء",
+      "slug": "polish-remover",
+      "image": null,
+      "parentId": "8fa72939-cac8-459f-9945-ce68ca2d77bf",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "48e53d0c-2d75-4bdb-8ffb-c69d9300c78a",
+      "name": "عدسات ملونة",
+      "slug": "color-lenses",
+      "image": null,
+      "parentId": "8fa72939-cac8-459f-9945-ce68ca2d77bf",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "5135ce1f-aaaf-4ac7-a409-a978d7ac8440",
+      "name": "محاليل وعلب",
+      "slug": "lens-care",
+      "image": null,
+      "parentId": "8fa72939-cac8-459f-9945-ce68ca2d77bf",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "3906576d-2b34-4f38-a190-13b0ae5493e6",
+      "name": "أجهزة الشعر",
+      "slug": "hair-devices",
+      "image": null,
+      "parentId": "aa566def-52c9-444a-afea-73e6a70cd7d0",
+      "sortOrder": 0,
+      "isActive": true
+    },
+    {
+      "id": "bbb9a57c-ced0-40a1-8857-9b0fc6e6b00c",
+      "name": "أجهزة الجسم",
+      "slug": "body-devices",
+      "image": null,
+      "parentId": "c6270031-77ae-420c-95c8-14cd6491b212",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "ab56b5dc-6f7d-4ef5-ac3a-27a1c2b38021",
+      "name": "أجهزة الوجه",
+      "slug": "face-devices",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "77685559-41e9-4d7f-a962-3a74aa9d44ad",
+      "name": "أدوات الحواجب",
+      "slug": "brow-tools",
+      "image": null,
+      "parentId": "c2a88f14-01c0-48aa-909b-deb9c234a99a",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "3a0afbfc-e6d4-4ef4-a001-b57bd74dddce",
+      "name": "مرايات",
+      "slug": "mirrors",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 10,
+      "isActive": true
+    },
+    {
+      "id": "329bc4dc-c523-48b8-a063-64a8c7239fba",
+      "name": "إكسسوارات شعر",
+      "slug": "hair-accessories",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 9,
+      "isActive": true
+    },
+    {
+      "id": "341f2b41-6a0d-48e1-a652-1c0dc0d96c94",
+      "name": "ماسكرا",
+      "slug": "mascara",
+      "image": {
+        "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/categories/mxqbuu4x-9bba3d31.jpg",
+        "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/categories/mxqbuu4x-9bba3d31.jpg"
+      },
+      "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "371b69ee-5730-4191-855b-25208ca2ea46",
+      "name": "هدايا ومجموعات",
+      "slug": "gifts",
+      "image": null,
+      "parentId": null,
+      "sortOrder": 13,
+      "isActive": true
+    },
+    {
+      "id": "35f073de-f053-46dc-89aa-3d7c8a012c87",
+      "name": "أطقم زركون",
+      "slug": "zircon-sets",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "00eca7ab-ea19-4c8d-a3fb-4a3994870a4c",
+      "name": "إكسسوارات أطفال",
+      "slug": "kids-accessories",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "8b0c06b2-5761-4654-926f-7f815a38b5e5",
+      "name": "خواتم",
+      "slug": "rings",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "name": "أساور",
+      "slug": "bracelets",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "a54b4195-a57a-447b-94bd-b7eea53dc1cb",
+      "name": "ساعات نسائية",
+      "slug": "women-watches",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "77fd848c-9448-481c-8ee7-97458238055a",
+      "name": "ساعات رجالية",
+      "slug": "men-watches",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "c08b3fe1-a72d-4119-9afa-623871b0760c",
+      "name": "ساعات أطفال",
+      "slug": "kids-watches",
+      "image": null,
+      "parentId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "sortOrder": 8,
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": "db96d8e6-adac-45e2-b2e5-6edd0071509a",
+      "name": "طقم زاركون اسوارة وخاتم",
+      "slug": "طقم-زاركون-اسوارة-وخاتم",
+      "description": "",
+      "categoryId": "35f073de-f053-46dc-89aa-3d7c8a012c87",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-20 10:28:12.815005+00",
+      "updatedAt": "2026-12-20 10:28:12.815005+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpdd1w-7ce3f608.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpdd1w-7ce3f608.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "df0089b4-2f65-4cc2-908a-4a9f6b8a9717",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 65,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 65,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "cfd0037f-3e31-42b0-b637-694e15f7f999",
+      "name": "طقم زركون اسوارة وخاتم",
+      "slug": "طقم-زركون-اسوارة-وخاتم",
+      "description": "",
+      "categoryId": "35f073de-f053-46dc-89aa-3d7c8a012c87",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-20 10:27:24.409641+00",
+      "updatedAt": "2026-12-20 10:27:24.409641+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpcbnq-61e4e35d.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpcbnq-61e4e35d.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "e942c76b-b600-425e-acd6-ef8fc5beef38",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 65,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 65,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "ccdf5238-223f-4274-880d-0d3c28a2e54a",
+      "name": "اسوارة بالخاتم",
+      "slug": "اسوارة-بالخاتم",
+      "description": "",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-20 10:26:23.985532+00",
+      "updatedAt": "2026-12-20 10:26:23.985532+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpb10v-b0a1fbc7.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpb10v-b0a1fbc7.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "401f6563-5d90-47a7-a7a0-888d99a22c84",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 65,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 65,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "13150e82-5127-45d6-a49a-b1c6b73f43b9",
+      "name": "اسوارة بالخاتم",
+      "slug": "اسوارة",
+      "description": "",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-20 10:25:24.919532+00",
+      "updatedAt": "2026-12-20 10:25:33.965864+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvp9rg9-71de3d15.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvp9rg9-71de3d15.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "81860dfa-3b96-42d5-bb0e-799fe50ef744",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 65,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 65,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "ce802b82-7dba-45d4-90e9-c3056006dbe1",
+      "name": "بلاشر",
+      "slug": "بلاشر-2",
+      "description": "بلاشر بمركبات طبيعية مطفي ناعم على البشرة يدوم طويلا ويعطي اشراقا للبشرة",
+      "categoryId": "91e5a0c5-9f1b-47d4-958f-59c21e6b5025",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-18 22:49:28.156512+00",
+      "updatedAt": "2026-12-18 22:49:47.109896+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkzd7m-576aa4ad.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkzd7m-576aa4ad.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "9accab93-6229-45c1-848d-6a1cf213b8f3",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 55,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 55,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "2f16d462-5859-479d-9c30-b229473c4d0d",
+      "name": "بلاشر",
+      "slug": "بلاشر",
+      "description": "بلاشر بمركبات طبيعية مطفي ناعم على البشرة يدوم طويلا ويعطي اشراقا للبشرة",
+      "categoryId": "91e5a0c5-9f1b-47d4-958f-59c21e6b5025",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-18 22:48:08.356143+00",
+      "updatedAt": "2026-12-18 22:48:08.356143+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkx842-c732e408.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkx842-c732e408.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "c68df485-05e2-4417-87db-1ec3e69d4ad2",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 55,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 55,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "01c0e6a7-11ee-4c6b-9bc7-a936f769a429",
+      "name": "بلاشر أو تو أو",
+      "slug": "بلاشر-أو-تو-أو",
+      "description": "بلاشر بمركبات طبيعية مطفي ناعم على البشرة يدوم طويلا ويعطي اشراقا للبشرة",
+      "categoryId": "91e5a0c5-9f1b-47d4-958f-59c21e6b5025",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-18 22:45:53.508571+00",
+      "updatedAt": "2026-12-18 22:47:07.341672+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkubk9-0bb302d5.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkubk9-0bb302d5.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "45aa4616-4893-4f2f-859b-701ca98f5673",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 55,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 55,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "a7ca5c3f-921d-47da-973f-fcb65e044ab8",
+      "name": "قلادة توليب",
+      "slug": "قلادة-توليب-3",
+      "description": "قلادة بتصميم أنيق مستوحة من زهرة التوليب، يجمع بين الرقة والفخامة. يتوسطه حجر كريستالي لامع داخل إطار ذهبي ناعم، مع تفاصيل أوراق مرصعة تضيف لمسة راقية تناسب الاستخدام اليومي والمناسبات الخاصة.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-18 16:06:31.671494+00",
+      "updatedAt": "2026-12-18 16:07:00.888849+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ld19-bcaf1ec4.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ld19-bcaf1ec4.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "8d4874f3-93eb-485d-8c5f-f409d7d8b97e",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "4b713b36-e97e-4142-9263-426a1c0018a1",
+      "name": "قلادة توليب",
+      "slug": "قلادة-توليب-2",
+      "description": "قلادة بتصميم أنيق مستوحة من زهرة التوليب، يجمع بين الرقة والفخامة. يتوسطه حجر كريستالي لامع داخل إطار ذهبي ناعم، مع تفاصيل أوراق مرصعة تضيف لمسة راقية تناسب الاستخدام اليومي والمناسبات الخاصة.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-18 16:06:10.2376+00",
+      "updatedAt": "2026-12-18 16:06:13.684081+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6k9y6-d37be7b3.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6k9y6-d37be7b3.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "4c46be93-4f9f-4fac-b8de-e62e83a22f06",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "f08b7f48-9a54-4941-8c62-ccbe687bb887",
+      "name": "قلادة توليب",
+      "slug": "قلادة-توليب",
+      "description": "قلادة بتصميم أنيق مستوحة من زهرة التوليب، يجمع بين الرقة والفخامة. يتوسطه حجر كريستالي لامع داخل إطار ذهبي ناعم، مع تفاصيل أوراق مرصعة تضيف لمسة راقية تناسب الاستخدام اليومي والمناسبات الخاصة.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-18 16:05:34.042233+00",
+      "updatedAt": "2026-12-18 16:05:46.784335+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ji0y-819bbfb0.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ji0y-819bbfb0.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "5168b6ae-1d59-453c-aab4-1f7408bcd887",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "5fb57445-1817-4ed3-b10d-3544cf9f96f7",
+      "name": "إسوارة وخاتم بتصميم روبرتو كوين",
+      "slug": "إسوارة-وخاتم-بتصميم-روبرتو-كوين",
+      "description": "تألقي بإطلالة تجمع بين الكلاسيكية الفاخرة والحرفية الإيطالية الدقيقة مع هذا الطقم الأنيق المستوحى من مجموعة برينسيس فلاور (Princess Flower) لدار روبرتو كوين. يتميز هذا الإصدار بزهور رباعية بارزة مرصعة بالكامل لتمنحكِ حضوراً لافتاً وبريقاً استثنائياً يشبه صياغة الذهب الإيطالي",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 16:11:08.225171+00",
+      "updatedAt": "2026-12-17 16:11:08.225171+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrrat77-9e5bdf1f.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrrat77-9e5bdf1f.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "d714e280-f66c-44fb-aea5-06495d93c237",
+          "name": "(زهور بارزة) – بلاكيور مرصع بالزيركون",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "b79d42ef-3631-42c6-9d4e-6cff9864e236",
+      "name": "اسوارة وخاتم روبرتو كوين",
+      "slug": "اسوارة-وخاتم-روبرتو-كوين",
+      "description": "اسوارة وخاتم روبرتو كوين(Roberto Coin)،  مستوحاة من مجموعة \"برينسيس فلاور\" (Princess Flower).\nبلاكيور",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 16:01:50.8216+00",
+      "updatedAt": "2026-12-17 16:08:14.232367+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqyv6c-bb3f1ec6.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqyv6c-bb3f1ec6.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "1a183f0e-af08-41c4-9579-b743a26bb640",
+          "name": "بلاكيور مرصع بالزيركون",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "5f1a4317-12c8-407f-aea0-9c418cc0bd2e",
+      "name": "إسوارة وخاتم من روبرتو كوين",
+      "slug": "طقم-بلاك-يور",
+      "description": "أضيفي لمسة من الفخامة الإيطالية الخالدة إلى إطلالتك مع هذا الطقم الراقي المستوحى من تصميم دار روبرتو كوين (Roberto Coin) الشهير. يجمع الطقم بين دقة الصياغة الكلاسيكية والتفاصيل العصرية، ليمنحكِ مظهر الذهب الإيطالي",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:57:22.717355+00",
+      "updatedAt": "2026-12-17 16:07:46.261782+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqt48b-3905e6ac.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqt48b-3905e6ac.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "cf3dd820-042e-4485-8458-778a885dd0d3",
+          "name": "بلاكيور مرصع بالزيركون",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "d818ab83-6216-4d98-a6bd-a9258b4c57ee",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب-7",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:52:31.629481+00",
+      "updatedAt": "2026-12-17 15:52:31.629481+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqmvpd-f78d1fbe.png",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqmvpd-f78d1fbe.png"
+        }
+      ],
+      "variants": [
+        {
+          "id": "d370ab4c-3e5c-4639-a9d2-5f4ea7d80605",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "06f03f81-ebec-4c9e-bebc-fef412b5ecaf",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب-6",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:49:58.434235+00",
+      "updatedAt": "2026-12-17 15:51:32.658579+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqlm4c-fa40ed63.png",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqlm4c-fa40ed63.png"
+        }
+      ],
+      "variants": [
+        {
+          "id": "0b9ad87c-483f-4023-a372-39537c950b81",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "b8c82b77-f8ac-4808-84ca-447370b8e943",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب-5",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:49:24.356691+00",
+      "updatedAt": "2026-12-17 15:49:24.356691+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqiv4k-e0ec0a8d.png",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqiv4k-e0ec0a8d.png"
+        }
+      ],
+      "variants": [
+        {
+          "id": "52df001d-ae50-4a13-8a3f-b1117908e37f",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "affc7dcf-0c60-43f5-963e-a4e27e081aba",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب-4",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:47:58.537541+00",
+      "updatedAt": "2026-12-17 15:48:08.577899+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqh0wx-9e26ba01.png",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqh0wx-9e26ba01.png"
+        }
+      ],
+      "variants": [
+        {
+          "id": "e2a86ab0-2210-46f6-b79c-393c199afa5c",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "91d423fc-aa4d-42f8-bf0e-7112248a5c87",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب-3",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:47:03.473484+00",
+      "updatedAt": "2026-12-17 15:47:03.473484+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqfuey-fa7a19c6.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqfuey-fa7a19c6.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "d8140f3f-2430-4753-9bfb-e2284ccefdfd",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "b1d5211b-40c2-4418-a154-6f33c4c5aa56",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب-2",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:46:19.57916+00",
+      "updatedAt": "2026-12-17 15:46:19.57916+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqewlo-832b0a21.png",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqewlo-832b0a21.png"
+        }
+      ],
+      "variants": [
+        {
+          "id": "1662fdf9-7228-4df2-80c2-48ff827ada08",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "6cc83522-9d5a-47f8-a1eb-d5e280b927e8",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-9",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:44:01.914162+00",
+      "updatedAt": "2026-12-17 15:44:01.914162+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqbyck-7115eedc.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqbyck-7115eedc.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "07703aa2-0127-4f4d-9e16-37340e3f4e7c",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "77181dfe-a78d-45a1-9eb6-94395a3a6bea",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-8",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:43:07.776466+00",
+      "updatedAt": "2026-12-17 15:43:07.776466+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqask9-0ddda03c.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqask9-0ddda03c.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "6b963f38-194f-44ba-bcef-83f17119d4ac",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "e632958a-541c-401c-8dc9-b243c72fe17a",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-7",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:42:29.964563+00",
+      "updatedAt": "2026-12-17 15:42:34.446092+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9zfi-3784d777.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9zfi-3784d777.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "b5828cd0-b20a-4a9f-9f0a-43f5a507a359",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "3ba04722-bc47-414c-9298-d64c80448971",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-6",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:42:03.280466+00",
+      "updatedAt": "2026-12-17 15:42:03.280466+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9esd-2ec21f30.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9esd-2ec21f30.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "13e6c863-559e-415b-a065-778aedb456bc",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "49267f62-51c5-449b-9a87-e386e543283a",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-5",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:41:28.599639+00",
+      "updatedAt": "2026-12-17 15:41:28.599639+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq8o0r-cd4f7ba4.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq8o0r-cd4f7ba4.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "0be11f59-a8d9-42bf-9f84-932ae301d04a",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "cb0c8dc8-39e4-4d2a-aa74-f6a87290b5a0",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-4",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:40:49.131318+00",
+      "updatedAt": "2026-12-17 15:40:49.131318+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq7tke-c79e3cd7.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq7tke-c79e3cd7.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "2313c5af-5590-4421-86e7-1363c816c57f",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "cb6d3d49-2b75-4bc5-a27d-064615cd03f2",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-3",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:40:07.973304+00",
+      "updatedAt": "2026-12-17 15:40:07.973304+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq6xtc-ea20085a.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq6xtc-ea20085a.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "5043959e-e98d-48d6-a4f7-2403eda949a9",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "26a33573-e651-466c-be3a-6c055a04efac",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب-2",
+      "description": "",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:39:13.423132+00",
+      "updatedAt": "2026-12-17 15:39:16.128719+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq5rrh-b82a5dc0.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq5rrh-b82a5dc0.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "a34e3f60-7996-492e-aa1b-eeee42f878ba",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "e54f5c85-270c-40d9-b477-c4dee61e11d5",
+      "name": "قلم شفاه مطفي",
+      "slug": "قلم-شفاه-مطفي",
+      "description": "قلم أو.تو.أو للشفاه غير اللامع مصمم لمنح الشفاه لوناً غنيّاً ومظهراً غير لامع، مع تركيبة ناعمة وسهلة التطبيق تمنح الشفاه تغطية متساوية وثباتاً طوال اليوم.",
+      "categoryId": "52dd2725-2c37-49f2-b341-6cb9118b5d58",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:36:19.590507+00",
+      "updatedAt": "2026-12-17 15:37:08.616829+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21mu-137b4aa8.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21mu-137b4aa8.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21zj-9248c364.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21zj-9248c364.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq22ch-54728742.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq22ch-54728742.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq2xur-9b0c721e.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq2xur-9b0c721e.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "2fadbf6f-3608-4004-9862-4154f2466a78",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "3498a3c6-7a8a-4df6-b6b7-2cae280e37f5",
+      "name": "قلم شفاه مخملي",
+      "slug": "قلم-شفاه-مخملي",
+      "description": "قلم أو.تو.أو لأحمر الشفاه غير اللامع مصمم لمنح الشفاه لوناً غنيّاً ومظهراً غير لامع، مع تركيبة ناعمة وسهلة التطبيق تمنح الشفاه تغطية متساوية وثباتاً طوال اليوم.",
+      "categoryId": "52dd2725-2c37-49f2-b341-6cb9118b5d58",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:34:14.989594+00",
+      "updatedAt": "2026-12-17 15:34:44.79452+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzdi6-1329eb65.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzdi6-1329eb65.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzeoa-a3bf975c.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzeoa-a3bf975c.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzf1o-73a76436.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzf1o-73a76436.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzfkx-13e9cce1.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzfkx-13e9cce1.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "740989a6-0533-4049-9f6d-8d6cbd71df51",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "bd82aa5b-00ec-4471-ae0d-65a66b52ecf5",
+      "name": "قلم شفاه",
+      "slug": "قلم-شفاه",
+      "description": "قلم أو.تو.أو للشفاه غير اللامع مصمم لمنح الشفاه لوناً غنيّاً ومظهراً غير لامع، مع تركيبة ناعمة وسهلة التطبيق تمنح الشفاه تغطية متساوية وثباتاً طوال اليوم.",
+      "categoryId": "52dd2725-2c37-49f2-b341-6cb9118b5d58",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 15:32:35.325738+00",
+      "updatedAt": "2026-12-17 15:33:11.040845+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx8ny-c379e830.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx8ny-c379e830.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx90i-3ed0cfd8.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx90i-3ed0cfd8.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx9mt-7fe1a869.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx9mt-7fe1a869.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxado-72239ee8.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxado-72239ee8.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxccl-94b60ef5.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxccl-94b60ef5.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "d015919b-62f7-4031-98d9-ecda14e4d3a1",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "e5768702-4887-4dc1-af07-2c373708b0a7",
+      "name": "قلم شفاه مطفي",
+      "slug": "قلم-احمر-شفاه-مطفي",
+      "description": "قلم أو.تو.أو لأحمر الشفاه غير اللامع مصمم لمنح الشفاه لوناً غنيّاً ومظهراً غير لامع، مع تركيبة ناعمة وسهلة التطبيق تمنح الشفاه تغطية متساوية وثباتاً طوال اليوم.",
+      "categoryId": "52dd2725-2c37-49f2-b341-6cb9118b5d58",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-17 12:22:40.635889+00",
+      "updatedAt": "2026-12-17 15:36:39.024865+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj80s4-be12902d.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj80s4-be12902d.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj7x1p-4698c7ec.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj7x1p-4698c7ec.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj82ox-8b9011c1.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj82ox-8b9011c1.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj838x-56155e2e.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj838x-56155e2e.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj83xd-d8ecf864.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj83xd-d8ecf864.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj886o-aa505c2e.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj886o-aa505c2e.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "952c360b-ed6b-4e4e-ba2c-2e33ae6752e1",
+          "name": "02",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        },
+        {
+          "id": "b077e210-1a55-4adf-b674-eb61a5133c9a",
+          "name": "03",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 1
+        },
+        {
+          "id": "b48097d9-3500-42ba-81e0-72d28ba66275",
+          "name": "04",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 2
+        },
+        {
+          "id": "da0cfccc-c4cc-472f-9cac-17c2f5470f72",
+          "name": "06",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "c49b8008-2c0b-4ec4-8fc7-73f8861417d0",
+      "name": "اسوارة زهرة التوليب",
+      "slug": "اسوارة-زهرة-التوليب",
+      "description": "اسوارة زهرة التوليب متوفرة بثمانية اللوان تصميم رقيق وأنيق بفصوص زاركون بلمعة مميزة. تناسب اللبس اليومي، وتزيد طلتك حلاوة فالمناسبات. تقدر تلبسها بروحها ولا تنسّقها مع عقد زهرة التوليب لطقم متكامل.\n\nخيار سمح كهدية لحد غالي عليك، ولا قطعة فريدة تتميز بيها ليك.",
+      "categoryId": "ad4f5227-05f5-444c-8200-a0e82c945559",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-16 17:23:53.482135+00",
+      "updatedAt": "2026-12-17 15:38:11.393278+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqegj1v-4019a603.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqegj1v-4019a603.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "9ff463a3-b167-441b-b917-6b03f1d5b2fe",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 40,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 40,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "003b1a34-0988-4ef7-b21f-bc4bfd4bc09a",
+      "name": "عقد زهرة التوليب",
+      "slug": "عقد-زهرة-التوليب",
+      "description": "عقد زهرة التوليب، متوفر بِ8 اللوان تصميم ناعم ومتناسق يعطي إطلالة راقية وملفتة. الفصوص مركّبة بعناية وبتوزيع أنيق يبرز لمعة الزاركون، ويخليه خيار مميز سواء للبس اليومي ولا للمناسبات والأعراس.\n\nالقطعة تصلح هدية سمحة ومميزة لحد غالي عليك، ولا قطعة شخصية تزيد تميز لإطلالتك.",
+      "categoryId": "81b4846b-df11-4ff8-865b-8ecfed3fdb20",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-12-16 17:08:58.595026+00",
+      "updatedAt": "2026-12-17 15:45:11.826199+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqdxyil-df4e92f9.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqdxyil-df4e92f9.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "aa670fc8-12d0-403b-a41f-2d10c5b2ea9c",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 50,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 50,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "c7a38bd6-a1b2-44e6-a03c-8247cd55f289",
+      "name": "خمرة واحة",
+      "slug": "خمرة-واحة",
+      "description": "عطر رجالي من شركة لطاقة 100مل",
+      "categoryId": "aac38b1a-1782-46f9-bc8f-03364ff3f38d",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-11-05 13:55:47.586459+00",
+      "updatedAt": "2026-11-05 13:55:47.586459+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lyymy-b42ecd86.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lyymy-b42ecd86.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lz3l6-f5125a97.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lz3l6-f5125a97.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "16eeabca-74fc-4614-9795-8327f9e77561",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 220,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 220,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "165cad75-327e-4432-8a74-653db4661ff4",
+      "name": "طاقم مسك الطهارة",
+      "slug": "طاقم-مسك-الطهارة",
+      "description": "طاقم مسك طهارة 4قطع",
+      "categoryId": "a28d96e7-7aea-436c-8cef-506711fb7025",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-11-05 13:49:18.192212+00",
+      "updatedAt": "2026-11-05 13:49:18.192212+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lqlt3-79cb7659.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lqlt3-79cb7659.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "2915dfe4-e5b0-4aea-8507-664fe564e074",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 150,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 150,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "2986b9ad-fc23-4f15-8dff-20b5d121a8f8",
+      "name": "عطر DEEP WOODS",
+      "slug": "عطر-deep-woods",
+      "description": "عطر رجالي صناعة امارتية عبوة 100 مل",
+      "categoryId": "aac38b1a-1782-46f9-bc8f-03364ff3f38d",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-11-05 13:40:15.796457+00",
+      "updatedAt": "2026-11-05 13:40:15.796457+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lezcp-3ef15711.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lezcp-3ef15711.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "87c8fb53-1897-4e01-bd13-fe33018fcddc",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 150,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 150,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "c3bc1575-908b-414c-8c21-1a9ddfa7a8fa",
+      "name": "عطر الهمبرا Rose",
+      "slug": "عطر-الهمبرا-rose",
+      "description": "عطر نسائي العبوة 30ملي الصنع الإمارات بديل عطر فرزاتشي كرستال",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-11-05 13:34:08.538757+00",
+      "updatedAt": "2026-11-05 13:34:08.538757+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3l7400-68c06e7e.png",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3l7400-68c06e7e.png"
+        }
+      ],
+      "variants": [
+        {
+          "id": "569c4aca-de37-427f-b4ad-db86c2a29503",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 35,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 35,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "52b3b866-fc46-4af3-a161-a84c1b8f3be2",
+      "name": "بكس عساف رجالي",
+      "slug": "بكس-عساف-رجالي",
+      "description": "تلاتة قطع من عطور عساف الاصلي كل عبوة 30ملي",
+      "categoryId": "aac38b1a-1782-46f9-bc8f-03364ff3f38d",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-11-05 12:20:37.89416+00",
+      "updatedAt": "2026-11-05 12:20:37.89416+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikltj-38cc9c2d.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikltj-38cc9c2d.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikm7z-339446b7.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikm7z-339446b7.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "4b161fe5-c893-49b3-be35-81639ddefb09",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 500,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 500,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "d2ba0551-89bb-4a19-874b-8ac33fb6e082",
+      "name": "بكس عطور عساف",
+      "slug": "بكس-عطور-عساف",
+      "description": "3قطع من عطور عساف الاصلي نسائي حجم كل عبوة 30ملي",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": true,
+      "createdAt": "2026-11-05 12:09:24.018866+00",
+      "updatedAt": "2026-11-05 12:09:24.018866+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i65t7-2894f1e8.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i65t7-2894f1e8.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i6694-6e4fde89.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i6694-6e4fde89.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "3cc5b490-4f44-4338-abf2-b260a11246b3",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 490,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 490,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "3e9e8d50-1eb0-4b33-bef2-2f36a6fc48cd",
+      "name": "غسول حب الشباب",
+      "slug": "غسول-حب-الشباب",
+      "description": "غسول حب الشباب الصنع تايلاند الاصلي",
+      "categoryId": "26b8dd94-551b-49c5-9c68-3e83b671af44",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-11-05 12:01:30.138309+00",
+      "updatedAt": "2026-11-05 12:01:30.138309+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw06g-2e527389.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw06g-2e527389.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw0pm-8fb570c1.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw0pm-8fb570c1.jpg"
+        },
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw17f-383c0a21.jpg",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw17f-383c0a21.jpg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "50af8f18-fc60-4326-bcb0-9f23f37800e4",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 20,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 20,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "0495cf8f-6486-4239-a41a-b6daea79d3ed",
+      "name": "عطر نسائي - Emotion",
+      "slug": "emotion",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/emotion.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/emotion.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "b78b29ba-2a53-48b5-ad53-e4991d36ff0d",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 150.75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 150.75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "5e92df8c-f6f4-4562-ac75-84b0fcc1e47b",
+      "name": "عطر نسائي - Relation",
+      "slug": "relation",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/relation.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/relation.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "f4c5fbd3-97ab-4714-8495-d400c154640a",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 150.75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 150.75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "5f764956-d8f4-444d-b4be-629d437854e4",
+      "name": "عطر نسائي - Romance",
+      "slug": "romance",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/romance.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/romance.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "2a95e557-98e3-4b03-be87-9e41936c0407",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 143,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 143,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "8a7567ce-6167-4c88-bbfc-f0bf8210cef2",
+      "name": "عطر نسائي - Catherina",
+      "slug": "catherina",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/catherina.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/catherina.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "9bb90084-1904-46ba-932d-426a5927421b",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 127,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 127,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "905548cb-d735-4703-a92b-f159d57a91f3",
+      "name": "عطر نسائي - Secret",
+      "slug": "secret",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/secret.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/secret.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "67e01fa6-27fb-425f-9eb0-2316a0d9a5b4",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 150.75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 150.75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "966f0cb9-3860-4650-a46b-cc5278473704",
+      "name": "عطر نسائي - يارا لطافة",
+      "slug": "yara",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 20:19:38.423802+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/yara.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/yara.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "ec2fc4fc-9ced-4e10-9687-a9d5cac9a0f3",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 151.75,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 151.75,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "9937fc49-9351-48b9-9779-b2fa2b942d99",
+      "name": "عطر نسائي - Mahasin Crystal",
+      "slug": "mahasin-crystal",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mahasin-crystal.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mahasin-crystal.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "47641cd2-bb8e-4cb2-bf43-8c9dc03cab6d",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 119,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 119,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "a027ca27-c5b9-4bb3-9584-1a568c9628af",
+      "name": "عطر نسائي - أميرة العرب",
+      "slug": "ameerat-al-arab",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/ameerat-al-arab.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/ameerat-al-arab.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "6bd5b5d0-97ba-49a2-b713-93828e53ac10",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 124.25,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 124.25,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "efbc0baf-fed0-4ac6-946e-cb80af3e27d8",
+      "name": "عطر نسائي - Shalis",
+      "slug": "shalis",
+      "description": "",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": false,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/shalis.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/shalis.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "ffaabac2-7bb9-4007-9bd8-d929a6e8d53c",
+          "name": "",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 143,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 143,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "f0ee5610-fdc2-45a6-9607-0731840e66cb",
+      "name": "عطر Versace - Bright Crystal",
+      "slug": "versace-bright-crystal",
+      "description": "عطر نسائي من Versace بلمسة رمان وزهرة الفاوانيا وخشب الماهوجني.",
+      "categoryId": "158763a9-d71a-43c7-973c-0f2bf3673f10",
+      "tags": [],
+      "isFeatured": true,
+      "createdAt": "2026-10-24 19:10:26.827768+00",
+      "updatedAt": "2026-10-24 19:10:26.827768+00",
+      "images": [
+        {
+          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp",
+          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp"
+        }
+      ],
+      "variants": [
+        {
+          "id": "20f6dccc-775e-413c-b0ae-910d72f821ee",
+          "name": "100 مل",
+          "sku": null,
+          "barcode": null,
+          "basePrice": 552,
+          "salePrice": null,
+          "saleEndsAt": null,
+          "price": 552,
+          "compareAt": null,
+          "stock": 20,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ],
+  "delivery": [
+    {
+      "name": "المنطقة الغربية",
+      "cities": [
+        {
+          "id": "fe038cab-a95e-4f16-99a7-d7814493712e",
+          "name": "طرابلس",
+          "fee": 10,
+          "time": "خلال 24 ساعة"
+        },
+        {
+          "id": "5f54e5af-36a1-4874-9a94-1d734bd91d7b",
+          "name": "ضواحي طرابلس",
+          "fee": 15,
+          "time": "خلال 24 ساعة"
+        },
+        {
+          "id": "380b4190-b2be-4f36-8df8-a9d2b198fa2b",
+          "name": "مصراتة",
+          "fee": 20,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "38866026-8547-4f5a-abb3-7ca8d24fd839",
+          "name": "الخمس",
+          "fee": 20,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "7271cffe-227e-4582-8f33-d55a7a45bd30",
+          "name": "الزاوية",
+          "fee": 20,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "357ea72c-0679-4444-a9cc-489e0dd13a2e",
+          "name": "ورشفانة",
+          "fee": 25,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "4bd4e3b5-d400-4138-828c-075f91dd4a8c",
+          "name": "صرمان",
+          "fee": 20,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "2bf4445b-972c-42f6-baf2-969770a25fa6",
+          "name": "صبراتة",
+          "fee": 20,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "06ba8aa8-c269-4ad1-89c8-f8e5059b2810",
+          "name": "العجيلات",
+          "fee": 30,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "e801c55a-cf95-4194-818e-f91873f0ea2c",
+          "name": "زوارة",
+          "fee": 30,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "a539ebec-111a-451d-83e9-89f16e4e8838",
+          "name": "زلطن",
+          "fee": 35,
+          "time": "1-2 أيام"
+        },
+        {
+          "id": "08c77239-c3b5-432d-b967-4c5ef8aa3e48",
+          "name": "رقدالين",
+          "fee": 35,
+          "time": "1-2 أيام"
+        }
+      ]
+    },
+    {
+      "name": "الجبل الغربي",
+      "cities": [
+        {
+          "id": "451fedcc-a2da-4be0-8761-0b9fabd66429",
+          "name": "غريان",
+          "fee": 25,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "a1d50abc-9a8b-4bdc-9888-3e80c0af2a51",
+          "name": "يفرن",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "18a3e21b-c113-4a47-9516-92300568b48e",
+          "name": "ككلة",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "dd9ad5d7-c4db-43a1-b7cd-88a6595c78cd",
+          "name": "الزنتان",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "d8109872-0e4b-4b1b-9e59-3e8f3ed6c469",
+          "name": "جادو",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "521ba4ad-75ef-48aa-aa46-c5501e269e72",
+          "name": "الرحيبات",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "60cb7acb-000d-467a-bd57-fcc7bca1cafb",
+          "name": "الجوش",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "eca16801-9d11-48e6-a75a-cfdbc90bf854",
+          "name": "الحرابة",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "5d71cb51-644b-4669-b522-0d302654d689",
+          "name": "الرابطة",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "44c13774-a644-4768-bb66-2d7fa1ba1dc7",
+          "name": "كاباو",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "a703cd1c-b1d2-46af-a57f-24340e50892c",
+          "name": "الأصابعة",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "2b43972e-0334-4819-a0a9-0ff79c00e655",
+          "name": "القلعة",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "912175ab-d796-4d42-8ec4-8b2080e23632",
+          "name": "القواليش",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "e96e0cf0-e9ea-4afa-913a-3ee22859809a",
+          "name": "الرياينة",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "14c3873c-2881-4660-ba34-d6612c07d372",
+          "name": "قصر الحاج",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "329b6672-1f79-4e0f-a8cb-06c02a6de914",
+          "name": "الرجبان",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "47021a4c-aa56-425b-a114-afb676d84a72",
+          "name": "تيجي",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "ac2cd45e-7077-403a-88f9-f7b7382f66c0",
+          "name": "بدر",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "a68708b1-0327-48c3-992b-d86342891c51",
+          "name": "وازن",
+          "fee": 40,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "42bb0365-a1ce-4f28-8d73-8f7312a6f25d",
+          "name": "نالوت",
+          "fee": 40,
+          "time": "2-3 أيام"
+        }
+      ]
+    },
+    {
+      "name": "المنطقة الوسطى",
+      "cities": [
+        {
+          "id": "b8e910b3-20b9-400c-af50-3bda7afa6c89",
+          "name": "ترهونة",
+          "fee": 20,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "a804b3e3-871c-4e49-95a6-26d3e6158832",
+          "name": "بني وليد",
+          "fee": 25,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "6be0fd36-4696-442b-9be3-530796e91aac",
+          "name": "مسلاتة",
+          "fee": 25,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "4df65197-ab64-4612-b1fa-0fa390faf02a",
+          "name": "سرت",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "316e33d9-0c26-4dee-95db-c263fa06e1a5",
+          "name": "تاورغاء",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "5b267cce-74f2-4f8c-832b-ee94a8bd20a1",
+          "name": "البريقة",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "871dbe24-fbe9-46b0-9cf6-0c6f38a3723b",
+          "name": "بن جواد",
+          "fee": 30,
+          "time": "2-3 أيام"
+        }
+      ]
+    },
+    {
+      "name": "المنطقة الشرقية",
+      "cities": [
+        {
+          "id": "9b41bf45-9edf-49bc-9116-0c571d086b43",
+          "name": "بنغازي",
+          "fee": 20,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "862f8d38-c50b-45e0-8836-7516e1b0e93e",
+          "name": "ضواحي بنغازي",
+          "fee": 25,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "4e43556e-6eee-4176-a334-6a3dc6c00677",
+          "name": "اجدابيا",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "3eba9845-cad0-4acf-845e-237a77c3091b",
+          "name": "المرج",
+          "fee": 30,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "22d7feb6-b4e1-453c-8223-40f2f43889c6",
+          "name": "البيضاء",
+          "fee": 30,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "90d76953-47aa-434d-af23-c0ff6a48ef97",
+          "name": "قمينس",
+          "fee": 30,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "cc1574c0-c0d4-453d-88a0-a3065953e11a",
+          "name": "توكرة",
+          "fee": 30,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "4bbd0016-5fa7-4486-90d0-ff5ef19e3e3e",
+          "name": "شحات",
+          "fee": 30,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "8eb7c7c9-ecf8-4640-8270-bc0b841dc6c4",
+          "name": "سوسة",
+          "fee": 30,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "036942db-2975-44f3-8c86-24bf64203fde",
+          "name": "درنة",
+          "fee": 40,
+          "time": "2-4 أيام"
+        },
+        {
+          "id": "faea94eb-dc8e-41df-b1c7-09b797b58b97",
+          "name": "طبرق",
+          "fee": 35,
+          "time": "2-5 أيام"
+        }
+      ]
+    },
+    {
+      "name": "المنطقة الجنوبية",
+      "cities": [
+        {
+          "id": "bc06b042-9f67-40a4-9830-f7168f75f3cb",
+          "name": "الجفرة",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "6f1f0cf6-a9da-4360-839e-6b1f52571629",
+          "name": "هون",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "a54378e0-0973-400e-8271-b0bebd6bdf20",
+          "name": "سوكنة",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "3559ca8c-cc48-4a6f-81c3-2a0f460f3b1c",
+          "name": "زلة",
+          "fee": 40,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "879442dc-8ad7-48bc-81d2-5760699e30a2",
+          "name": "براك الشاطئ",
+          "fee": 35,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "903a8ba0-4417-4efd-ad7e-e9364bed19ad",
+          "name": "سبها",
+          "fee": 30,
+          "time": "2-3 أيام"
+        },
+        {
+          "id": "2fe2cc5a-374e-468f-ae64-40f9a575332e",
+          "name": "أوباري",
+          "fee": 45,
+          "time": "2-5 أيام"
+        },
+        {
+          "id": "bf370081-8d02-4770-89aa-df0bc31dac81",
+          "name": "الكفرة",
+          "fee": 45,
+          "time": "2-5 أيام"
+        },
+        {
+          "id": "e7a4f24a-9f7d-4cbd-8cb1-5130a1b968da",
+          "name": "أم الأرانب",
+          "fee": 45,
+          "time": "2-5 أيام"
+        },
+        {
+          "id": "982cee8f-3492-46e4-bd4d-9f125483c7f9",
+          "name": "تراغن",
+          "fee": 45,
+          "time": "2-5 أيام"
+        },
+        {
+          "id": "6efc910b-3bee-4dd6-9e01-28d82f992778",
+          "name": "مرزق",
+          "fee": 45,
+          "time": "2-5 أيام"
+        },
+        {
+          "id": "b82eb64f-ccd8-4916-8c6b-ea23efb7aa5b",
+          "name": "غات",
+          "fee": 50,
+          "time": "2-5 أيام"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "banners": 1,
+    "categories": 71,
+    "products": 50,
+    "variants": 53,
+    "imageRefs": 72,
+    "uniqueImages": 71,
+    "deliveryRegions": 5,
+    "cities": 62,
+    "pendingImages": 71
+  }
+}

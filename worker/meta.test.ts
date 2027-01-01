@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { texts } from "../src/texts";
-import { categoryMeta, clip, esc, metaTags, productMeta, sitemapXml } from "./meta";
+import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, clip, esc, metaTags, productMeta, sitemapXml } from "./meta";
 
 const url = new URL("https://taj.example/product/?slug=rose");
 
@@ -125,5 +125,43 @@ describe("أدوات", () => {
     const long = clip("ا".repeat(300));
     expect(long).toHaveLength(160);
     expect(long.endsWith("…")).toBe(true);
+  });
+});
+
+
+describe("الكتالوج الثابت في الـ Worker", () => {
+  const catalog = {
+    categories: [
+      { id: "top", name: "عطور", slug: "perfumes", parentId: null, isActive: true },
+      { id: "child", name: "نسائية", slug: "women", parentId: "top", isActive: true },
+    ],
+    products: [
+      {
+        id: "p1",
+        name: "عطر ورد",
+        slug: "rose",
+        description: "خفيف",
+        categoryId: "child",
+        updatedAt: "2026-12-01T00:00:00Z",
+        images: [{ src: "/catalog-images/rose.webp", thumb: "/catalog-images/rose-thumb.webp" }],
+        variants: [{ basePrice: 100, salePrice: 80, saleEndsAt: null, stock: 20 }],
+      },
+    ],
+  };
+
+  it("صورة المنتج تولي رابط كامل على نفس الدومين", () => {
+    const p = catalogProductForMeta(catalog, "rose");
+    const m = productMeta(p, url);
+    expect(m.image).toBe("https://taj.example/catalog-images/rose.webp");
+    expect(m.ld.image).toEqual(["https://taj.example/catalog-images/rose.webp"]);
+    expect(m.ld.offers?.price).toBe("80.00");
+  });
+
+  it("القسم الرئيسي يلقى صورة منتج فرعه، والـ sitemap من الكتالوج", () => {
+    expect(catalogCategoryForMeta(catalog, "perfumes")?.products[0].image).toBe("/catalog-images/rose-thumb.webp");
+    expect(catalogSitemapData(catalog)).toEqual({
+      categories: ["perfumes", "women"],
+      products: [{ slug: "rose", updatedAt: "2026-12-01T00:00:00Z" }],
+    });
   });
 });

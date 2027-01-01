@@ -68,7 +68,7 @@ async function downloadBackup() {
 
 export function SettingsView() {
   const owner = useAdmin().role === "owner";
-  const settings = useRpc<StoreSettings>("get_settings");
+  const settings = useRpc<StoreSettings>("get_settings", undefined, { live: true });
   const admins = useRpc<AdminRow[]>(owner ? "admin_list_admins" : null);
 
   if (settings.error) return <ErrorBox message={settings.error} onRetry={settings.reload} />;
