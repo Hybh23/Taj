@@ -158,7 +158,20 @@ describe("الكتالوج الثابت في الـ Worker", () => {
   });
 
   it("القسم الرئيسي يلقى صورة منتج فرعه، والـ sitemap من الكتالوج", () => {
-    expect(catalogCategoryForMeta(catalog, "perfumes")?.products[0].image).toBe("/catalog-images/rose-thumb.webp");
+    const withNewerSoldOut = {
+      ...catalog,
+      products: [
+        {
+          ...catalog.products[0],
+          id: "p0",
+          createdAt: "2026-12-02T00:00:00Z",
+          images: [{ src: "/catalog-images/sold-out.webp", thumb: "/catalog-images/sold-out-thumb.webp" }],
+          variants: [{ basePrice: 90, salePrice: null, saleEndsAt: null, stock: 0 }],
+        },
+        { ...catalog.products[0], createdAt: "2026-12-01T00:00:00Z" },
+      ],
+    };
+    expect(catalogCategoryForMeta(withNewerSoldOut, "perfumes")?.products[0].image).toBe("/catalog-images/rose-thumb.webp");
     expect(catalogSitemapData(catalog)).toEqual({
       categories: ["perfumes", "women"],
       products: [{ slug: "rose", updatedAt: "2026-12-01T00:00:00Z" }],

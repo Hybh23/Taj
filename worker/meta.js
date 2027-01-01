@@ -97,6 +97,13 @@ export function catalogCategoryForMeta(catalog, slug) {
   const parentById = new Map((catalog.categories || []).map((c) => [c.id, c.parentId]));
   const products = (catalog.products || [])
     .filter((p) => p.categoryId === category.id || parentById.get(p.categoryId) === category.id)
+    // صورة القسم من أول منتج في فرز القسم الافتراضي: المتوفر الأول، وبعده الأحدث
+    .sort((a, b) =>
+      Number((b.variants || []).some((v) => Number(v.stock || 0) > 0)) -
+        Number((a.variants || []).some((v) => Number(v.stock || 0) > 0)) ||
+      Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0) ||
+      String(a.id).localeCompare(String(b.id)),
+    )
     .map((p) => ({ image: catalogImage((p.images || [])[0], true) }));
   return { category: { name: category.name, slug: category.slug }, products };
 }
