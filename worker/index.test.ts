@@ -15,6 +15,16 @@ describe("worker short links", () => {
     expect(assetsFetch).not.toHaveBeenCalled();
   });
 
+  it("طلب Next الداخلي index.txt يمشي للأصول وما يفسدش slug", async () => {
+    const assetsFetch = vi.fn(async () => new Response("rsc", { status: 200 }));
+    const res = await worker.fetch(
+      new Request("https://taj.example/product/index.txt?slug=rose"),
+      { ASSETS: { fetch: assetsFetch } },
+    );
+    expect(res.status).toBe(200);
+    expect(assetsFetch).toHaveBeenCalledOnce();
+  });
+
   it("طلب مش GET ما يتحولش ويمشي للأصول زي ما هو", async () => {
     const assetsFetch = vi.fn(async () => new Response("asset", { status: 404 }));
     const res = await worker.fetch(

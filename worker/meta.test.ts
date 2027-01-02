@@ -38,6 +38,13 @@ describe("shortLinkRedirect", () => {
     expect(shortLinkRedirect(new URL("https://taj.example/product/rose/extra"))).toBeNull();
     expect(shortLinkRedirect(new URL("https://taj.example/offers/rose"))).toBeNull();
   });
+
+  it("ملفات Next الداخلية .txt ما تتعاملش كـ slug", () => {
+    expect(shortLinkRedirect(new URL("https://taj.example/product/index.txt?slug=خمرة-واحة"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/category/index.txt?slug=perfumes"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/product/__next._full.txt?slug=rose"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/category/__next._tree.txt"))).toBeNull();
+  });
 });
 
 describe("productMeta", () => {

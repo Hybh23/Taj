@@ -19,6 +19,8 @@ export function shortLinkRedirect(url) {
     return null;
   }
   if (!slug.trim()) return null;
+  // Next يطلب ملفات .txt (index.txt و__next.*.txt) للتنقل الداخلي، هذي مش slug
+  if (/\.txt$/i.test(slug)) return null;
   const target = new URL(`/${match[1]}/`, url.origin);
   target.search = url.search;
   target.searchParams.set("slug", slug);
