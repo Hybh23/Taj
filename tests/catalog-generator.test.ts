@@ -135,6 +135,15 @@ describe("generateCatalog وcheckCatalog", () => {
     expect(rebuildFetch).toHaveBeenCalledTimes(1);
   });
 
+  it("إعادة التوليد بلا تغيير ما تكتبش ملف جديد، باش المزامنة الاحتياطية ما تنشرش فاضي", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "taj-catalog-"));
+    const out = path.join(dir, "public/catalog.json");
+    await generateCatalog({ catalog: source(), out, imagesMode: "defer", generatedAt: "2027-01-02T00:00:00Z" });
+    const first = await readFile(out, "utf8");
+    await generateCatalog({ catalog: source(), out, imagesMode: "defer", generatedAt: "2027-01-02T01:00:00Z" });
+    expect(await readFile(out, "utf8")).toBe(first);
+  });
+
   it("يرفض صورة خارجية وHTML متنكر كصورة ونزول كبير في الأعداد", async () => {
     expect(() => assertAllowedImageUrl("https://example.com/a.jpg")).toThrow(/خارج مخزن تاج/);
     const dir = await mkdtemp(path.join(tmpdir(), "taj-catalog-"));

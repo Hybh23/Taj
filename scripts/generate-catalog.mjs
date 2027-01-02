@@ -448,6 +448,24 @@ async function writeAtomic(file, data) {
   await rename(tmp, file);
 }
 
+/** المزامنة تشتغل كل ساعة احتياطياً: لو الكتالوج نفسه ما تبدلش إلا في وقت التوليد،
+ *  ما نكتبوش الملف من جديد، باش ما يصيرش نشر فاضي كل مرة */
+async function writeJsonIfChanged(file, value) {
+  const strip = (v) => {
+    const copy = { ...v };
+    delete copy.generatedAt;
+    return JSON.stringify(copy);
+  };
+  try {
+    const old = JSON.parse(await readFile(file, "utf8"));
+    if (strip(old) === strip(value)) return false;
+  } catch {
+    // ما فيش ملف قديم سليم: نكتبوا الجديد
+  }
+  await writeAtomic(file, `${JSON.stringify(value, null, 2)}\n`);
+  return true;
+}
+
 function replaceImages(catalog, map) {
   const swap = (image) => {
     if (!image) return null;
@@ -550,9 +568,9 @@ export async function generateCatalog({
   withCounts(next, pendingImages);
   if (imageManifestPath && imagesMode === "download") {
     imageManifest.sort((a, b) => a.source.localeCompare(b.source));
-    await writeAtomic(imageManifestPath, `${JSON.stringify({ version: 1, generatedAt, images: imageManifest }, null, 2)}\n`);
+    await writeJsonIfChanged(imageManifestPath, { version: 1, generatedAt, images: imageManifest });
   }
-  await writeAtomic(out, `${JSON.stringify(next, null, 2)}\n`);
+  await writeJsonIfChanged(out, next);
   return next;
 }
 

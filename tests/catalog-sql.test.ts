@@ -43,15 +43,32 @@ describe("توجيه الكود", () => {
     expect(read("src/components/store/PaymentBox.tsx")).toContain('rpc("order_pay_cod"');
   });
 
-  it("المزامنة يدوية بس وتفتح PR", () => {
-    // ملف workflow ممكن يتأخر لو صلاحية GitHub ما وصلتش؛ أمر التوليد اليدوي لازم يقعد موثق ديما
+  it("المزامنة فورية بعد الحفظ مع فحص احتياطي، وتنشر على main بضوابط", () => {
     expect(read("package.json")).toContain('"catalog:generate"');
-    expect(read("README.md")).toContain("المزامنة اليدوية");
+    expect(read("README.md")).toContain("المزامنة فورية بعد كل حفظ");
     if (!existsSync(join(root, ".github/workflows/catalog-sync.yml"))) return;
     const workflow = read(".github/workflows/catalog-sync.yml");
+    // الفورية تنادي workflow_dispatch من قاعدة البيانات، والاحتياطي مجدولة كل ساعة
     expect(workflow).toContain("workflow_dispatch:");
-    expect(workflow).not.toContain("schedule:");
-    expect(workflow).toContain("gh pr create");
+    expect(workflow).toContain("schedule:");
+    expect(workflow).toContain("git push origin main");
+    expect(workflow).not.toContain("gh pr create");
     expect(workflow).toContain("github.ref == 'refs/heads/main'");
+    expect(workflow).toContain("cancel-in-progress: false");
+  });
+
+  it("إشارة المزامنة من القاعدة، والمفتاح في Vault بس", () => {
+    const sql = read("supabase/04_catalog_sync.sql");
+    for (const table of ["products", "product_images", "product_variants", "categories", "banners", "settings", "cities", "regions"]) {
+      expect(sql).toContain(`'${table}'`);
+    }
+    // الطلبات ما تعلّمش مزامنة، باش ما تصيرش حلقة على كل طلب
+    expect(sql).not.toMatch(/'orders'|'order_items'|'push_subscriptions'/);
+    expect(sql).toContain("vault.decrypted_secrets");
+    expect(sql).toContain("github_catalog_sync_token");
+    expect(sql).toContain("45 seconds");
+    expect(sql).toContain("catalog-sync.yml/dispatches");
+    // ما فيش توكن مكتوب في الملف نفسه
+    expect(sql).not.toMatch(/github_pat_|ghp_/);
   });
 });
