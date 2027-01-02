@@ -26,6 +26,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # صور الكتالوج المولدة من كاش GitHub، باش ما ننزلوهاش من Supabase كل مرة
+      # وناكلوا من حصة cached egress. المفتاح بصمة قائمة الصور، والاسترجاع
+      # الجزئي يخلي الصور القديمة موجودة وينزّل الجديد بس.
+      - uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: public/catalog-images
+          key: taj-catalog-images-${{ hashFiles('catalog-images.json') }}
+          restore-keys: |
+            taj-catalog-images-
       - run: npm ci
       - name: فحص الكتالوج
         run: |
