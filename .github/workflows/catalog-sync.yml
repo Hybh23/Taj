@@ -1,0 +1,85 @@
+name: مزامنة كتالوج تاج
+
+# يدوي بس لين نختاروا طريقة المزامنة وفاصلها. يولد الكتالوج والصور ويفتح PR للمراجعة،
+# وما ينشرش طول على main. يخدم من main بس باش سكربت فرع جانبي ما ياخذش صلاحية الكتابة.
+on:
+  workflow_dispatch:
+    inputs:
+      allow_external_images:
+        description: السماح بصور https خارج مخزن تاج
+        required: true
+        default: false
+        type: boolean
+      allow_large_drop:
+        description: السماح بنزول الأعداد أكثر من 20%
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: نتأكدوا إن sharp يخدم على جهاز GitHub
+        run: node -e "import('sharp').then(() => console.log('sharp ok'))"
+      - name: نولدوا الكتالوج والصور
+        env:
+          ALLOW_EXTERNAL_IMAGES: ${{ inputs.allow_external_images }}
+          ALLOW_LARGE_DROP: ${{ inputs.allow_large_drop }}
+        run: |
+          args=""
+          if [ "$ALLOW_EXTERNAL_IMAGES" = "true" ]; then args="$args --allow-external-images"; fi
+          if [ "$ALLOW_LARGE_DROP" = "true" ]; then args="$args --allow-large-drop"; fi
+          npm run catalog:generate -- $args
+      - run: npm run catalog:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx wrangler deploy --dry-run --outdir .wrangler/dry-run
+      - name: نفتحوا PR لو تبدل الكتالوج
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed="$(git status --porcelain -- public/catalog.json catalog-images.json)"
+          other="$(git status --porcelain -- . ':(exclude)public/catalog.json' ':(exclude)catalog-images.json' ':(exclude)public/catalog-images/**')"
+          if [ -n "$other" ]; then
+            echo "تبدلت ملفات برا الكتالوج والصور، وقفنا"
+            git status --short
+            exit 1
+          fi
+          if [ -z "$changed" ]; then
+            echo "الكتالوج ما تبدلش"
+            exit 0
+          fi
+          branch="catalog-sync-${GITHUB_RUN_ID}"
+          git config user.name "Hybh Rhoma"
+          git config user.email "120837511+Hybh23@users.noreply.github.com"
+          git switch -c "$branch"
+          git add public/catalog.json catalog-images.json
+          git commit -m "تحديث كتالوج المتجر وصوره"
+          git push --set-upstream origin "$branch"
+          counts="$(node -e "const c=require('./public/catalog.json'); console.log(JSON.stringify(c.counts))")"
+          gh pr create --base main --head "$branch" --title "تحديث كتالوج المتجر وصوره" --body "مزامنة يدوية للكتالوج الثابت على Cloudflare.
+
+          الأعداد: $counts
+
+          نراجعوا Preview كزبائن قبل الدمج. الطلبات والدفع ولوحة التحكم يقعدوا على Supabase."
