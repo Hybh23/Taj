@@ -8,6 +8,23 @@
 import { fill, texts } from "../src/texts";
 import { SHARE_IMAGE } from "../src/lib/site";
 
+/** روابط المشاركة المختصرة ترجع لصيغة الموقع الحالية، وباقي الـ query يقعد زي ما هو */
+export function shortLinkRedirect(url) {
+  const match = url.pathname.match(/^\/(product|category)\/([^/]+)\/?$/);
+  if (!match) return null;
+  let slug;
+  try {
+    slug = decodeURIComponent(match[2]);
+  } catch {
+    return null;
+  }
+  if (!slug.trim()) return null;
+  const target = new URL(`/${match[1]}/`, url.origin);
+  target.search = url.search;
+  target.searchParams.set("slug", slug);
+  return target.pathname + target.search;
+}
+
 export function productMeta(p, url) {
   const variants = p.variants || [];
   const prices = variants.map((v) => Number(v.price)).filter((n) => !Number.isNaN(n));

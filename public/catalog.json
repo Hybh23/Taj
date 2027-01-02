@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T23:15:55.914Z",
+  "generatedAt": "2027-01-02T05:47:12.462Z",
   "source": "backup",
   "settings": {
     "whatsapp": "",
@@ -18,8 +18,8 @@
       "title": "Versace Bright Crystal",
       "subtitle": "عرض مميز · 552 د.ل",
       "image": {
-        "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp",
-        "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp"
+        "src": "/catalog-images/fe55a7afa5e6-8ae4dea5db1f4889.webp",
+        "thumb": "/catalog-images/fe55a7afa5e6-8ae4dea5db1f4889-thumb.webp"
       },
       "link": "/product/?slug=versace-bright-crystal",
       "bgColor": "#F6ECE9",
@@ -590,8 +590,8 @@
       "name": "ماسكرا",
       "slug": "mascara",
       "image": {
-        "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/categories/mxqbuu4x-9bba3d31.jpg",
-        "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/categories/mxqbuu4x-9bba3d31.jpg"
+        "src": "/catalog-images/f5491d4ee6ac-cfa9b5285165944a.webp",
+        "thumb": "/catalog-images/f5491d4ee6ac-cfa9b5285165944a-thumb.webp"
       },
       "parentId": "de4c0185-3b88-4ab2-8800-ebfb80dffc4c",
       "sortOrder": 7,
@@ -683,8 +683,8 @@
       "updatedAt": "2026-12-20 10:28:12.815005+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpdd1w-7ce3f608.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpdd1w-7ce3f608.jpg"
+          "src": "/catalog-images/c03bc8ada18e-e6055fe31344350b.webp",
+          "thumb": "/catalog-images/c03bc8ada18e-e6055fe31344350b-thumb.webp"
         }
       ],
       "variants": [
@@ -715,8 +715,8 @@
       "updatedAt": "2026-12-20 10:27:24.409641+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpcbnq-61e4e35d.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpcbnq-61e4e35d.jpg"
+          "src": "/catalog-images/545c5e19bb45-bd9a4304c4c247af.webp",
+          "thumb": "/catalog-images/545c5e19bb45-bd9a4304c4c247af-thumb.webp"
         }
       ],
       "variants": [
@@ -747,8 +747,8 @@
       "updatedAt": "2026-12-20 10:26:23.985532+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpb10v-b0a1fbc7.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvpb10v-b0a1fbc7.jpg"
+          "src": "/catalog-images/5a0df71fbe72-b0beabe181f290ac.webp",
+          "thumb": "/catalog-images/5a0df71fbe72-b0beabe181f290ac-thumb.webp"
         }
       ],
       "variants": [
@@ -779,8 +779,8 @@
       "updatedAt": "2026-12-20 10:25:33.965864+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvp9rg9-71de3d15.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxvp9rg9-71de3d15.jpg"
+          "src": "/catalog-images/01c4055f3ef7-01b144a62eaef90d.webp",
+          "thumb": "/catalog-images/01c4055f3ef7-01b144a62eaef90d-thumb.webp"
         }
       ],
       "variants": [
@@ -811,8 +811,8 @@
       "updatedAt": "2026-12-18 22:49:47.109896+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkzd7m-576aa4ad.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkzd7m-576aa4ad.jpg"
+          "src": "/catalog-images/f60d5edc3321-30ebedc22370404e.webp",
+          "thumb": "/catalog-images/f60d5edc3321-30ebedc22370404e-thumb.webp"
         }
       ],
       "variants": [
@@ -843,8 +843,8 @@
       "updatedAt": "2026-12-18 22:48:08.356143+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkx842-c732e408.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkx842-c732e408.jpg"
+          "src": "/catalog-images/c07490064c9d-1905e6bdb57008fc.webp",
+          "thumb": "/catalog-images/c07490064c9d-1905e6bdb57008fc-thumb.webp"
         }
       ],
       "variants": [
@@ -875,8 +875,8 @@
       "updatedAt": "2026-12-18 22:47:07.341672+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkubk9-0bb302d5.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxtkubk9-0bb302d5.jpg"
+          "src": "/catalog-images/d539dd5a2b13-9afa9f41075bacdb.webp",
+          "thumb": "/catalog-images/d539dd5a2b13-9afa9f41075bacdb-thumb.webp"
         }
       ],
       "variants": [
@@ -907,8 +907,8 @@
       "updatedAt": "2026-12-18 16:07:00.888849+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ld19-bcaf1ec4.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ld19-bcaf1ec4.jpg"
+          "src": "/catalog-images/57b0516f6237-ceb1800926a25024.webp",
+          "thumb": "/catalog-images/57b0516f6237-ceb1800926a25024-thumb.webp"
         }
       ],
       "variants": [
@@ -939,8 +939,8 @@
       "updatedAt": "2026-12-18 16:06:13.684081+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6k9y6-d37be7b3.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6k9y6-d37be7b3.jpg"
+          "src": "/catalog-images/fb2babdef3ae-b46fc084b1de5687.webp",
+          "thumb": "/catalog-images/fb2babdef3ae-b46fc084b1de5687-thumb.webp"
         }
       ],
       "variants": [
@@ -971,8 +971,8 @@
       "updatedAt": "2026-12-18 16:05:46.784335+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ji0y-819bbfb0.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxt6ji0y-819bbfb0.jpg"
+          "src": "/catalog-images/da3f7a60fa5c-a33a67d8ab0770d2.webp",
+          "thumb": "/catalog-images/da3f7a60fa5c-a33a67d8ab0770d2-thumb.webp"
         }
       ],
       "variants": [
@@ -1003,8 +1003,8 @@
       "updatedAt": "2026-12-17 16:11:08.225171+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrrat77-9e5bdf1f.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrrat77-9e5bdf1f.jpg"
+          "src": "/catalog-images/bba0b76546aa-1ef246e8b17afa96.webp",
+          "thumb": "/catalog-images/bba0b76546aa-1ef246e8b17afa96-thumb.webp"
         }
       ],
       "variants": [
@@ -1035,8 +1035,8 @@
       "updatedAt": "2026-12-17 16:08:14.232367+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqyv6c-bb3f1ec6.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqyv6c-bb3f1ec6.jpg"
+          "src": "/catalog-images/2112ca80896b-4085e12d20861cb9.webp",
+          "thumb": "/catalog-images/2112ca80896b-4085e12d20861cb9-thumb.webp"
         }
       ],
       "variants": [
@@ -1067,8 +1067,8 @@
       "updatedAt": "2026-12-17 16:07:46.261782+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqt48b-3905e6ac.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqt48b-3905e6ac.jpg"
+          "src": "/catalog-images/cf6e3cc07b6e-f9077f794634848a.webp",
+          "thumb": "/catalog-images/cf6e3cc07b6e-f9077f794634848a-thumb.webp"
         }
       ],
       "variants": [
@@ -1099,8 +1099,8 @@
       "updatedAt": "2026-12-17 15:52:31.629481+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqmvpd-f78d1fbe.png",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqmvpd-f78d1fbe.png"
+          "src": "/catalog-images/14277cecdaec-b4f52382bc9af021.webp",
+          "thumb": "/catalog-images/14277cecdaec-b4f52382bc9af021-thumb.webp"
         }
       ],
       "variants": [
@@ -1131,8 +1131,8 @@
       "updatedAt": "2026-12-17 15:51:32.658579+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqlm4c-fa40ed63.png",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqlm4c-fa40ed63.png"
+          "src": "/catalog-images/8bb14947e503-3b3c1f48f9adeb56.webp",
+          "thumb": "/catalog-images/8bb14947e503-3b3c1f48f9adeb56-thumb.webp"
         }
       ],
       "variants": [
@@ -1163,8 +1163,8 @@
       "updatedAt": "2026-12-17 15:49:24.356691+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqiv4k-e0ec0a8d.png",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqiv4k-e0ec0a8d.png"
+          "src": "/catalog-images/c0bafe9165bf-70d61ae594095e6b.webp",
+          "thumb": "/catalog-images/c0bafe9165bf-70d61ae594095e6b-thumb.webp"
         }
       ],
       "variants": [
@@ -1195,8 +1195,8 @@
       "updatedAt": "2026-12-17 15:48:08.577899+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqh0wx-9e26ba01.png",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqh0wx-9e26ba01.png"
+          "src": "/catalog-images/5d90d851cd14-8f647f223029a275.webp",
+          "thumb": "/catalog-images/5d90d851cd14-8f647f223029a275-thumb.webp"
         }
       ],
       "variants": [
@@ -1227,8 +1227,8 @@
       "updatedAt": "2026-12-17 15:47:03.473484+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqfuey-fa7a19c6.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqfuey-fa7a19c6.jpg"
+          "src": "/catalog-images/349bc3c6450a-fe71c47e2c60c6dd.webp",
+          "thumb": "/catalog-images/349bc3c6450a-fe71c47e2c60c6dd-thumb.webp"
         }
       ],
       "variants": [
@@ -1259,8 +1259,8 @@
       "updatedAt": "2026-12-17 15:46:19.57916+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqewlo-832b0a21.png",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqewlo-832b0a21.png"
+          "src": "/catalog-images/c9b938180b25-2ade5610c9d50b26.webp",
+          "thumb": "/catalog-images/c9b938180b25-2ade5610c9d50b26-thumb.webp"
         }
       ],
       "variants": [
@@ -1291,8 +1291,8 @@
       "updatedAt": "2026-12-17 15:44:01.914162+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqbyck-7115eedc.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqbyck-7115eedc.jpg"
+          "src": "/catalog-images/1c5f1b909d93-3b4ab94e620c4ccf.webp",
+          "thumb": "/catalog-images/1c5f1b909d93-3b4ab94e620c4ccf-thumb.webp"
         }
       ],
       "variants": [
@@ -1323,8 +1323,8 @@
       "updatedAt": "2026-12-17 15:43:07.776466+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqask9-0ddda03c.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrqask9-0ddda03c.jpg"
+          "src": "/catalog-images/1750eacdcead-27aaa9877e59a5db.webp",
+          "thumb": "/catalog-images/1750eacdcead-27aaa9877e59a5db-thumb.webp"
         }
       ],
       "variants": [
@@ -1355,8 +1355,8 @@
       "updatedAt": "2026-12-17 15:42:34.446092+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9zfi-3784d777.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9zfi-3784d777.jpg"
+          "src": "/catalog-images/e3310cd8867b-e67089b06bf4e316.webp",
+          "thumb": "/catalog-images/e3310cd8867b-e67089b06bf4e316-thumb.webp"
         }
       ],
       "variants": [
@@ -1387,8 +1387,8 @@
       "updatedAt": "2026-12-17 15:42:03.280466+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9esd-2ec21f30.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq9esd-2ec21f30.jpg"
+          "src": "/catalog-images/86bb1a0e585a-2df844b1e63b7a7f.webp",
+          "thumb": "/catalog-images/86bb1a0e585a-2df844b1e63b7a7f-thumb.webp"
         }
       ],
       "variants": [
@@ -1419,8 +1419,8 @@
       "updatedAt": "2026-12-17 15:41:28.599639+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq8o0r-cd4f7ba4.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq8o0r-cd4f7ba4.jpg"
+          "src": "/catalog-images/e1a4ca0c9188-c1389816470eeea4.webp",
+          "thumb": "/catalog-images/e1a4ca0c9188-c1389816470eeea4-thumb.webp"
         }
       ],
       "variants": [
@@ -1451,8 +1451,8 @@
       "updatedAt": "2026-12-17 15:40:49.131318+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq7tke-c79e3cd7.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq7tke-c79e3cd7.jpg"
+          "src": "/catalog-images/fb52779eccb4-dcb4f52f2866419b.webp",
+          "thumb": "/catalog-images/fb52779eccb4-dcb4f52f2866419b-thumb.webp"
         }
       ],
       "variants": [
@@ -1483,8 +1483,8 @@
       "updatedAt": "2026-12-17 15:40:07.973304+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq6xtc-ea20085a.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq6xtc-ea20085a.jpg"
+          "src": "/catalog-images/7f59928374dc-bd29c8b4eb68d2f7.webp",
+          "thumb": "/catalog-images/7f59928374dc-bd29c8b4eb68d2f7-thumb.webp"
         }
       ],
       "variants": [
@@ -1515,8 +1515,8 @@
       "updatedAt": "2026-12-17 15:39:16.128719+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq5rrh-b82a5dc0.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq5rrh-b82a5dc0.jpg"
+          "src": "/catalog-images/e218db5db9fc-e668e9f8d6012aa6.webp",
+          "thumb": "/catalog-images/e218db5db9fc-e668e9f8d6012aa6-thumb.webp"
         }
       ],
       "variants": [
@@ -1547,20 +1547,20 @@
       "updatedAt": "2026-12-17 15:37:08.616829+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21mu-137b4aa8.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21mu-137b4aa8.jpg"
+          "src": "/catalog-images/68bb13a6712d-77e82ee9b9e3692a.webp",
+          "thumb": "/catalog-images/68bb13a6712d-77e82ee9b9e3692a-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21zj-9248c364.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq21zj-9248c364.jpg"
+          "src": "/catalog-images/e27d1fae5523-918b9ffc7d621ddc.webp",
+          "thumb": "/catalog-images/e27d1fae5523-918b9ffc7d621ddc-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq22ch-54728742.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq22ch-54728742.jpg"
+          "src": "/catalog-images/0b3574d32e7c-a66334b392e3067e.webp",
+          "thumb": "/catalog-images/0b3574d32e7c-a66334b392e3067e-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq2xur-9b0c721e.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrq2xur-9b0c721e.jpg"
+          "src": "/catalog-images/ea1c1b5674c9-40ab3616454ded71.webp",
+          "thumb": "/catalog-images/ea1c1b5674c9-40ab3616454ded71-thumb.webp"
         }
       ],
       "variants": [
@@ -1591,20 +1591,20 @@
       "updatedAt": "2026-12-17 15:34:44.79452+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzdi6-1329eb65.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzdi6-1329eb65.jpg"
+          "src": "/catalog-images/00af65201071-e9ff591ef3189b96.webp",
+          "thumb": "/catalog-images/00af65201071-e9ff591ef3189b96-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzeoa-a3bf975c.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzeoa-a3bf975c.jpg"
+          "src": "/catalog-images/9b5fa087b83f-918b9ffc7d621ddc.webp",
+          "thumb": "/catalog-images/9b5fa087b83f-918b9ffc7d621ddc-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzf1o-73a76436.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzf1o-73a76436.jpg"
+          "src": "/catalog-images/638be100cb11-40ab3616454ded71.webp",
+          "thumb": "/catalog-images/638be100cb11-40ab3616454ded71-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzfkx-13e9cce1.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpzfkx-13e9cce1.jpg"
+          "src": "/catalog-images/9f45182196fa-27302ad37d3a9728.webp",
+          "thumb": "/catalog-images/9f45182196fa-27302ad37d3a9728-thumb.webp"
         }
       ],
       "variants": [
@@ -1635,24 +1635,24 @@
       "updatedAt": "2026-12-17 15:33:11.040845+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx8ny-c379e830.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx8ny-c379e830.jpg"
+          "src": "/catalog-images/e72c1eda40f5-b7114353c6683029.webp",
+          "thumb": "/catalog-images/e72c1eda40f5-b7114353c6683029-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx90i-3ed0cfd8.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx90i-3ed0cfd8.jpg"
+          "src": "/catalog-images/1dbf544b766b-918b9ffc7d621ddc.webp",
+          "thumb": "/catalog-images/1dbf544b766b-918b9ffc7d621ddc-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx9mt-7fe1a869.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpx9mt-7fe1a869.jpg"
+          "src": "/catalog-images/58e05af7c2bd-32d7679361671589.webp",
+          "thumb": "/catalog-images/58e05af7c2bd-32d7679361671589-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxado-72239ee8.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxado-72239ee8.jpg"
+          "src": "/catalog-images/cba5703274a3-11ea93985533dc8c.webp",
+          "thumb": "/catalog-images/cba5703274a3-11ea93985533dc8c-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxccl-94b60ef5.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrpxccl-94b60ef5.jpg"
+          "src": "/catalog-images/7d96067773b0-40ab3616454ded71.webp",
+          "thumb": "/catalog-images/7d96067773b0-40ab3616454ded71-thumb.webp"
         }
       ],
       "variants": [
@@ -1683,28 +1683,28 @@
       "updatedAt": "2026-12-17 15:36:39.024865+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj80s4-be12902d.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj80s4-be12902d.jpg"
+          "src": "/catalog-images/c35e95f510c3-f162c2d1da7d8ce4.webp",
+          "thumb": "/catalog-images/c35e95f510c3-f162c2d1da7d8ce4-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj7x1p-4698c7ec.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj7x1p-4698c7ec.jpg"
+          "src": "/catalog-images/47ae9f47c077-40ab3616454ded71.webp",
+          "thumb": "/catalog-images/47ae9f47c077-40ab3616454ded71-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj82ox-8b9011c1.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj82ox-8b9011c1.jpg"
+          "src": "/catalog-images/fcddf32aa534-918b9ffc7d621ddc.webp",
+          "thumb": "/catalog-images/fcddf32aa534-918b9ffc7d621ddc-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj838x-56155e2e.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj838x-56155e2e.jpg"
+          "src": "/catalog-images/b99f52df095f-cd7285bd7f371f20.webp",
+          "thumb": "/catalog-images/b99f52df095f-cd7285bd7f371f20-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj83xd-d8ecf864.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj83xd-d8ecf864.jpg"
+          "src": "/catalog-images/5c1dec737250-27e8d86e113aa1db.webp",
+          "thumb": "/catalog-images/5c1dec737250-27e8d86e113aa1db-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj886o-aa505c2e.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxrj886o-aa505c2e.jpg"
+          "src": "/catalog-images/acb40e957042-47cafbb2e2cbc8cf.webp",
+          "thumb": "/catalog-images/acb40e957042-47cafbb2e2cbc8cf-thumb.webp"
         }
       ],
       "variants": [
@@ -1774,8 +1774,8 @@
       "updatedAt": "2026-12-17 15:38:11.393278+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqegj1v-4019a603.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqegj1v-4019a603.jpg"
+          "src": "/catalog-images/fb0125b562ec-e67089b06bf4e316.webp",
+          "thumb": "/catalog-images/fb0125b562ec-e67089b06bf4e316-thumb.webp"
         }
       ],
       "variants": [
@@ -1806,8 +1806,8 @@
       "updatedAt": "2026-12-17 15:45:11.826199+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqdxyil-df4e92f9.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mxqdxyil-df4e92f9.jpg"
+          "src": "/catalog-images/5c489ba0b5c9-956ee25554f773fa.webp",
+          "thumb": "/catalog-images/5c489ba0b5c9-956ee25554f773fa-thumb.webp"
         }
       ],
       "variants": [
@@ -1838,12 +1838,12 @@
       "updatedAt": "2026-11-05 13:55:47.586459+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lyymy-b42ecd86.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lyymy-b42ecd86.jpg"
+          "src": "/catalog-images/073a95883fc5-abad1d1ec2f70f2c.webp",
+          "thumb": "/catalog-images/073a95883fc5-abad1d1ec2f70f2c-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lz3l6-f5125a97.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lz3l6-f5125a97.jpg"
+          "src": "/catalog-images/619a968d3794-240248c2eeebe3c3.webp",
+          "thumb": "/catalog-images/619a968d3794-240248c2eeebe3c3-thumb.webp"
         }
       ],
       "variants": [
@@ -1874,8 +1874,8 @@
       "updatedAt": "2026-11-05 13:49:18.192212+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lqlt3-79cb7659.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lqlt3-79cb7659.jpg"
+          "src": "/catalog-images/7165502c1699-732165a63c27e8f9.webp",
+          "thumb": "/catalog-images/7165502c1699-732165a63c27e8f9-thumb.webp"
         }
       ],
       "variants": [
@@ -1906,8 +1906,8 @@
       "updatedAt": "2026-11-05 13:40:15.796457+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lezcp-3ef15711.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3lezcp-3ef15711.jpg"
+          "src": "/catalog-images/45601d6c1309-b2247864c1ac4637.webp",
+          "thumb": "/catalog-images/45601d6c1309-b2247864c1ac4637-thumb.webp"
         }
       ],
       "variants": [
@@ -1938,8 +1938,8 @@
       "updatedAt": "2026-11-05 13:34:08.538757+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3l7400-68c06e7e.png",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3l7400-68c06e7e.png"
+          "src": "/catalog-images/bef1e3d88486-2d49bd61bf31f3a5.webp",
+          "thumb": "/catalog-images/bef1e3d88486-2d49bd61bf31f3a5-thumb.webp"
         }
       ],
       "variants": [
@@ -1970,12 +1970,12 @@
       "updatedAt": "2026-11-05 12:20:37.89416+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikltj-38cc9c2d.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikltj-38cc9c2d.jpg"
+          "src": "/catalog-images/14eba29a8100-bb52ec8654dedad3.webp",
+          "thumb": "/catalog-images/14eba29a8100-bb52ec8654dedad3-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikm7z-339446b7.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3ikm7z-339446b7.jpg"
+          "src": "/catalog-images/e49fff8967bc-8f29fdcb2aabd186.webp",
+          "thumb": "/catalog-images/e49fff8967bc-8f29fdcb2aabd186-thumb.webp"
         }
       ],
       "variants": [
@@ -2006,12 +2006,12 @@
       "updatedAt": "2026-11-05 12:09:24.018866+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i65t7-2894f1e8.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i65t7-2894f1e8.jpg"
+          "src": "/catalog-images/ac6931a43633-9fe0ed5ae4c764e4.webp",
+          "thumb": "/catalog-images/ac6931a43633-9fe0ed5ae4c764e4-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i6694-6e4fde89.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3i6694-6e4fde89.jpg"
+          "src": "/catalog-images/34919d091f2f-c87ca152ed86b011.webp",
+          "thumb": "/catalog-images/34919d091f2f-c87ca152ed86b011-thumb.webp"
         }
       ],
       "variants": [
@@ -2042,16 +2042,16 @@
       "updatedAt": "2026-11-05 12:01:30.138309+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw06g-2e527389.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw06g-2e527389.jpg"
+          "src": "/catalog-images/96c2a465e546-3f321cb80ea72068.webp",
+          "thumb": "/catalog-images/96c2a465e546-3f321cb80ea72068-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw0pm-8fb570c1.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw0pm-8fb570c1.jpg"
+          "src": "/catalog-images/e34aa838d2bd-da2509d20e6c5d2f.webp",
+          "thumb": "/catalog-images/e34aa838d2bd-da2509d20e6c5d2f-thumb.webp"
         },
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw17f-383c0a21.jpg",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mw3hw17f-383c0a21.jpg"
+          "src": "/catalog-images/256dc59d0b08-820120b580f1c0fb.webp",
+          "thumb": "/catalog-images/256dc59d0b08-820120b580f1c0fb-thumb.webp"
         }
       ],
       "variants": [
@@ -2082,8 +2082,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/emotion.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/emotion.webp"
+          "src": "/catalog-images/0ae0401d88ff-29f2555a0d28ca0c.webp",
+          "thumb": "/catalog-images/0ae0401d88ff-29f2555a0d28ca0c-thumb.webp"
         }
       ],
       "variants": [
@@ -2114,8 +2114,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/relation.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/relation.webp"
+          "src": "/catalog-images/567afef704d5-67ff21ab1c4578a5.webp",
+          "thumb": "/catalog-images/567afef704d5-67ff21ab1c4578a5-thumb.webp"
         }
       ],
       "variants": [
@@ -2146,8 +2146,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/romance.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/romance.webp"
+          "src": "/catalog-images/35518177e052-999642ce67c1d012.webp",
+          "thumb": "/catalog-images/35518177e052-999642ce67c1d012-thumb.webp"
         }
       ],
       "variants": [
@@ -2178,8 +2178,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/catherina.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/catherina.webp"
+          "src": "/catalog-images/571b90f22484-172fa574169dc699.webp",
+          "thumb": "/catalog-images/571b90f22484-172fa574169dc699-thumb.webp"
         }
       ],
       "variants": [
@@ -2210,8 +2210,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/secret.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/secret.webp"
+          "src": "/catalog-images/e20b2aca4a07-544f0687140d576f.webp",
+          "thumb": "/catalog-images/e20b2aca4a07-544f0687140d576f-thumb.webp"
         }
       ],
       "variants": [
@@ -2242,8 +2242,8 @@
       "updatedAt": "2026-10-24 20:19:38.423802+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/yara.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/yara.webp"
+          "src": "/catalog-images/bf362f8485f1-a70e490a7e4984d1.webp",
+          "thumb": "/catalog-images/bf362f8485f1-a70e490a7e4984d1-thumb.webp"
         }
       ],
       "variants": [
@@ -2274,8 +2274,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mahasin-crystal.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/mahasin-crystal.webp"
+          "src": "/catalog-images/7f975810636c-71c6631a2d78508b.webp",
+          "thumb": "/catalog-images/7f975810636c-71c6631a2d78508b-thumb.webp"
         }
       ],
       "variants": [
@@ -2306,8 +2306,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/ameerat-al-arab.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/ameerat-al-arab.webp"
+          "src": "/catalog-images/cf4d021073bd-ffb5de783b8a420d.webp",
+          "thumb": "/catalog-images/cf4d021073bd-ffb5de783b8a420d-thumb.webp"
         }
       ],
       "variants": [
@@ -2338,8 +2338,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/shalis.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/shalis.webp"
+          "src": "/catalog-images/492d038c4ead-9602da3ccfa91759.webp",
+          "thumb": "/catalog-images/492d038c4ead-9602da3ccfa91759-thumb.webp"
         }
       ],
       "variants": [
@@ -2370,8 +2370,8 @@
       "updatedAt": "2026-10-24 19:10:26.827768+00",
       "images": [
         {
-          "src": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp",
-          "thumb": "https://rcpghunnlugypdubmgkz.supabase.co/storage/v1/object/public/images/products/versace-bright-crystal.webp"
+          "src": "/catalog-images/fe55a7afa5e6-8ae4dea5db1f4889.webp",
+          "thumb": "/catalog-images/fe55a7afa5e6-8ae4dea5db1f4889-thumb.webp"
         }
       ],
       "variants": [
@@ -2799,6 +2799,6 @@
     "uniqueImages": 71,
     "deliveryRegions": 5,
     "cities": 62,
-    "pendingImages": 71
+    "pendingImages": 0
   }
 }

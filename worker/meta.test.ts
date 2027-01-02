@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { texts } from "../src/texts";
-import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, clip, esc, metaTags, productMeta, sitemapXml } from "./meta";
+import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, clip, esc, metaTags, productMeta, shortLinkRedirect, sitemapXml } from "./meta";
 
 const url = new URL("https://taj.example/product/?slug=rose");
 
@@ -17,6 +17,28 @@ const product = {
     { price: "45.5", stock: 3 },
   ],
 };
+
+describe("shortLinkRedirect", () => {
+  it("رابط القسم المختصر يرجع لصيغة slug ويحافظ على باقي الـ query", () => {
+    expect(shortLinkRedirect(new URL("https://taj.example/category/perfumes?utm_source=share&x=1"))).toBe(
+      "/category/?utm_source=share&x=1&slug=perfumes",
+    );
+  });
+
+  it("رابط المنتج العربي يتفك ويتعاود تشفيره صح، وslug المسار يغلب القديم", () => {
+    const slug = "طقم-زاركون";
+    expect(shortLinkRedirect(new URL(`https://taj.example/product/${encodeURIComponent(slug)}/?slug=old&ref=wa`))).toBe(
+      `/product/?slug=${encodeURIComponent(slug)}&ref=wa`,
+    );
+  });
+
+  it("الصيغة الحالية والمسارات الزايدة ما تتحولش", () => {
+    expect(shortLinkRedirect(new URL("https://taj.example/product/?slug=rose"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/category/"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/product/rose/extra"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/offers/rose"))).toBeNull();
+  });
+});
 
 describe("productMeta", () => {
   const m = productMeta(product, url);

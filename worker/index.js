@@ -8,17 +8,22 @@
 //   /product/?slug=...   يحط اسم المنتج ووصفه وصورته وسعره في الصفحة قبل ما توصل للمتصفح،
 //                        باش لما حد يبعت الرابط في واتساب ولا فيسبوك يطلع بصورة المنتج، وGoogle يقرا سعره.
 //   /category/?slug=...  نفس الشي للقسم (الاسم والوصف).
+//   /product/<slug> و/category/<slug> روابط مشاركة مختصرة، نحوّلوها لصيغة ?slug= الحالية.
 //   /sitemap.xml         قائمة بكل المنتجات والأقسام، باش Google يلقاهم.
 //
 // البيانات من public/catalog.json على نفس الدومين، مش من Supabase. لو الكتالوج ما تقراش،
 // الصفحة توصل عادي من غير تعديل، والمتجر نفسه يطلع رسالة الصيانة بدل ما يرجع لـ Supabase.
 
-import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, metaTags, productMeta, sitemapXml } from "./meta";
+import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, metaTags, productMeta, shortLinkRedirect, sitemapXml } from "./meta";
 
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/sitemap.xml") return sitemap(url, env);
+    if (request.method === "GET" || request.method === "HEAD") {
+      const redirect = shortLinkRedirect(url);
+      if (redirect) return new Response(null, { status: 308, headers: { location: redirect, "cache-control": "public, max-age=3600" } });
+    }
 
     const page = await env.ASSETS.fetch(request);
     const slug = url.searchParams.get("slug");

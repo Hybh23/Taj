@@ -21,5 +21,6 @@ export function normalizeBackupTables(tables: Record<string, unknown>): Generate
 export function collectImageRefs(catalog: GeneratedCatalog): { total: number; unique: string[] };
 export function assertAllowedImageUrl(value: string, options?: { allowExternal?: boolean }): URL;
 export function generateCatalog(options: Record<string, unknown>): Promise<GeneratedCatalog>;
+export function materializeCatalogImages(options?: Record<string, unknown>): Promise<{ total: number; skipped: number; downloaded: number; regeneratedDifferent: number }>;
 export function checkCatalog(options?: Record<string, unknown>): Promise<{ catalog: GeneratedCatalog; counts: Record<string, number>; localImageFiles: number }>;
 export function main(argv?: string[]): Promise<unknown>;

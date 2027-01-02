@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/generate-catalog.mjs --materialize-images && next build",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "catalog:generate": "node scripts/generate-catalog.mjs",
     "catalog:check": "node scripts/generate-catalog.mjs --check",
-    "catalog:check:pending": "node scripts/generate-catalog.mjs --check --allow-remote-images"
+    "catalog:check:pending": "node scripts/generate-catalog.mjs --check --allow-remote-images",
+    "catalog:images": "node scripts/generate-catalog.mjs --materialize-images"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.3",

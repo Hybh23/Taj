@@ -1,6 +1,6 @@
 // اختبار توليد الكتالوج: النسخة الاحتياطية، الصور، والفحص اللي يوقف النشر الناقص.
 
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
@@ -9,6 +9,7 @@ import {
   assertAllowedImageUrl,
   checkCatalog,
   generateCatalog,
+  materializeCatalogImages,
   normalizeBackupTables,
   normalizeSourceCatalog,
   parseCsv,
@@ -108,17 +109,30 @@ describe("generateCatalog وcheckCatalog", () => {
     const bytes = await png();
     const fetchImpl = vi.fn(async () => new Response(bytes, { headers: { "content-type": "image/png", "content-length": String(bytes.length) } }));
     const out = path.join(dir, "public/catalog.json");
+    const imageManifestPath = path.join(dir, "catalog-images.json");
     const catalog = await generateCatalog({
       catalog: source(),
       out,
       imagesDir: path.join(dir, "public/catalog-images"),
       fetchImpl,
+      imageManifestPath,
     });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(catalog.products[0].images[0].src).toMatch(/^\/catalog-images\/[a-z0-9-]+\.webp$/);
     expect(catalog.products[0].images[0].thumb).toMatch(/-thumb\.webp$/);
     await expect(checkCatalog({ catalogPath: out, publicDir: path.join(dir, "public") })).resolves.toMatchObject({ localImageFiles: 2 });
     expect(await readFile(out, "utf8")).not.toContain("supabase.co/storage");
+
+    await rm(path.join(dir, "public/catalog-images"), { recursive: true, force: true });
+    const rebuildFetch = vi.fn(async () => new Response(bytes, { headers: { "content-type": "image/png", "content-length": String(bytes.length) } }));
+    await expect(
+      materializeCatalogImages({ catalogPath: out, imagesDir: path.join(dir, "public/catalog-images"), imageManifestPath, fetchImpl: rebuildFetch }),
+    ).resolves.toMatchObject({ total: 1, skipped: 0, downloaded: 1 });
+    expect(rebuildFetch).toHaveBeenCalledTimes(1);
+    await expect(
+      materializeCatalogImages({ catalogPath: out, imagesDir: path.join(dir, "public/catalog-images"), imageManifestPath, fetchImpl: rebuildFetch }),
+    ).resolves.toMatchObject({ total: 1, skipped: 1, downloaded: 0 });
+    expect(rebuildFetch).toHaveBeenCalledTimes(1);
   });
 
   it("يرفض صورة خارجية وHTML متنكر كصورة ونزول كبير في الأعداد", async () => {

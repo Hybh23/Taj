@@ -46,3 +46,6 @@ next-env.d.ts
 
 # ملفات wrangler المؤقتة (wrangler dev)
 .wrangler/
+
+# صور الكتالوج تتولد وقت البناء من catalog-images.json وتتخدم من Cloudflare
+/public/catalog-images/

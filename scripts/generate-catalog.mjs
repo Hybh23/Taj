@@ -401,7 +401,7 @@ async function fetchImage(urlValue, { fetchImpl, allowExternal }) {
     if (!res.ok) fail(`تنزيل صورة فشل برمز ${res.status}`);
     const type = (res.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
     if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(type)) fail("ملف الصورة مش صورة معروفة");
-    return readLimited(res);
+    return { bytes: await readLimited(res), contentType: type, status: res.status };
   }
   fail("تحويلات الصورة ما كملتش صح");
 }
@@ -424,13 +424,21 @@ async function processImage(bytes, sourceRef, imagesDir) {
     .resize({ width: 600, height: 600, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 75 })
     .toBuffer();
-  for (const [name, data] of [[fullName, full], [thumbName, thumb]]) {
+  const outputs = {};
+  for (const [key, name, data] of [["full", fullName, full], ["thumb", thumbName, thumb]]) {
     if (data.byteLength > MAX_ASSET_BYTES) fail("صورة بعد التصغير أكبر من حد Cloudflare");
     const check = await sharp(data).metadata();
     if (check.format !== "webp" || !check.width || !check.height) fail("الصورة بعد التصغير ما تقرتش صح");
     await writeAtomic(path.join(imagesDir, name), data);
+    outputs[key] = { bytes: data.byteLength, sha256: sha256(data), width: check.width, height: check.height };
   }
-  return { src: `/catalog-images/${fullName}`, thumb: `/catalog-images/${thumbName}` };
+  return {
+    src: `/catalog-images/${fullName}`,
+    thumb: `/catalog-images/${thumbName}`,
+    original: { bytes: bytes.byteLength, sha256: sha256(bytes), format: meta.format, width: meta.width, height: meta.height, pages: meta.pages ?? 1 },
+    full: outputs.full,
+    thumbInfo: outputs.thumb,
+  };
 }
 
 async function writeAtomic(file, data) {
@@ -484,6 +492,7 @@ export async function generateCatalog({
   allowLargeDrop = false,
   fetchImpl = fetch,
   fixtureDir = null,
+  imageManifestPath = null,
   generatedAt = new Date().toISOString(),
 } = {}) {
   if (!catalog) fail("ما فيش كتالوج نولدوه");
@@ -494,6 +503,7 @@ export async function generateCatalog({
 
   const refs = collectImageRefs(next).unique;
   const map = new Map();
+  const imageManifest = [];
   let pendingImages = 0;
   if (imagesMode === "defer") {
     pendingImages = refs.length;
@@ -508,6 +518,8 @@ export async function generateCatalog({
       while (index < refs.length) {
         const ref = refs[index++];
         let bytes;
+        let contentType = null;
+        let status = null;
         if (next.fixture) {
           if (!fixtureDir) fail("صور التجربة تحتاج مجلدها");
           const file = path.resolve(fixtureDir, ref);
@@ -515,9 +527,20 @@ export async function generateCatalog({
           bytes = await readFile(file);
           if (bytes.byteLength > MAX_IMAGE_BYTES) fail("صورة التجربة أكبر من الحد");
         } else {
-          bytes = await fetchImage(ref, { fetchImpl, allowExternal: allowExternalImages });
+          ({ bytes, contentType, status } = await fetchImage(ref, { fetchImpl, allowExternal: allowExternalImages }));
         }
-        map.set(ref, await processImage(bytes, ref, imagesDir));
+        const processed = await processImage(bytes, ref, imagesDir);
+        map.set(ref, { src: processed.src, thumb: processed.thumb });
+        imageManifest.push({
+          source: ref,
+          src: processed.src,
+          thumb: processed.thumb,
+          status,
+          contentType,
+          original: processed.original,
+          full: processed.full,
+          thumbInfo: processed.thumbInfo,
+        });
       }
     }
     await Promise.all(Array.from({ length: Math.min(4, refs.length || 1) }, worker));
@@ -525,8 +548,74 @@ export async function generateCatalog({
 
   replaceImages(next, map);
   withCounts(next, pendingImages);
+  if (imageManifestPath && imagesMode === "download") {
+    imageManifest.sort((a, b) => a.source.localeCompare(b.source));
+    await writeAtomic(imageManifestPath, `${JSON.stringify({ version: 1, generatedAt, images: imageManifest }, null, 2)}\n`);
+  }
   await writeAtomic(out, `${JSON.stringify(next, null, 2)}\n`);
   return next;
+}
+
+/** وقت البناء نرجعوا ملفات الصور من manifest موثق بالبصمة، والزبون ياخذها من Cloudflare بس */
+export async function materializeCatalogImages({
+  catalogPath = path.join(PUBLIC_DIR, "catalog.json"),
+  imagesDir = path.join(PUBLIC_DIR, "catalog-images"),
+  imageManifestPath = path.join(ROOT, "catalog-images.json"),
+  allowExternalImages = false,
+  fetchImpl = fetch,
+} = {}) {
+  const catalog = normalizeSourceCatalog(JSON.parse(await readFile(catalogPath, "utf8")), "check");
+  if (catalog.fixture) fail("كتالوج التجربة ما تتبناش صوره للإنتاج");
+  const manifest = record(JSON.parse(await readFile(imageManifestPath, "utf8")), "قائمة الصور");
+  if (manifest.version !== 1) fail("نسخة قائمة الصور مش معروفة");
+  const entries = list(manifest.images, "صور القائمة").map((v) => record(v, "صورة في القائمة"));
+  const catalogRefs = new Set();
+  const allImages = [];
+  for (const b of catalog.banners) if (b.image) allImages.push(b.image);
+  for (const c of catalog.categories) if (c.image) allImages.push(c.image);
+  for (const p of catalog.products) allImages.push(...p.images);
+  for (const image of allImages) {
+    const obj = typeof image === "string" ? { src: image, thumb: image } : image;
+    catalogRefs.add(obj.src);
+    catalogRefs.add(obj.thumb);
+  }
+  const manifestRefs = new Set(entries.flatMap((e) => [e.src, e.thumb]));
+  if (catalogRefs.size !== manifestRefs.size || [...catalogRefs].some((ref) => !manifestRefs.has(ref))) {
+    fail("قائمة الصور مش مطابقة للكتالوج؛ وقفنا قبل البناء");
+  }
+  await mkdir(imagesDir, { recursive: true });
+  let index = 0;
+  let skipped = 0;
+  let downloaded = 0;
+  let regeneratedDifferent = 0;
+  async function worker() {
+    while (index < entries.length) {
+      const entry = entries[index++];
+      const local = [
+        [entry.src, entry.full],
+        [entry.thumb, entry.thumbInfo],
+      ];
+      let present = true;
+      for (const [ref, info] of local) {
+        if (!/^\/catalog-images\/[a-z0-9-]+\.webp$/.test(ref) || !info?.sha256) fail("قائمة الصور فيها مسار ولا بصمة ناقصة");
+        const file = path.join(imagesDir, path.basename(ref));
+        if (!existsSync(file) || sha256(await readFile(file)) !== info.sha256) present = false;
+      }
+      if (present) {
+        skipped++;
+        continue;
+      }
+      const { bytes, contentType } = await fetchImage(entry.source, { fetchImpl, allowExternal: allowExternalImages });
+      if (sha256(bytes) !== entry.original?.sha256 || bytes.byteLength !== entry.original?.bytes) fail("صورة الأصل تبدلت على بصمتها؛ وقفنا قبل البناء");
+      if (entry.contentType && contentType !== entry.contentType) fail("نوع صورة الأصل تبدل؛ وقفنا قبل البناء");
+      const processed = await processImage(bytes, entry.source, imagesDir);
+      if (processed.src !== entry.src || processed.thumb !== entry.thumb) fail("اسم الصورة المولدة مش مطابق للقائمة");
+      if (processed.full.sha256 !== entry.full.sha256 || processed.thumbInfo.sha256 !== entry.thumbInfo.sha256) regeneratedDifferent++;
+      downloaded++;
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, entries.length || 1) }, worker));
+  return { total: entries.length, skipped, downloaded, regeneratedDifferent };
 }
 
 export async function checkCatalog({
@@ -618,6 +707,7 @@ function parseArgs(argv) {
     else if (a === "--allow-large-drop") args.allowLargeDrop = true;
     else if (a === "--allow-remote-images") args.allowRemoteImages = true;
     else if (a === "--allow-fixture") args.allowFixture = true;
+    else if (a === "--materialize-images") args.materializeImages = true;
     else if (a.startsWith("--")) args[a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i];
     else fail(`خيار مش معروف: ${a}`);
   }
@@ -628,6 +718,16 @@ export async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   const out = args.out ? path.resolve(args.out) : path.join(PUBLIC_DIR, "catalog.json");
   const imagesDir = args.imagesDir ? path.resolve(args.imagesDir) : path.join(PUBLIC_DIR, "catalog-images");
+  if (args.materializeImages) {
+    const result = await materializeCatalogImages({
+      catalogPath: out,
+      imagesDir,
+      imageManifestPath: args.imageManifest ? path.resolve(args.imageManifest) : path.join(ROOT, "catalog-images.json"),
+      allowExternalImages: !!args.allowExternalImages,
+    });
+    console.log(`صور الكتالوج جاهزة: ${JSON.stringify(result)}`);
+    return result;
+  }
   if (args.check) {
     const result = await checkCatalog({
       catalogPath: out,
@@ -658,6 +758,7 @@ export async function main(argv = process.argv.slice(2)) {
     allowExternalImages: !!args.allowExternalImages,
     allowLargeDrop: !!args.allowLargeDrop,
     fixtureDir,
+    imageManifestPath: args.imageManifest ? path.resolve(args.imageManifest) : path.join(ROOT, "catalog-images.json"),
   });
   console.log(`تولد الكتالوج: ${JSON.stringify(result.counts)}`);
   if (result.counts.pendingImages) console.log("الصور مازالت روابط Supabase؛ الفحص الصارم حيوقف الدمج لين تركب محلياً.");
