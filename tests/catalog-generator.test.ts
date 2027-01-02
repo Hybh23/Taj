@@ -118,6 +118,9 @@ describe("generateCatalog وcheckCatalog", () => {
       imageManifestPath,
     });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // إعادة التوليد بنفس الصورة ما تنزلهاش من Supabase من جديد (حصة cached egress)
+    await generateCatalog({ catalog: source(), out, imagesDir: path.join(dir, "public/catalog-images"), fetchImpl, imageManifestPath });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(catalog.products[0].images[0].src).toMatch(/^\/catalog-images\/[a-z0-9-]+\.webp$/);
     expect(catalog.products[0].images[0].thumb).toMatch(/-thumb\.webp$/);
     await expect(checkCatalog({ catalogPath: out, publicDir: path.join(dir, "public") })).resolves.toMatchObject({ localImageFiles: 2 });

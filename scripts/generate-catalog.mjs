@@ -531,10 +531,30 @@ export async function generateCatalog({
     }
   } else if (imagesMode === "download") {
     await mkdir(imagesDir, { recursive: true });
+    // كل تنزيل من Supabase ياكل من حصة cached egress اللي سكرت المتجر أصلاً،
+    // فالصورة اللي رابطها ما تبدلش وبصمتها موثقة في القائمة ما تتنزلش من جديد.
+    // الصورة الجديدة ولا المتغيرة رابطها جديد (رفع جديد في اللوحة)، فهي بس اللي تتنزل.
+    const known = new Map();
+    if (imageManifestPath && !next.fixture) {
+      try {
+        const old = JSON.parse(await readFile(imageManifestPath, "utf8"));
+        for (const entry of old.images ?? []) {
+          if (entry?.source && entry?.src && entry?.thumb && entry?.original?.sha256) known.set(entry.source, entry);
+        }
+      } catch {
+        // ما فيش قائمة قديمة سليمة: ننزلوا الكل مرة وحدة
+      }
+    }
     let index = 0;
     async function worker() {
       while (index < refs.length) {
         const ref = refs[index++];
+        const reused = known.get(ref);
+        if (reused) {
+          map.set(ref, { src: reused.src, thumb: reused.thumb });
+          imageManifest.push(reused);
+          continue;
+        }
         let bytes;
         let contentType = null;
         let status = null;
