@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { texts } from "../src/texts";
-import { categoryMeta, clip, esc, metaTags, productMeta, sitemapXml } from "./meta";
+import { catalogCategoryForMeta, catalogProductForMeta, catalogSitemapData, categoryMeta, clip, esc, metaTags, productMeta, shortLinkRedirect, sitemapXml } from "./meta";
 
 const url = new URL("https://taj.example/product/?slug=rose");
 
@@ -17,6 +17,35 @@ const product = {
     { price: "45.5", stock: 3 },
   ],
 };
+
+describe("shortLinkRedirect", () => {
+  it("رابط القسم المختصر يرجع لصيغة slug ويحافظ على باقي الـ query", () => {
+    expect(shortLinkRedirect(new URL("https://taj.example/category/perfumes?utm_source=share&x=1"))).toBe(
+      "/category/?utm_source=share&x=1&slug=perfumes",
+    );
+  });
+
+  it("رابط المنتج العربي يتفك ويتعاود تشفيره صح، وslug المسار يغلب القديم", () => {
+    const slug = "طقم-زاركون";
+    expect(shortLinkRedirect(new URL(`https://taj.example/product/${encodeURIComponent(slug)}/?slug=old&ref=wa`))).toBe(
+      `/product/?slug=${encodeURIComponent(slug)}&ref=wa`,
+    );
+  });
+
+  it("الصيغة الحالية والمسارات الزايدة ما تتحولش", () => {
+    expect(shortLinkRedirect(new URL("https://taj.example/product/?slug=rose"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/category/"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/product/rose/extra"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/offers/rose"))).toBeNull();
+  });
+
+  it("ملفات Next الداخلية .txt ما تتعاملش كـ slug", () => {
+    expect(shortLinkRedirect(new URL("https://taj.example/product/index.txt?slug=خمرة-واحة"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/category/index.txt?slug=perfumes"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/product/__next._full.txt?slug=rose"))).toBeNull();
+    expect(shortLinkRedirect(new URL("https://taj.example/category/__next._tree.txt"))).toBeNull();
+  });
+});
 
 describe("productMeta", () => {
   const m = productMeta(product, url);
@@ -125,5 +154,56 @@ describe("أدوات", () => {
     const long = clip("ا".repeat(300));
     expect(long).toHaveLength(160);
     expect(long.endsWith("…")).toBe(true);
+  });
+});
+
+
+describe("الكتالوج الثابت في الـ Worker", () => {
+  const catalog = {
+    categories: [
+      { id: "top", name: "عطور", slug: "perfumes", parentId: null, isActive: true },
+      { id: "child", name: "نسائية", slug: "women", parentId: "top", isActive: true },
+    ],
+    products: [
+      {
+        id: "p1",
+        name: "عطر ورد",
+        slug: "rose",
+        description: "خفيف",
+        categoryId: "child",
+        updatedAt: "2026-12-01T00:00:00Z",
+        images: [{ src: "/catalog-images/rose.webp", thumb: "/catalog-images/rose-thumb.webp" }],
+        variants: [{ basePrice: 100, salePrice: 80, saleEndsAt: null, stock: 20 }],
+      },
+    ],
+  };
+
+  it("صورة المنتج تولي رابط كامل على نفس الدومين", () => {
+    const p = catalogProductForMeta(catalog, "rose");
+    const m = productMeta(p, url);
+    expect(m.image).toBe("https://taj.example/catalog-images/rose.webp");
+    expect(m.ld.image).toEqual(["https://taj.example/catalog-images/rose.webp"]);
+    expect(m.ld.offers?.price).toBe("80.00");
+  });
+
+  it("القسم الرئيسي يلقى صورة منتج فرعه، والـ sitemap من الكتالوج", () => {
+    const withNewerSoldOut = {
+      ...catalog,
+      products: [
+        {
+          ...catalog.products[0],
+          id: "p0",
+          createdAt: "2026-12-02T00:00:00Z",
+          images: [{ src: "/catalog-images/sold-out.webp", thumb: "/catalog-images/sold-out-thumb.webp" }],
+          variants: [{ basePrice: 90, salePrice: null, saleEndsAt: null, stock: 0 }],
+        },
+        { ...catalog.products[0], createdAt: "2026-12-01T00:00:00Z" },
+      ],
+    };
+    expect(catalogCategoryForMeta(withNewerSoldOut, "perfumes")?.products[0].image).toBe("/catalog-images/rose-thumb.webp");
+    expect(catalogSitemapData(catalog)).toEqual({
+      categories: ["perfumes", "women"],
+      products: [{ slug: "rose", updatedAt: "2026-12-01T00:00:00Z" }],
+    });
   });
 });

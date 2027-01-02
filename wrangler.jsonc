@@ -24,13 +24,10 @@
   ],
   // الرابط القديم taj.hybh23.workers.dev يقعد شغال
   "workers_dev": true,
-  // نفس رابط Supabase والمفتاح العام اللي في src/lib/supabase.ts (مش سريين)
-  "vars": {
-    "SUPABASE_URL": "https://rcpghunnlugypdubmgkz.supabase.co",
-    "SUPABASE_KEY": "sb_publishable_ByLZdv85O27GaUcDnYxivA_q3zyfoEn"
-  },
+  // الـ Worker يقرا public/catalog.json من نفس الأصول، فما يحتاجش متغيرات Supabase
+  "preview_urls": true,
   // Cloudflare يبني نسخة تجربة (Preview) لكل PR بالأمر `wrangler preview`،
   // والأمر هذا ما يشتغلش إلا لو فيه بلوك previews (حتى لو فاضي).
-  // الإعدادات اللي فوق تمشي على نسخة التجربة زي ما هي.
+  // الأصول من فوق، ونسخة التجربة ما ترثش متغيرات الإنتاج؛ ما عندناش متغيرات أصلاً.
   "previews": {}
 }

@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { cleanError } from "./clean-error";
+import { catalogRpc, isCatalogRpc } from "./catalog";
 
 // الاتصال بـ Supabase من المتصفح.
 // المفتاح هذا عام (publishable): يطلع لأي زائر في المتصفح، فعادي يكون في الكود.
@@ -18,8 +19,13 @@ export const supabase = createClient(url, key, {
   auth: { persistSession: true, autoRefreshToken: true },
 });
 
-/** ينادي دالة من دوال قاعدة البيانات. الخطأ الخام للكونسول بس، واللي يطلع في الواجهة عربي وآمن */
-export async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
+/**
+ * ينادي دالة بنفس الاسم القديم. قراءات العرض تجي من الكتالوج الثابت على Cloudflare،
+ * والطلبات والدفع ولوحة التحكم يقعدوا على Supabase. لوحة التحكم تقدر تطلب live
+ * في الإعدادات بس، باش ما تعرضش نسخة قديمة بعد الحفظ.
+ */
+export async function rpc<T>(fn: string, args?: Record<string, unknown>, options?: { live?: boolean }): Promise<T> {
+  if (!options?.live && isCatalogRpc(fn)) return catalogRpc<T>(fn, args);
   const { data, error } = await supabase.rpc(fn, args);
   if (error) {
     console.error("Supabase RPC failed", fn, error);

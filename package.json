@@ -4,10 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/generate-catalog.mjs --materialize-images && next build",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "catalog:generate": "node scripts/generate-catalog.mjs",
+    "catalog:check": "node scripts/generate-catalog.mjs --materialize-images && node scripts/generate-catalog.mjs --check",
+    "catalog:check:pending": "node scripts/generate-catalog.mjs --check --allow-remote-images",
+    "catalog:images": "node scripts/generate-catalog.mjs --materialize-images"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.3",
@@ -24,8 +28,10 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
+    "sharp": "0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "4.177.0"
   }
 }

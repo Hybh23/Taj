@@ -46,3 +46,6 @@ next-env.d.ts
 
 # ملفات wrangler المؤقتة (wrangler dev)
 .wrangler/
+
+# صور الكتالوج المولدة تتحفظ في الريبو، باش بناء Cloudflare ما ينزلش من Supabase
+# وياكل من حصة cached egress. المزامنة تحدثها مع الكتالوج.

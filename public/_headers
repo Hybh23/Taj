@@ -1,0 +1,6 @@
+# الكتالوج يتبدل مع كل مزامنة، فالمتصفح يعاود يتأكد منه. الصور اسمها فيه بصمة محتواها، فتقعد في الكاش.
+/catalog.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/catalog-images/*
+  Cache-Control: public, max-age=31536000, immutable

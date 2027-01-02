@@ -1,0 +1,97 @@
+name: مزامنة كتالوج تاج
+
+# اختيار هيبه: مزامنة فورية بعد كل حفظ في اللوحة + فحص احتياطي.
+# الفورية: قاعدة بيانات Supabase تنادي workflow_dispatch هذا بروحها
+# بعد ما تهدى التعديلات (supabase/04_catalog_sync.sql).
+# الاحتياطي: مجدولة كل ساعة تلقط أي إشارة ضاعت.
+# النشر: الكتالوج الجديد يتحفظ على main طول، وCloudflare يبني وينشر للزبائن.
+# يخدم من main بس باش فرع جانبي ما ياخذش صلاحية الكتابة.
+on:
+  workflow_dispatch:
+    inputs:
+      allow_external_images:
+        description: السماح بصور https خارج مخزن تاج
+        required: true
+        default: false
+        type: boolean
+      allow_large_drop:
+        description: السماح بنزول الأعداد أكثر من 20%
+        required: true
+        default: false
+        type: boolean
+  schedule:
+    # فحص احتياطي كل ساعة؛ لو الكتالوج ما تبدلش ما يصير شي
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+# مزامنة وحدة في نفس الوقت، والباقي يستنى دوره بدل ما يتلغى
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # صور الكتالوج المولدة من كاش GitHub، باش ما ننزلوهاش من Supabase كل مرة
+      # وناكلوا من حصة cached egress. المفتاح بصمة قائمة الصور، والاسترجاع
+      # الجزئي يخلي الصور القديمة موجودة وينزّل الجديد بس.
+      - uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: public/catalog-images
+          key: taj-catalog-images-${{ hashFiles('catalog-images.json') }}
+          restore-keys: |
+            taj-catalog-images-
+      - run: npm ci
+      - name: نتأكدوا إن sharp يخدم على جهاز GitHub
+        run: node -e "import('sharp').then(() => console.log('sharp ok'))"
+      # التوليد يوقف بروحه لو الأعداد نزلت أكثر من 20% أو صورة ناقصة/خارج المخزن
+      - name: نولدوا الكتالوج والصور
+        env:
+          ALLOW_EXTERNAL_IMAGES: ${{ inputs.allow_external_images }}
+          ALLOW_LARGE_DROP: ${{ inputs.allow_large_drop }}
+        run: |
+          args=""
+          if [ "$ALLOW_EXTERNAL_IMAGES" = "true" ]; then args="$args --allow-external-images"; fi
+          if [ "$ALLOW_LARGE_DROP" = "true" ]; then args="$args --allow-large-drop"; fi
+          npm run catalog:generate -- $args
+      - run: npm run catalog:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx wrangler deploy --dry-run --outdir .wrangler/dry-run
+      # النشر للزبائن: نحفظوا الكتالوج على main وCloudflare يبني بروحه.
+      # الحفظ هذا ما يعاودش يشغّل المزامنة (تشتغل بالإشارة والمجدولة بس)، فما فيش حلقة.
+      - name: ننشروا الكتالوج على main لو تبدل
+        run: |
+          changed="$(git status --porcelain -- public/catalog.json catalog-images.json public/catalog-images)"
+          other="$(git status --porcelain -- . ':(exclude)public/catalog.json' ':(exclude)catalog-images.json' ':(exclude)public/catalog-images/**')"
+          if [ -n "$other" ]; then
+            echo "تبدلت ملفات برا الكتالوج والصور، وقفنا قبل النشر"
+            git status --short
+            exit 1
+          fi
+          if [ -z "$changed" ]; then
+            echo "الكتالوج ما تبدلش، ما فيش نشر"
+            exit 0
+          fi
+          git config user.name "Hybh Rhoma"
+          git config user.email "120837511+Hybh23@users.noreply.github.com"
+          # الصور المولدة تتحفظ مع الكتالوج، باش بناء Cloudflare ما ينزلش من Supabase
+          git add public/catalog.json catalog-images.json public/catalog-images
+          git commit -m "تحديث كتالوج المتجر وصوره"
+          git push origin main
+          counts="$(node -e "const c=require('./public/catalog.json'); console.log(JSON.stringify(c.counts))")"
+          echo "انتشر الكتالوج: $counts"

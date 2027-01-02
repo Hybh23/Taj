@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { rpc } from "./supabase";
 
 /** يجيب بيانات من دالة في Supabase ويعرف حالة التحميل والخطأ. reload() يعاود الجلب بعد أي حفظ */
-export function useRpc<T>(fn: string | null, args?: Record<string, unknown>) {
+export function useRpc<T>(fn: string | null, args?: Record<string, unknown>, options?: { live?: boolean }) {
   const key = fn ? fn + JSON.stringify(args ?? {}) : null;
   const [state, setState] = useState<{ key: string | null; data?: T; error?: string }>({ key: null });
   const [version, setVersion] = useState(0);
@@ -12,7 +12,7 @@ export function useRpc<T>(fn: string | null, args?: Record<string, unknown>) {
   useEffect(() => {
     if (!fn) return;
     let alive = true;
-    rpc<T>(fn, args).then(
+    rpc<T>(fn, args, options).then(
       (data) => alive && setState({ key, data }),
       (e: Error) => alive && setState({ key, error: e.message }),
     );
